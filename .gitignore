@@ -15,3 +15,4 @@ tests/
 examples/
 mini-services/
 .zcode-site/
+.zcode-site.json
