@@ -14,3 +14,4 @@ tool-results/
 tests/
 examples/
 mini-services/
+.zcode-site/
