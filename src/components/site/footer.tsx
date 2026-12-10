@@ -61,13 +61,12 @@ export default function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-12 md:gap-8">
             {/* Brand + tagline + contact info */}
             <div className="col-span-2 md:col-span-5">
-              <Link href="/" className="flex items-center gap-2 group mb-5 md:mb-6">
-                <img
-                  src="/cynlex-logo.png"
-                  alt="Cynlex Digital"
-                  className="h-[30px] md:h-[36px] w-auto object-contain"
-                />
-              </Link>
+              <div className="mb-5 md:mb-6 flex items-baseline gap-1">
+                <span className="font-display font-bold tracking-tight text-2xl md:text-3xl text-white">
+                  Cynlex
+                </span>
+                <span className="font-display font-light tracking-tight text-2xl md:text-3xl text-[#2EC4B6]">.</span>
+              </div>
               <p className="text-white/60 text-sm md:text-base max-w-sm leading-relaxed">
                 Bangladesh&apos;s premier digital marketing agency. We help local businesses grow
                 online with Website Development, Meta Ads, Google Ads, and SEO. Free business

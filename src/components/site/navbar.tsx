@@ -28,26 +28,8 @@ const navItems: NavItem[] = [
       { label: "Search Engine Optimization", href: "/services/seo", desc: "Rank higher on Google with data-driven SEO" },
     ],
   },
-  {
-    label: "Portfolio",
-    dropdown: [
-      { label: "BD71 Pet Shop", href: "/portfolio/bd71-pet-shop", desc: "Web Development · 40%+ sales" },
-      { label: "BD71Shop", href: "/portfolio/bd71shop", desc: "SEO · 32,000+ organic customers" },
-      { label: "Zyro Fashion", href: "/portfolio/zyro-fashion", desc: "Meta Ads · Ongoing orders" },
-      { label: "Kiddo Need", href: "/portfolio/kiddo-need", desc: "Graphics + Video · 36K+ followers" },
-      { label: "View all projects", href: "/portfolio", desc: "Browse full portfolio" },
-    ],
-  },
-  {
-    label: "Case Studies",
-    dropdown: [
-      { label: "BD71 Pet Shop", href: "/case-studies/bd71-pet-shop", desc: "40%+ sales increase" },
-      { label: "BD71Shop SEO", href: "/case-studies/bd71shop", desc: "32,000+ organic customers" },
-      { label: "Zyro Fashion", href: "/case-studies/zyro-fashion", desc: "Ongoing Meta Ads orders" },
-      { label: "Kiddo Need", href: "/case-studies/kiddo-need", desc: "36K+ Facebook community" },
-      { label: "View all case studies", href: "/case-studies", desc: "Browse all case studies" },
-    ],
-  },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Case Studies", href: "/case-studies" },
   {
     label: "Company",
     dropdown: [
