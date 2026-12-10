@@ -59,7 +59,7 @@ export default function Footer() {
         {/* Top section: links */}
         <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 pt-12 sm:pt-16 md:pt-24 pb-8 sm:pb-10">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-12 md:gap-8">
-            {/* Brand + tagline */}
+            {/* Brand + tagline + contact info */}
             <div className="col-span-2 md:col-span-5">
               <Link href="/" className="flex items-center gap-2 group mb-5 md:mb-6">
                 <img
@@ -73,9 +73,29 @@ export default function Footer() {
                 online with Website Development, Meta Ads, Google Ads, and SEO. Free business
                 growth consultation available.
               </p>
-              <div className="mt-8 md:mt-10 flex items-center gap-3 text-white/70 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase">
+              <div className="mt-8 md:mt-10 space-y-3">
+                <a
+                  href="mailto:info@cynlex.com"
+                  className="flex items-center gap-3 text-white/70 hover:text-[#2EC4B6] transition-colors font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2EC4B6] shrink-0" />
+                  info@cynlex.com
+                </a>
+                <a
+                  href="tel:+8801792112950"
+                  className="flex items-center gap-3 text-white/70 hover:text-[#2EC4B6] transition-colors font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2EC4B6] shrink-0" />
+                  +880 1792112950
+                </a>
+                <div className="flex items-start gap-3 text-white/70 font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2EC4B6] shrink-0 mt-1" />
+                  <span>House 3, Road No. 5, F-Block,<br />Mirpur-1, Dhaka 1216, Bangladesh</span>
+                </div>
+              </div>
+              <div className="mt-6 flex items-center gap-3 text-white/50 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#2EC4B6] animate-pulse" />
-                Dhaka, Bangladesh · {time || "—"}
+                Dhaka · {time || "—"}
               </div>
             </div>
 
