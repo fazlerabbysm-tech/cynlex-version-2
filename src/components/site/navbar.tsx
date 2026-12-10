@@ -62,24 +62,17 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         onDark
           ? "bg-transparent border-b border-transparent"
-          : "bg-[#060000]/85 backdrop-blur-md border-b border-[#3a1518]"
+          : "bg-[#0A1424]/85 backdrop-blur-md border-b border-[rgba(46, 196, 182, 0.15)]"
       }`}
     >
       <nav className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group shrink-0">
-          <span
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 group-hover:scale-150 ${
-              onDark ? "bg-[#C71F42]" : "bg-[#C71F42]"
-            }`}
+          <img
+            src="/cynlex-logo.png"
+            alt="Cynlex Digital"
+            className="h-[26px] sm:h-[30px] md:h-[32px] w-auto object-contain group-hover:opacity-90 transition-opacity"
           />
-          <span
-            className={`font-display font-bold tracking-tight text-base sm:text-lg md:text-xl transition-colors duration-300 ${
-              onDark ? "text-white" : "text-white"
-            }`}
-          >
-            Cynlex <span className="font-light">Version 2</span>
-          </span>
         </Link>
 
         {/* Desktop nav — 5 items, no dropdowns */}
@@ -94,7 +87,7 @@ export default function Navbar() {
               }`}
             >
               {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-[#C71F42]" />
+              <span className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full bg-[#2EC4B6]" />
             </Link>
           ))}
         </div>
@@ -105,7 +98,7 @@ export default function Navbar() {
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
             className={`group inline-flex items-center gap-2 px-4 lg:px-5 py-2 lg:py-2.5 text-xs lg:text-sm font-medium tracking-wide uppercase border transition-colors duration-300 cursor-pointer ${
-              "bg-[#C71F42] text-white border-[#C71F42] hover:bg-transparent hover:text-[#C71F42]"
+              "bg-[#2EC4B6] text-white border-[#2EC4B6] hover:bg-transparent hover:text-[#2EC4B6]"
             }`}
           >
             Free Consultation
@@ -133,7 +126,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden overflow-hidden bg-[#060000] border-t border-[#3a1518]"
+            className="md:hidden overflow-hidden bg-[#0A1424] border-t border-[rgba(46, 196, 182, 0.15)]"
           >
             <div className="px-5 sm:px-6 py-6 flex flex-col gap-4">
               {navItems.map((item) => (
@@ -152,7 +145,7 @@ export default function Navbar() {
                   setOpen(false);
                   window.dispatchEvent(new CustomEvent("open-contact-modal"));
                 }}
-                className="mt-2 inline-flex items-center justify-center gap-2 bg-[#C71F42] text-white px-5 py-3 text-sm font-medium tracking-wide uppercase"
+                className="mt-2 inline-flex items-center justify-center gap-2 bg-[#2EC4B6] text-white px-5 py-3 text-sm font-medium tracking-wide uppercase"
               >
                 Free Consultation →
               </button>

@@ -74,26 +74,26 @@ export default function ContactPage() {
     }
   };
 
-  const inputClass = "w-full bg-[#060000]/60 border border-[#3a1518] rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 focus:border-[#C71F42] focus:outline-none transition-colors";
+  const inputClass = "w-full bg-[#0A1424]/60 border border-[rgba(46, 196, 182, 0.15)] rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 focus:border-[#2EC4B6] focus:outline-none transition-colors";
   const labelClass = "text-[10px] font-mono tracking-[0.12em] uppercase text-white/40 mb-1.5 block";
 
   return (
     <PageShell>
       {/* HERO */}
-      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#060000] text-white pt-24 md:pt-28">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#060000] via-[#2F000A] to-[#9A0E28]/40" />
+      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#0A1424] text-white pt-24 md:pt-28">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A1424] via-[#152238] to-[#1A8C81]/40" />
         <div
           className="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, #C71F42 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #2EC4B6 0%, transparent 70%)" }}
         />
         <div className="relative z-10 mx-auto max-w-[1200px] w-full px-6 md:px-10 py-16 md:py-24">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#C71F42] mb-6 flex items-center gap-3"
+            className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#2EC4B6] mb-6 flex items-center gap-3"
           >
-            <span className="h-px w-8 bg-[#C71F42]" />
+            <span className="h-px w-8 bg-[#2EC4B6]" />
             Contact Us
           </motion.p>
           <motion.h1
@@ -102,7 +102,7 @@ export default function ContactPage() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[10vw] md:text-[7vw] lg:text-[5.5vw] break-words max-w-4xl"
           >
-            Let&apos;s talk about <span className="text-[#C71F42] italic font-light">your growth</span>
+            Let&apos;s talk about <span className="text-[#2EC4B6] italic font-light">your growth</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -117,7 +117,7 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT INFO + FORM */}
-      <section className="bg-[#1a0a0e] py-20 md:py-32 border-b border-[#3a1518]">
+      <section className="bg-[#152238] py-20 md:py-32 border-b border-[rgba(46, 196, 182, 0.15)]">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Left: Contact info */}
@@ -127,8 +127,8 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#C71F42] flex items-center gap-3 mb-6">
-                <span className="h-px w-8 bg-[#C71F42]" />
+              <span className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#2EC4B6] flex items-center gap-3 mb-6">
+                <span className="h-px w-8 bg-[#2EC4B6]" />
                 Get in touch
               </span>
               <h2 className="font-display font-bold text-3xl md:text-5xl lg:text-6xl tracking-tight mb-8">
@@ -138,14 +138,14 @@ export default function ContactPage() {
               <div className="space-y-6">
                 <a
                   href="mailto:info@cynlex.com"
-                  className="group flex items-start gap-4 p-5 border border-[#3a1518] hover:border-[#C71F42] hover:bg-[#C71F42]/5 transition-all duration-300 rounded-lg"
+                  className="group flex items-start gap-4 p-5 border border-[rgba(46, 196, 182, 0.15)] hover:border-[#2EC4B6] hover:bg-[#2EC4B6]/5 transition-all duration-300 rounded-lg"
                 >
-                  <span className="h-10 w-10 rounded-full bg-[#C71F42]/20 flex items-center justify-center shrink-0">
-                    <Mail size={18} className="text-[#C71F42]" />
+                  <span className="h-10 w-10 rounded-full bg-[#2EC4B6]/20 flex items-center justify-center shrink-0">
+                    <Mail size={18} className="text-[#2EC4B6]" />
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42] mb-1">Email</p>
-                    <p className="text-base md:text-lg text-white group-hover:text-[#C71F42] transition-colors">
+                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6] mb-1">Email</p>
+                    <p className="text-base md:text-lg text-white group-hover:text-[#2EC4B6] transition-colors">
                       info@cynlex.com
                     </p>
                   </div>
@@ -153,25 +153,25 @@ export default function ContactPage() {
 
                 <a
                   href="tel:+8801792112950"
-                  className="group flex items-start gap-4 p-5 border border-[#3a1518] hover:border-[#C71F42] hover:bg-[#C71F42]/5 transition-all duration-300 rounded-lg"
+                  className="group flex items-start gap-4 p-5 border border-[rgba(46, 196, 182, 0.15)] hover:border-[#2EC4B6] hover:bg-[#2EC4B6]/5 transition-all duration-300 rounded-lg"
                 >
-                  <span className="h-10 w-10 rounded-full bg-[#C71F42]/20 flex items-center justify-center shrink-0">
-                    <Phone size={18} className="text-[#C71F42]" />
+                  <span className="h-10 w-10 rounded-full bg-[#2EC4B6]/20 flex items-center justify-center shrink-0">
+                    <Phone size={18} className="text-[#2EC4B6]" />
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42] mb-1">Phone</p>
-                    <p className="text-base md:text-lg text-white group-hover:text-[#C71F42] transition-colors">
+                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6] mb-1">Phone</p>
+                    <p className="text-base md:text-lg text-white group-hover:text-[#2EC4B6] transition-colors">
                       +880 1792112950
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 p-5 border border-[#3a1518] rounded-lg">
-                  <span className="h-10 w-10 rounded-full bg-[#C71F42]/20 flex items-center justify-center shrink-0">
-                    <MapPin size={18} className="text-[#C71F42]" />
+                <div className="flex items-start gap-4 p-5 border border-[rgba(46, 196, 182, 0.15)] rounded-lg">
+                  <span className="h-10 w-10 rounded-full bg-[#2EC4B6]/20 flex items-center justify-center shrink-0">
+                    <MapPin size={18} className="text-[#2EC4B6]" />
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42] mb-1">Office</p>
+                    <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6] mb-1">Office</p>
                     <p className="text-base md:text-lg text-white">
                       House 3, Road No. 5, F-Block,<br />Mirpur-1, Dhaka 1216, Bangladesh
                     </p>
@@ -179,8 +179,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="mt-10 p-6 border border-[#C71F42]/30 rounded-lg bg-[#C71F42]/5">
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42] mb-2">
+              <div className="mt-10 p-6 border border-[#2EC4B6]/30 rounded-lg bg-[#2EC4B6]/5">
+                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6] mb-2">
                   Free Consultation
                 </p>
                 <p className="text-sm md:text-base text-white/70">
@@ -196,12 +196,12 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="p-6 md:p-8 border border-[#3a1518] rounded-2xl bg-[#060000]/60 backdrop-blur-sm"
+              className="p-6 md:p-8 border border-[rgba(46, 196, 182, 0.15)] rounded-2xl bg-[#0A1424]/60 backdrop-blur-sm"
             >
               {status === "success" ? (
                 <div className="py-16 text-center">
-                  <div className="h-16 w-16 mx-auto rounded-full bg-[#C71F42]/20 flex items-center justify-center mb-4">
-                    <ShieldCheck size={32} className="text-[#C71F42]" />
+                  <div className="h-16 w-16 mx-auto rounded-full bg-[#2EC4B6]/20 flex items-center justify-center mb-4">
+                    <ShieldCheck size={32} className="text-[#2EC4B6]" />
                   </div>
                   <h3 className="font-display font-bold text-xl text-white mb-2">Message sent!</h3>
                   <p className="text-white/60 text-sm">
@@ -260,9 +260,9 @@ export default function ContactPage() {
                         backgroundPosition: "right 14px center",
                       }}
                     >
-                      <option value="" className="bg-[#1a0a0e]">Select a service...</option>
+                      <option value="" className="bg-[#152238]">Select a service...</option>
                       {services.map((s) => (
-                        <option key={s} value={s} className="bg-[#1a0a0e]">{s}</option>
+                        <option key={s} value={s} className="bg-[#152238]">{s}</option>
                       ))}
                     </select>
                   </div>
@@ -281,16 +281,16 @@ export default function ContactPage() {
 
                   {/* Math captcha */}
                   <div className="flex items-center gap-3 pt-1">
-                    <div className="flex items-center gap-2 bg-[#060000]/60 border border-[#3a1518] rounded-lg px-3 py-2.5">
+                    <div className="flex items-center gap-2 bg-[#0A1424]/60 border border-[rgba(46, 196, 182, 0.15)] rounded-lg px-3 py-2.5">
                       <span className="text-white text-xs font-mono">{mathQ.a} + {mathQ.b} =</span>
                       <input
                         type="number"
                         value={mathQ.answer}
                         onChange={(e) => checkMath(e.target.value)}
-                        className="w-12 bg-transparent border-b border-[#3a1518] text-white text-xs text-center focus:border-[#C71F42] focus:outline-none"
+                        className="w-12 bg-transparent border-b border-[rgba(46, 196, 182, 0.15)] text-white text-xs text-center focus:border-[#2EC4B6] focus:outline-none"
                         placeholder="?"
                       />
-                      {mathVerified && <ShieldCheck size={14} className="text-[#C71F42]" />}
+                      {mathVerified && <ShieldCheck size={14} className="text-[#2EC4B6]" />}
                     </div>
                     <span className="text-xs font-mono tracking-[0.15em] uppercase text-white/40">
                       Solve to verify
@@ -306,8 +306,8 @@ export default function ContactPage() {
                     disabled={!canSubmit || status === "submitting"}
                     className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-lg font-medium text-sm tracking-wide uppercase transition-all duration-300 ${
                       canSubmit && status !== "submitting"
-                        ? "bg-[#C71F42] text-white hover:bg-[#9A0E28]"
-                        : "bg-[#3a1518] text-white/25 cursor-not-allowed"
+                        ? "bg-[#2EC4B6] text-white hover:bg-[#1A8C81]"
+                        : "bg-[rgba(46, 196, 182, 0.15)] text-white/25 cursor-not-allowed"
                     }`}
                   >
                     {status === "submitting" ? (

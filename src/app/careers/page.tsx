@@ -48,20 +48,20 @@ export default function CareersPage() {
   return (
     <PageShell>
       {/* HERO */}
-      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#060000] text-white pt-24 md:pt-28">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#060000] via-[#2F000A] to-[#9A0E28]/40" />
+      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#0A1424] text-white pt-24 md:pt-28">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A1424] via-[#152238] to-[#1A8C81]/40" />
         <div
           className="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, #C71F42 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #2EC4B6 0%, transparent 70%)" }}
         />
         <div className="relative z-10 mx-auto max-w-[1200px] w-full px-6 md:px-10 py-16 md:py-24">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#C71F42] mb-6 flex items-center gap-3"
+            className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#2EC4B6] mb-6 flex items-center gap-3"
           >
-            <span className="h-px w-8 bg-[#C71F42]" />
+            <span className="h-px w-8 bg-[#2EC4B6]" />
             Careers
           </motion.p>
           <motion.h1
@@ -70,7 +70,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[10vw] md:text-[7vw] lg:text-[5.5vw] break-words max-w-4xl"
           >
-            Help us put Bangladesh on the <span className="text-[#C71F42] italic font-light">digital map</span>
+            Help us put Bangladesh on the <span className="text-[#2EC4B6] italic font-light">digital map</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -85,16 +85,16 @@ export default function CareersPage() {
       </section>
 
       {/* OPEN POSITIONS */}
-      <section className="bg-[#1a0a0e] py-20 md:py-32 border-b border-[#3a1518]">
+      <section className="bg-[#152238] py-20 md:py-32 border-b border-[rgba(46, 196, 182, 0.15)]">
         <div className="mx-auto max-w-[1000px] px-6 md:px-10">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#C71F42] flex items-center gap-3 mb-6"
+            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#2EC4B6] flex items-center gap-3 mb-6"
           >
-            <span className="h-px w-8 bg-[#C71F42]" />
+            <span className="h-px w-8 bg-[#2EC4B6]" />
             Open Positions
           </motion.span>
           <motion.h2
@@ -104,7 +104,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-16"
           >
-            Join the <span className="text-[#C71F42] italic font-light">team</span>
+            Join the <span className="text-[#2EC4B6] italic font-light">team</span>
           </motion.h2>
 
           <div className="space-y-6">
@@ -115,16 +115,16 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group p-6 md:p-8 border border-[#3a1518] hover:border-[#C71F42] hover:bg-[#C71F42]/5 transition-all duration-500 rounded-lg"
+                className="group p-6 md:p-8 border border-[rgba(46, 196, 182, 0.15)] hover:border-[#2EC4B6] hover:bg-[#2EC4B6]/5 transition-all duration-500 rounded-lg"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42]/60">
+                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6]/60">
                         {job.department}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight text-white group-hover:text-[#C71F42] transition-colors">
+                    <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight text-white group-hover:text-[#2EC4B6] transition-colors">
                       {job.title}
                     </h3>
                     <p className="mt-3 text-base md:text-lg text-white/65 leading-relaxed max-w-2xl">
@@ -132,15 +132,15 @@ export default function CareersPage() {
                     </p>
                     <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-mono tracking-[0.15em] uppercase text-white/50">
                       <span className="flex items-center gap-1.5">
-                        <MapPin size={12} className="text-[#C71F42]" />
+                        <MapPin size={12} className="text-[#2EC4B6]" />
                         {job.location}
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Clock size={12} className="text-[#C71F42]" />
+                        <Clock size={12} className="text-[#2EC4B6]" />
                         {job.type}
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Briefcase size={12} className="text-[#C71F42]" />
+                        <Briefcase size={12} className="text-[#2EC4B6]" />
                         {job.department}
                       </span>
                     </div>
@@ -148,7 +148,7 @@ export default function CareersPage() {
                   <button
                     type="button"
                     onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-                    className="group/btn inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-[#C71F42] border-b border-[#C71F42]/40 hover:border-[#C71F42] pb-1 transition-all shrink-0"
+                    className="group/btn inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-[#2EC4B6] border-b border-[#2EC4B6]/40 hover:border-[#2EC4B6] pb-1 transition-all shrink-0"
                   >
                     Apply Now
                     <ArrowRight size={14} className="transition-transform group-hover/btn:translate-x-1" />
@@ -169,7 +169,7 @@ export default function CareersPage() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-              className="underline underline-offset-4 hover:text-[#C71F42] font-medium transition-colors"
+              className="underline underline-offset-4 hover:text-[#2EC4B6] font-medium transition-colors"
             >
               Send us your portfolio
             </button>
@@ -179,16 +179,16 @@ export default function CareersPage() {
       </section>
 
       {/* BENEFITS */}
-      <section className="bg-[#060000] py-20 md:py-32 border-b border-[#3a1518]">
+      <section className="bg-[#0A1424] py-20 md:py-32 border-b border-[rgba(46, 196, 182, 0.15)]">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#C71F42] flex items-center gap-3 mb-6"
+            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#2EC4B6] flex items-center gap-3 mb-6"
           >
-            <span className="h-px w-8 bg-[#C71F42]" />
+            <span className="h-px w-8 bg-[#2EC4B6]" />
             Why work with us
           </motion.span>
           <motion.h2
@@ -198,7 +198,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-16"
           >
-            Benefits &amp; <span className="text-[#C71F42] italic font-light">perks</span>
+            Benefits &amp; <span className="text-[#2EC4B6] italic font-light">perks</span>
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -209,12 +209,12 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="group p-6 md:p-8 border border-[#3a1518] hover:border-[#C71F42] hover:bg-[#C71F42]/5 transition-all duration-500 rounded-lg"
+                className="group p-6 md:p-8 border border-[rgba(46, 196, 182, 0.15)] hover:border-[#2EC4B6] hover:bg-[#2EC4B6]/5 transition-all duration-500 rounded-lg"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C71F42]/60 group-hover:text-[#C71F42] transition-colors">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6]/60 group-hover:text-[#2EC4B6] transition-colors">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 font-display font-bold text-xl md:text-2xl tracking-tight text-white group-hover:text-[#C71F42] transition-colors">
+                <h3 className="mt-4 font-display font-bold text-xl md:text-2xl tracking-tight text-white group-hover:text-[#2EC4B6] transition-colors">
                   {b.title}
                 </h3>
                 <p className="mt-3 text-sm md:text-base text-white/60 leading-relaxed">{b.desc}</p>
@@ -225,16 +225,16 @@ export default function CareersPage() {
       </section>
 
       {/* CULTURE */}
-      <section className="bg-[#1a0a0e] py-20 md:py-32 border-b border-[#3a1518]">
+      <section className="bg-[#152238] py-20 md:py-32 border-b border-[rgba(46, 196, 182, 0.15)]">
         <div className="mx-auto max-w-[1000px] px-6 md:px-10">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#C71F42] flex items-center gap-3 mb-6"
+            className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#2EC4B6] flex items-center gap-3 mb-6"
           >
-            <span className="h-px w-8 bg-[#C71F42]" />
+            <span className="h-px w-8 bg-[#2EC4B6]" />
             Our Culture
           </motion.span>
           <motion.h2
@@ -244,7 +244,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-12"
           >
-            How we <span className="text-[#C71F42] italic font-light">work</span>
+            How we <span className="text-[#2EC4B6] italic font-light">work</span>
           </motion.h2>
 
           <div className="space-y-6">
@@ -257,7 +257,7 @@ export default function CareersPage() {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="flex items-start gap-5"
               >
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#C71F42]" />
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#2EC4B6]" />
                 <p className="text-base md:text-lg text-white/70 leading-relaxed">{c}</p>
               </motion.div>
             ))}
@@ -266,10 +266,10 @@ export default function CareersPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#060000] py-20 md:py-32 relative overflow-hidden">
+      <section className="bg-[#0A1424] py-20 md:py-32 relative overflow-hidden">
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] opacity-20 blur-3xl pointer-events-none"
-          style={{ background: "radial-gradient(ellipse, #C71F42 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(ellipse, #2EC4B6 0%, transparent 70%)" }}
         />
         <div className="relative mx-auto max-w-[800px] px-6 md:px-10 text-center">
           <motion.h2
@@ -279,7 +279,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
           >
-            Ready to <span className="text-[#C71F42] italic font-light">apply?</span>
+            Ready to <span className="text-[#2EC4B6] italic font-light">apply?</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -301,10 +301,10 @@ export default function CareersPage() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-              className="group inline-flex items-center gap-3 bg-[#C71F42] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#C71F42] border border-[#C71F42] transition-colors duration-300"
+              className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
             >
               <span className="text-sm font-medium tracking-wide uppercase">Submit Application</span>
-              <span className="h-10 w-10 rounded-full bg-black text-[#C71F42] flex items-center justify-center group-hover:bg-[#C71F42] group-hover:text-black transition-colors">
+              <span className="h-10 w-10 rounded-full bg-black text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors">
                 <ArrowUpRight size={16} />
               </span>
             </button>

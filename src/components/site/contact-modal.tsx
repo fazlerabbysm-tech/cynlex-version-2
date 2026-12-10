@@ -139,7 +139,7 @@ export default function ContactModal({
     }
   };
 
-  const inputClass = "w-full bg-[#060000]/60 border border-[#3a1518] rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-white/25 focus:border-[#C71F42] focus:outline-none transition-colors";
+  const inputClass = "w-full bg-[#0A1424]/60 border border-[rgba(46, 196, 182, 0.15)] rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-white/25 focus:border-[#2EC4B6] focus:outline-none transition-colors";
   const labelClass = "text-[10px] font-mono tracking-[0.12em] uppercase text-white/40 mb-1.5 block";
 
   return (
@@ -184,7 +184,7 @@ export default function ContactModal({
               </div>
               <button
                 onClick={onClose}
-                className="h-9 w-9 rounded-full flex items-center justify-center text-white/50 hover:bg-[#C71F42]/20 hover:text-[#C71F42] transition-colors"
+                className="h-9 w-9 rounded-full flex items-center justify-center text-white/50 hover:bg-[#2EC4B6]/20 hover:text-[#2EC4B6] transition-colors"
               >
                 <X size={18} />
               </button>
@@ -192,8 +192,8 @@ export default function ContactModal({
 
             {status === "success" ? (
               <div className="px-6 py-12 text-center">
-                <div className="h-14 w-14 mx-auto rounded-full bg-[#C71F42]/20 flex items-center justify-center mb-4">
-                  <ShieldCheck size={28} className="text-[#C71F42]" />
+                <div className="h-14 w-14 mx-auto rounded-full bg-[#2EC4B6]/20 flex items-center justify-center mb-4">
+                  <ShieldCheck size={28} className="text-[#2EC4B6]" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-white mb-1">Message sent!</h3>
                 <p className="text-white/50 text-sm">We&apos;ve sent a confirmation to your email. We&apos;ll be in touch within 24 hours.</p>
@@ -232,9 +232,9 @@ export default function ContactModal({
                       backgroundPosition: "right 14px center",
                     }}
                   >
-                    <option value="" className="bg-[#1a0a0e]">Select a service...</option>
+                    <option value="" className="bg-[#152238]">Select a service...</option>
                     {services.map((s) => (
-                      <option key={s} value={s} className="bg-[#1a0a0e]">{s}</option>
+                      <option key={s} value={s} className="bg-[#152238]">{s}</option>
                     ))}
                   </select>
                 </div>
@@ -254,10 +254,10 @@ export default function ContactModal({
 
                 {/* Math + Turnstile */}
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="flex items-center gap-2 bg-[#060000]/60 border border-[#3a1518] rounded-lg px-3 py-2">
+                  <div className="flex items-center gap-2 bg-[#0A1424]/60 border border-[rgba(46, 196, 182, 0.15)] rounded-lg px-3 py-2">
                     <span className="text-white text-xs font-mono">{mathQ.a} + {mathQ.b} =</span>
-                    <input type="number" value={mathQ.answer} onChange={(e) => checkMath(e.target.value)} className="w-12 bg-transparent border-b border-[#3a1518] text-white text-xs text-center focus:border-[#C71F42] focus:outline-none" placeholder="?" />
-                    {mathVerified && <ShieldCheck size={14} className="text-[#C71F42]" />}
+                    <input type="number" value={mathQ.answer} onChange={(e) => checkMath(e.target.value)} className="w-12 bg-transparent border-b border-[rgba(46, 196, 182, 0.15)] text-white text-xs text-center focus:border-[#2EC4B6] focus:outline-none" placeholder="?" />
+                    {mathVerified && <ShieldCheck size={14} className="text-[#2EC4B6]" />}
                   </div>
                   <div id="cf-turnstile-container" className="flex-1 min-h-[44px]" />
                 </div>
@@ -270,8 +270,8 @@ export default function ContactModal({
                   disabled={!canSubmit || status === "submitting"}
                   className={`w-full flex items-center justify-center gap-2 py-3 rounded-lg font-medium text-sm tracking-wide uppercase transition-all duration-300 ${
                     canSubmit && status !== "submitting"
-                      ? "bg-[#C71F42] text-white hover:bg-[#9A0E28]"
-                      : "bg-[#3a1518] text-white/25 cursor-not-allowed"
+                      ? "bg-[#2EC4B6] text-white hover:bg-[#1A8C81]"
+                      : "bg-[rgba(46, 196, 182, 0.15)] text-white/25 cursor-not-allowed"
                   }`}
                 >
                   {status === "submitting" ? (

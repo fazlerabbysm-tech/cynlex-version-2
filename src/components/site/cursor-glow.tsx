@@ -48,7 +48,7 @@ export default function CursorGlow() {
       el.style.cssText = `
         position: fixed; top: 0; left: 0;
         width: 4px; height: 4px; border-radius: 50%;
-        background: #C71F42; pointer-events: none;
+        background: #2EC4B6; pointer-events: none;
         opacity: 0; will-change: transform, opacity;
         z-index: 54;
       `;
@@ -154,7 +154,7 @@ export default function CursorGlow() {
         ref={ringRef}
         className="fixed top-0 left-0 w-9 h-9 rounded-full pointer-events-none z-[56]"
         style={{
-          border: "1.5px solid #C71F42",
+          border: "1.5px solid #2EC4B6",
           willChange: "transform, opacity",
         }}
         aria-hidden="true"
@@ -164,7 +164,7 @@ export default function CursorGlow() {
         ref={dotRef}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[57]"
         style={{
-          background: "#C71F42",
+          background: "#2EC4B6",
           boxShadow: "0 0 6px rgba(199,31,66,0.8)",
           willChange: "transform",
         }}

@@ -45,69 +45,72 @@
 }
 
 :root {
-  /* Katella Digital — dark red gradient theme */
+  /* Cynlex Digital — dark navy + teal accent (cynlex.com brand) */
   --radius: 0.25rem;
-  /* Main gradient: #060000 → #2F000A → #9A0E28 → #C71F42 */
-  --kd-bg-start: #060000;
-  --kd-bg-mid1: #2F000A;
-  --kd-bg-mid2: #9A0E28;
-  --kd-bg-end: #C71F42;
-  --kd-gradient: linear-gradient(120deg, #060000 0%, #2F000A 35%, #9A0E28 70%, #C71F42 100%);
-  --kd-accent: #C71F42;
-  --kd-accent-light: #FF4477;
-  --kd-accent-dark: #9A0E28;
-  --background: #060000;
-  --foreground: #ffffff;
-  --card: #1a0a0e;
-  --card-foreground: #ffffff;
-  --popover: #1a0a0e;
-  --popover-foreground: #ffffff;
-  --primary: #C71F42;
-  --primary-foreground: #ffffff;
-  --secondary: #2F000A;
-  --secondary-foreground: #ffffff;
-  --muted: #2F000A;
-  --muted-foreground: #a07075;
-  --accent: #C71F42;
-  --accent-foreground: #ffffff;
+  /* Main gradient: deep navy → lighter navy */
+  --kd-bg-start: #0A1424;
+  --kd-bg-mid1: #152238;
+  --kd-bg-mid2: #1F3047;
+  --kd-bg-end: #0F0E47;
+  --kd-gradient: linear-gradient(135deg, #0A1424 0%, #152238 35%, #1F3047 70%, #0F0E47 100%);
+  --kd-accent: #2EC4B6;
+  --kd-accent-light: #5DD8CB;
+  --kd-accent-dark: #1A8C81;
+  --kd-card: #152238;
+  --kd-card-2: #1F3047;
+  --kd-border: rgba(46, 196, 182, 0.15);
+  --background: #0A1424;
+  --foreground: #E8E0D0;
+  --card: #152238;
+  --card-foreground: #E8E0D0;
+  --popover: #152238;
+  --popover-foreground: #E8E0D0;
+  --primary: #2EC4B6;
+  --primary-foreground: #0A1424;
+  --secondary: #1F3047;
+  --secondary-foreground: #E8E0D0;
+  --muted: #1F3047;
+  --muted-foreground: #8686AC;
+  --accent: #2EC4B6;
+  --accent-foreground: #0A1424;
   --destructive: #ff4444;
-  --border: #3a1518;
-  --input: #3a1518;
-  --ring: #C71F42;
-  --chart-1: #C71F42;
-  --chart-2: #9A0E28;
-  --chart-3: #FF4477;
-  --chart-4: #2F000A;
-  --chart-5: #5a0a18;
-  --sidebar: #060000;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #C71F42;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #2F000A;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #3a1518;
-  --sidebar-ring: #C71F42;
+  --border: rgba(46, 196, 182, 0.15);
+  --input: rgba(46, 196, 182, 0.2);
+  --ring: #2EC4B6;
+  --chart-1: #2EC4B6;
+  --chart-2: #505081;
+  --chart-3: #8686AC;
+  --chart-4: #152238;
+  --chart-5: #272757;
+  --sidebar: #0A1424;
+  --sidebar-foreground: #E8E0D0;
+  --sidebar-primary: #2EC4B6;
+  --sidebar-primary-foreground: #0A1424;
+  --sidebar-accent: #152238;
+  --sidebar-accent-foreground: #E8E0D0;
+  --sidebar-border: rgba(46, 196, 182, 0.15);
+  --sidebar-ring: #2EC4B6;
 }
 
 .dark {
-  --background: #060000;
-  --foreground: #ffffff;
-  --card: #1a0a0e;
-  --card-foreground: #ffffff;
-  --popover: #1a0a0e;
-  --popover-foreground: #ffffff;
-  --primary: #C71F42;
-  --primary-foreground: #ffffff;
-  --secondary: #2F000A;
-  --secondary-foreground: #ffffff;
-  --muted: #2F000A;
-  --muted-foreground: #a07075;
-  --accent: #C71F42;
-  --accent-foreground: #ffffff;
+  --background: #0A1424;
+  --foreground: #E8E0D0;
+  --card: #152238;
+  --card-foreground: #E8E0D0;
+  --popover: #152238;
+  --popover-foreground: #E8E0D0;
+  --primary: #2EC4B6;
+  --primary-foreground: #0A1424;
+  --secondary: #1F3047;
+  --secondary-foreground: #E8E0D0;
+  --muted: #1F3047;
+  --muted-foreground: #8686AC;
+  --accent: #2EC4B6;
+  --accent-foreground: #0A1424;
   --destructive: #ff4444;
-  --border: #3a1518;
-  --input: #3a1518;
-  --ring: #C71F42;
+  --border: rgba(46, 196, 182, 0.15);
+  --input: rgba(46, 196, 182, 0.2);
+  --ring: #2EC4B6;
 }
 
 @layer base {
@@ -229,11 +232,11 @@ details > summary::-webkit-details-marker {
 
 /* Borders */
 .kd-border { border-color: #2a2a2a; }
-.kd-border-teal { border-color: #C71F42; }
+.kd-border-teal { border-color: #2EC4B6; }
 
 /* Teal accent text */
-.kd-teal { color: #C71F42; }
-.kd-teal-bg { background-color: #C71F42; }
+.kd-teal { color: #2EC4B6; }
+.kd-teal-bg { background-color: #2EC4B6; }
 
 /* Glassy card — dark glassmorphism with teal hover glow */
 .kd-card {
@@ -266,7 +269,7 @@ details > summary::-webkit-details-marker {
   font-size: 11px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: #C71F42;
+  color: #2EC4B6;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -285,12 +288,12 @@ details > summary::-webkit-details-marker {
   color: #ffffff;
 }
 .kd-heading-accent {
-  color: #C71F42;
+  color: #2EC4B6;
 }
 .kd-heading-light {
   font-weight: 300;
   font-style: italic;
-  color: #C71F42;
+  color: #2EC4B6;
 }
 
 /* Primary CTA button — teal pill */
@@ -298,7 +301,7 @@ details > summary::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #C71F42;
+  background: #2EC4B6;
   color: #0a0a0a;
   padding: 10px 24px;
   border-radius: 999px;
@@ -306,13 +309,13 @@ details > summary::-webkit-details-marker {
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  border: 1px solid #C71F42;
+  border: 1px solid #2EC4B6;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 .kd-btn-primary:hover {
   background: transparent;
-  color: #C71F42;
+  color: #2EC4B6;
 }
 
 /* Secondary CTA button — dark outlined */
@@ -333,8 +336,8 @@ details > summary::-webkit-details-marker {
   cursor: pointer;
 }
 .kd-btn-secondary:hover {
-  border-color: #C71F42;
-  color: #C71F42;
+  border-color: #2EC4B6;
+  color: #2EC4B6;
 }
 
 /* Section spacing */
@@ -399,7 +402,7 @@ details > summary::-webkit-details-marker {
 .kd-particle {
   position: absolute;
   width: 2px;
-  background: #C71F42;
+  background: #2EC4B6;
   border-radius: 999px;
   animation: kd-particle-fall linear infinite;
   box-shadow: 0 0 6px rgba(199,31,66,0.6);
@@ -422,4 +425,4 @@ details > summary::-webkit-details-marker {
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #0a0a0a; }
 ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #C71F42; }
+::-webkit-scrollbar-thumb:hover { background: #2EC4B6; }

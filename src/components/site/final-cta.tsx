@@ -10,7 +10,7 @@ export default function FinalCTA() {
   return (
     <section
       id="contact"
-      className="relative bg-[#1a0a0e] text-white py-20 sm:py-32 md:py-48 overflow-hidden border-t border-[#3a1518]"
+      className="relative bg-[#152238] text-white py-20 sm:py-32 md:py-48 overflow-hidden border-t border-[rgba(46, 196, 182, 0.15)]"
     >
       {/* Subtle light radial spotlight on black */}
       <div
@@ -52,12 +52,12 @@ export default function FinalCTA() {
           <button
             type="button"
             onClick={openContact}
-            className="group inline-flex items-center gap-3 bg-[#C71F42] text-white pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full hover:bg-transparent hover:text-[#C71F42] border border-[#C71F42] transition-colors duration-300 cursor-pointer"
+            className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-white pl-5 sm:pl-7 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300 cursor-pointer"
           >
             <span className="text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase">
               Start a project
             </span>
-            <span className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 rounded-full bg-white text-[#C71F42] flex items-center justify-center group-hover:bg-[#C71F42] group-hover:text-white transition-colors duration-300">
+            <span className="h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 rounded-full bg-white text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-white transition-colors duration-300">
               <ArrowUpRight size={16} strokeWidth={2} className="sm:hidden" />
               <ArrowUpRight size={20} strokeWidth={2} className="hidden sm:block" />
             </span>

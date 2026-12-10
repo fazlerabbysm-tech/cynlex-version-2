@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     // --- EMAIL 1: To us (lead notification) ---
     const leadHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2 style="color: #C71F42; border-bottom: 2px solid #C71F42; padding-bottom: 10px;">
+        <h2 style="color: #2EC4B6; border-bottom: 2px solid #2EC4B6; padding-bottom: 10px;">
           New Contact Form Submission — Katella Digital
         </h2>
         <table style="width: 100%; border-collapse: collapse;">
@@ -60,16 +60,16 @@ export async function POST(req: NextRequest) {
 
     // --- EMAIL 2: Auto-reply to user (confirmation) ---
     const autoReplyHtml = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #060000;">
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #0A1424;">
         <div style="text-align: center; padding: 30px 0;">
-          <h1 style="color: #C71F42; font-size: 28px; margin: 0; letter-spacing: -1px;">KATELLA DIGITAL</h1>
+          <h1 style="color: #2EC4B6; font-size: 28px; margin: 0; letter-spacing: -1px;">KATELLA DIGITAL</h1>
           <p style="color: #888; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-top: 5px;">Full-Service Marketing Agency</p>
         </div>
-        <div style="background: #1a0a0e; border: 1px solid #3a1518; border-radius: 12px; padding: 30px;">
+        <div style="background: #152238; border: 1px solid rgba(46, 196, 182, 0.15); border-radius: 12px; padding: 30px;">
           <h2 style="color: #fff; font-size: 22px; margin: 0 0 15px 0;">Hi ${name},</h2>
           <p style="color: #aaa; font-size: 15px; line-height: 1.7;">
             Thank you for reaching out to Katella Digital! We've received your inquiry about
-            <strong style="color: #C71F42;">${service}</strong> and our team is already reviewing your project details.
+            <strong style="color: #2EC4B6;">${service}</strong> and our team is already reviewing your project details.
           </p>
           <p style="color: #aaa; font-size: 15px; line-height: 1.7; margin-top: 15px;">
             Here's what happens next:
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
           <p style="color: #aaa; font-size: 15px; line-height: 1.7; margin-top: 15px;">
             Need to talk sooner? Call us or reply to this email and we'll prioritize your inquiry.
           </p>
-          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #3a1518;">
+          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(46, 196, 182, 0.15);">
             <p style="color: #666; font-size: 13px; margin: 5px 0;">📞 ${phone}</p>
             <p style="color: #666; font-size: 13px; margin: 5px 0;">✉️ info@katella.digital</p>
             <p style="color: #666; font-size: 13px; margin: 5px 0;">📍 Anaheim, Orange County, CA</p>

@@ -12,9 +12,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Cynlex Version 2 — Bangladesh's Premier Digital Marketing Agency",
+  title: "Cynlex Digital — Bangladesh's Premier Digital Marketing Agency",
   description:
-    "Cynlex Version 2 helps Bangladeshi businesses grow online with Website Development, Meta Ads, Google Ads, and SEO. Free business growth consultation available.",
+    "Cynlex Digital helps Bangladeshi businesses grow online with Website Development, Meta Ads, Google Ads, and SEO. Free business growth consultation available.",
   keywords: [
     "digital marketing agency Bangladesh",
     "web development Dhaka",
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
     "free strategy consultation",
     "business growth consultation",
   ],
-  authors: [{ name: "Cynlex Version 2" }],
+  authors: [{ name: "Cynlex Digital" }],
   openGraph: {
-    title: "Cynlex Version 2 — Bangladesh's Premier Digital Marketing Agency",
+    title: "Cynlex Digital — Bangladesh's Premier Digital Marketing Agency",
     description:
       "Website Development, Meta Ads, Google Ads, SEO. Free business growth consultation.",
-    siteName: "Cynlex Version 2",
+    siteName: "Cynlex Digital",
     type: "website",
   },
 };
@@ -43,10 +43,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${roboto.variable} antialiased text-foreground font-sans selection:bg-[#C71F42] selection:text-white`}
+        className={`${roboto.variable} antialiased text-foreground font-sans selection:bg-[#2EC4B6] selection:text-[#0A1424]`}
         style={{
           "--font-mono": "'Courier New', monospace",
-          background: "linear-gradient(120deg, #060000 0%, #2F000A 35%, #9A0E28 70%, #C71F42 100%)",
+          background: "linear-gradient(135deg, #0A1424 0%, #152238 35%, #1F3047 70%, #0F0E47 100%)",
           backgroundAttachment: "fixed",
         } as React.CSSProperties}
       >

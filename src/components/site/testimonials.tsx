@@ -35,7 +35,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="bg-[#1a0a0e] py-16 md:py-24 border-t border-[#3a1518]">
+    <section id="testimonials" className="bg-[#152238] py-16 md:py-24 border-t border-[rgba(46, 196, 182, 0.15)]">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10">
         {/* Header */}
         <div className="mb-8 sm:mb-10 md:mb-12">
@@ -70,22 +70,22 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group relative aspect-[4/5] overflow-hidden bg-[#060000] rounded-2xl border border-[#3a1518] backdrop-blur-sm transition-all duration-500 hover:border-[#C71F42]/50 hover:shadow-[0_0_40px_rgba(199,31,66,0.15)]"
+              className="group relative aspect-[4/5] overflow-hidden bg-[#0A1424] rounded-2xl border border-[rgba(46, 196, 182, 0.15)] backdrop-blur-sm transition-all duration-500 hover:border-[#2EC4B6]/50 hover:shadow-[0_0_40px_rgba(199,31,66,0.15)]"
             >
               {/* Top-edge glass highlight */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C71F42]/30 to-transparent z-20" />
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2EC4B6]/30 to-transparent z-20" />
 
               {/* Video review placeholder — replace with real video later */}
-              <div className="relative h-1/2 overflow-hidden bg-gradient-to-br from-[#1a0a0e] to-[#2a0a10] flex items-center justify-center">
+              <div className="relative h-1/2 overflow-hidden bg-gradient-to-br from-[#152238] to-[#1F3047] flex items-center justify-center">
                 <div
                   className="absolute inset-0 opacity-30 blur-2xl pointer-events-none"
-                  style={{ background: "radial-gradient(circle at center, #C71F42 0%, transparent 70%)" }}
+                  style={{ background: "radial-gradient(circle at center, #2EC4B6 0%, transparent 70%)" }}
                 />
                 {t.videoUrl ? (
                   <video src={t.videoUrl} controls className="relative w-full h-full object-cover" />
                 ) : (
                   <div className="relative flex flex-col items-center gap-3 text-center p-6">
-                    <div className="h-16 w-16 rounded-full bg-[#C71F42] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <div className="h-16 w-16 rounded-full bg-[#2EC4B6] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Play size={24} className="text-black ml-1" fill="currentColor" />
                     </div>
                     <p className="text-xs font-mono tracking-[0.2em] uppercase text-white/40">
@@ -94,9 +94,9 @@ export default function Testimonials() {
                   </div>
                 )}
                 {/* Rating badge */}
-                <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#060000]/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#3a1518]">
+                <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#0A1424]/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-[rgba(46, 196, 182, 0.15)]">
                   {Array.from({ length: t.rating }).map((_, idx) => (
-                    <Star key={idx} size={10} className="text-[#C71F42]" fill="currentColor" />
+                    <Star key={idx} size={10} className="text-[#2EC4B6]" fill="currentColor" />
                   ))}
                 </div>
               </div>
@@ -104,16 +104,16 @@ export default function Testimonials() {
               {/* Quote section */}
               <div className="relative h-1/2 p-5 sm:p-6 md:p-7 flex flex-col justify-between">
                 <div>
-                  <span className="absolute top-3 left-5 font-display font-bold text-5xl leading-none text-[#C71F42]/40 select-none">
+                  <span className="absolute top-3 left-5 font-display font-bold text-5xl leading-none text-[#2EC4B6]/40 select-none">
                     &ldquo;
                   </span>
                   <p className="mt-4 text-sm md:text-base text-white/75 leading-relaxed italic pl-6">
                     {t.quote}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-[#3a1518]">
+                <div className="pt-4 border-t border-[rgba(46, 196, 182, 0.15)]">
                   <p className="font-display font-bold text-base text-white">{t.name}</p>
-                  <p className="mt-0.5 text-[10px] font-mono tracking-[0.2em] uppercase text-[#C71F42]">
+                  <p className="mt-0.5 text-[10px] font-mono tracking-[0.2em] uppercase text-[#2EC4B6]">
                     {t.role}
                   </p>
                 </div>

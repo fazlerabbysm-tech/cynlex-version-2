@@ -23,7 +23,7 @@ export default function PageShell({ children }: PageShellProps) {
       className="min-h-screen flex flex-col text-white relative"
       style={{
         background:
-          "linear-gradient(120deg, #060000 0%, #2F000A 35%, #9A0E28 70%, #C71F42 100%)",
+          "linear-gradient(135deg, #0A1424 0%, #152238 35%, #1F3047 70%, #0F0E47 100%)",
         backgroundAttachment: "fixed",
       }}
     >
