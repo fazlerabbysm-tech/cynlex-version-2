@@ -6,6 +6,7 @@ import BrandMarquee from "@/components/site/marquee";
 import StatsValues from "@/components/site/stats-values";
 import Services from "@/components/site/services";
 import WorkShowcase from "@/components/site/work-showcase";
+import Testimonials from "@/components/site/testimonials";
 import FinalCTA from "@/components/site/final-cta";
 import FAQ from "@/components/site/faq";
 import Footer from "@/components/site/footer";
@@ -38,10 +39,13 @@ export default function Home() {
         {/* 05 — Work showcase — links to /portfolio/<slug> */}
         <WorkShowcase />
 
-        {/* 06 — Final call to action */}
+        {/* 06 — Testimonials — client video reviews */}
+        <Testimonials />
+
+        {/* 07 — Final call to action */}
         <FinalCTA />
 
-        {/* 07 — FAQ */}
+        {/* 08 — FAQ */}
         <FAQ />
       </main>
       <Footer className="relative z-10" />

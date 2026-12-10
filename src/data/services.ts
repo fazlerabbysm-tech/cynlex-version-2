@@ -1,7 +1,6 @@
 export interface SubService {
   title: string;
   desc: string;
-  image: string;
 }
 
 export interface ProcessStep {
@@ -20,276 +19,399 @@ export interface WorkCard {
   title: string;
   cat: string;
   image: string;
+  href: string;
+}
+
+export interface PricingModel {
+  name: string;
+  starting: string;
+  bestFor: string;
+  desc: string;
 }
 
 export interface ServiceDetail {
   slug: string;
   no: string;
   name: string;
+  tagline: string;
   heroTitle: string;
   heroOutcome: string;
+  heroImage: string;
   bestFor: string[];
-  notSureText: string;
   problemTitle: string;
   problemPoints: string[];
-  problemImage: string;
   includedTitle: string;
   subServices: SubService[];
   processTitle: string;
   processSteps: ProcessStep[];
-  processImage: string;
   deliverablesTitle: string;
   deliverablesScope: string;
   deliverablesStarting: string;
-  deliverablesImage: string;
-  relatedWork: WorkCard[];
-  caseStudyImage: string;
+  pricingModels: PricingModel[];
   caseStudyMetric: string;
   caseStudyQuote: string;
   caseStudyAuthor: string;
+  caseStudySlug: string;
+  relatedWork: WorkCard[];
   faqTitle: string;
   faqs: FAQItem[];
-  relatedServices: string[];
+  relatedServices: { slug: string; name: string; no: string }[];
 }
 
 export const serviceDetails: ServiceDetail[] = [
   {
-    slug: "ui-ux",
+    slug: "web-development",
     no: "01",
-    name: "UI/UX Design",
-    heroTitle: "Interfaces that feel inevitable.",
+    name: "Website Development",
+    tagline: "Fast, mobile-first websites engineered for conversion",
+    heroTitle: "Beautiful websites that turn visitors into customers.",
     heroOutcome:
-      "We design digital products that users love at first click. From research to wireframes to pixel-perfect interfaces — every screen is intentional, accessible, and conversion-optimized.",
-    bestFor: ["SaaS startups", "Mobile apps", "E-commerce platforms"],
-    notSureText: "Not sure it fits? Talk to us",
-    problemTitle: "Your product is hard to use",
+      "Custom-built, mobile-first websites with modern tech (Next.js, React) optimized for Bangladesh's mobile-first audience. E-commerce with bKash/Nagad integration available.",
+    heroImage: "/images/svc-web-development.jpg",
+    bestFor: [
+      "E-commerce stores needing bKash/Nagad",
+      "Service businesses wanting leads",
+      "Corporate sites that need credibility",
+    ],
+    problemTitle: "Your website isn't pulling its weight",
     problemPoints: [
-      "Users drop off at the same point in your funnel",
-      "Your interface looks different on every screen",
-      "Onboarding takes too many steps and users abandon",
-      "Design and development are out of sync — devs build what's not designed",
-      "You have no design system, so every new feature starts from scratch",
+      "Slow load times on mobile (where 80%+ of Bangladesh browses) kill your conversion rate",
+      "Outdated design makes your business look smaller than it actually is",
+      "No payment gateway integration means lost sales from bKash/Nagad users",
+      "You can't update content yourself — every change requires a developer",
+      "Poor SEO foundations mean Google can't find you even when customers search",
     ],
-    problemImage: "/images/detail-ecommerce-problem.jpg",
-    includedTitle: "What's included",
+    includedTitle: "What our web development includes",
     subServices: [
-      { title: "User Research", desc: "Interviews, surveys, and usability testing to understand your users before we design.", image: "/images/detail-ecommerce-sub-photo.jpg" },
-      { title: "Wireframing & Prototyping", desc: "Low-fi to high-fi prototypes in Figma — testable before a single line of code.", image: "/images/detail-ecommerce-sub-copy.jpg" },
-      { title: "Interface Design", desc: "Pixel-perfect UI with consistent spacing, typography, and interaction states.", image: "/images/detail-ecommerce-sub-arch.jpg" },
-      { title: "Design System", desc: "A reusable component library that keeps your product consistent as it scales.", image: "/images/detail-ecommerce-sub-pim.jpg" },
+      { title: "Custom Web Design", desc: "Pixel-perfect, brand-aligned design that makes your business look world-class." },
+      { title: "Frontend Development", desc: "Built with Next.js, React, and modern TypeScript for speed and maintainability." },
+      { title: "E-commerce Integration", desc: "bKash, Nagad, SSL Commerz, and international gateways (Stripe, PayPal) wired up." },
+      { title: "CMS Integration", desc: "WordPress, Sanity, or Strapi — your team can update content without a developer." },
+      { title: "Performance Optimization", desc: "90+ Lighthouse scores, sub-2s load times, optimized for slow mobile connections." },
+      { title: "SEO Foundations", desc: "Technical SEO baked in — schema markup, sitemaps, fast indexing, semantic HTML." },
     ],
-    processTitle: "How we work",
+    processTitle: "How we build your website",
     processSteps: [
-      { step: "01", title: "Discover", desc: "We interview users, audit your current product, and map the journey.", duration: "Week 1" },
-      { step: "02", title: "Define", desc: "We define the information architecture, user flows, and key screens.", duration: "Week 1–2" },
-      { step: "03", title: "Design", desc: "We design high-fidelity interfaces and build a clickable prototype in Figma.", duration: "Week 2–4" },
-      { step: "04", title: "Deliver", desc: "We hand off a complete design system, specs, and assets to your dev team.", duration: "Week 5" },
+      { step: "01", title: "Discovery & Audit", desc: "Deep-dive into your business, audience, and competitors. Audit current site if exists.", duration: "Week 1" },
+      { step: "02", title: "Design & Wireframe", desc: "Wireframes, then high-fidelity Figma design — you approve before any code is written.", duration: "Week 2" },
+      { step: "03", title: "Develop & Integrate", desc: "Build with modern tech, integrate payments, set up CMS, mobile-responsive testing.", duration: "Week 3–4" },
+      { step: "04", title: "Launch & Optimize", desc: "Deploy to production, monitor performance, train your team on CMS, 30-day support.", duration: "Week 5" },
     ],
-    processImage: "/images/detail-ecommerce-process.jpg",
-    deliverablesTitle: "Deliverables & scope",
+    deliverablesTitle: "Engagement & pricing models",
     deliverablesScope:
-      "Full UI/UX design for one product: user research, wireframes, high-fidelity designs, interactive prototype, and a design system with 30+ components.",
-    deliverablesStarting: "Starting from $8,000",
-    deliverablesImage: "/images/detail-ecommerce-deliverables.jpg",
-    relatedWork: [
-      { title: "Nexus Pay", cat: "Fintech app · 40 screens", image: "/images/detail-ecommerce-work-1.jpg" },
-      { title: "Bloom Health", cat: "Telehealth · Web + mobile", image: "/images/detail-ecommerce-work-2.jpg" },
-      { title: "Orbit SaaS", cat: "B2B dashboard · Design system", image: "/images/detail-ecommerce-work-3.jpg" },
+      "Full custom website: design, frontend, backend, payment integration, CMS, deployment, and 30-day post-launch support.",
+    deliverablesStarting: "Starting from ৳45,000",
+    pricingModels: [
+      {
+        name: "Fixed-Scope Project",
+        starting: "৳45,000",
+        bestFor: "New websites, redesigns, landing pages",
+        desc: "Clear deliverables, locked timeline, milestone reviews, full source code ownership on handoff.",
+      },
+      {
+        name: "E-commerce Build",
+        starting: "৳85,000",
+        bestFor: "Online stores with bKash/Nagad integration",
+        desc: "Full e-commerce: product catalog, cart, checkout, payment gateway, order management, analytics.",
+      },
+      {
+        name: "Monthly Retainer",
+        starting: "৳15,000/month",
+        bestFor: "Ongoing updates, security, new features",
+        desc: "Dedicated developer hours, security patches, performance monitoring, priority support.",
+      },
     ],
-    caseStudyImage: "/images/detail-ecommerce-casestudy.jpg",
-    caseStudyMetric: "+52% user retention",
+    caseStudyMetric: "40%+ sales increase",
     caseStudyQuote:
-      "They redesigned our entire app in 5 weeks. User retention jumped 52% in the first month after launch. The design system they built is still the backbone of our product.",
-    caseStudyAuthor: "Aisha Rahman, Product Lead at Nexus Pay",
+      "We redesigned their entire website from scratch — and the results spoke for themselves. BD71 Pet Shop saw a 40%+ increase in sales within months of launching.",
+    caseStudyAuthor: "Cynlex Team — BD71 Pet Shop Project",
+    caseStudySlug: "bd71-pet-shop",
+    relatedWork: [
+      { title: "BD71 Pet Shop", cat: "Web Development · 40%+ sales", image: "/images/portfolio-bd71-pet-shop.jpg", href: "/portfolio/bd71-pet-shop" },
+      { title: "BD71Shop", cat: "Web Development · WordPress build", image: "/images/portfolio-bd71shop.jpg", href: "/portfolio/bd71shop" },
+      { title: "Zaara's Beauty Lounge", cat: "Web Development + SEO", image: "/images/portfolio-zaara-beauty.jpg", href: "/portfolio/zaara-beauty-lounge" },
+    ],
     faqTitle: "Frequently asked questions",
     faqs: [
-      { q: "Do you work with our existing development team?", a: "Absolutely. We design in Figma and hand off developer-ready specs, assets, and a component library. We also do dev handoff calls to walk your team through every detail." },
-      { q: "Can you redesign an existing product or only new ones?", a: "Both. For existing products, we start with a UX audit to identify what's working and what's not. We don't throw away what works — we evolve it." },
-      { q: "What tools do you use?", a: "Figma for design and prototyping, FigJam for flows and workshops, and we can export to your preferred handoff format. We also work with Storybook if you need living documentation." },
-      { q: "Do you do user testing?", a: "Yes. We run moderated and unmoderated usability tests with your target users. We use the findings to iterate before development — saving you from building the wrong thing." },
-      { q: "How do you handle accessibility?", a: "We design to WCAG 2.1 AA standards by default — color contrast, keyboard navigation, screen reader compatibility, and focus states. Accessibility is not an add-on; it's built in." },
-      { q: "What if we need ongoing design support?", a: "Many clients move to a monthly retainer after the initial project. We become your design team — handling new features, iterations, and design QA as your product evolves." },
+      { q: "Do you build with WordPress or custom code?", a: "Both. For e-commerce and content-heavy sites we recommend WordPress with custom themes. For performance-critical sites we build with Next.js + React + TypeScript. We'll recommend the right stack based on your needs." },
+      { q: "Can you integrate bKash and Nagad?", a: "Yes. We have working integrations with bKash, Nagad, SSL Commerz, and international gateways like Stripe and PayPal. We've deployed these for multiple Bangladeshi e-commerce stores." },
+      { q: "How long does a website take to build?", a: "Landing pages: 1–2 weeks. Standard business websites: 4–5 weeks. E-commerce stores: 6–8 weeks. Complex web applications: 8–12 weeks. We'll give you an exact timeline after the discovery call." },
+      { q: "Will my site work well on mobile?", a: "Absolutely. 80%+ of Bangladeshi users browse on mobile, so we build mobile-first. Every site is tested on real devices across screen sizes, with focus on slow 3G performance." },
+      { q: "Can I update content myself?", a: "Yes. We integrate a CMS (WordPress, Sanity, or Strapi) so your team can update text, images, products, and blog posts without touching code. We provide training videos in Bengali and English." },
+      { q: "Do you offer post-launch support?", a: "Every project includes 30 days of free post-launch support. After that, you can move to a monthly retainer for ongoing updates, security patches, and priority support." },
     ],
-    relatedServices: ["Motion Graphics", "Digital Marketing", "Web & App Development"],
+    relatedServices: [
+      { slug: "meta-ads", name: "Meta Ads", no: "02" },
+      { slug: "google-ads", name: "Google Ads", no: "03" },
+      { slug: "seo", name: "Search Engine Optimization", no: "04" },
+    ],
   },
 
   {
-    slug: "motion-graphics",
+    slug: "meta-ads",
     no: "02",
-    name: "Motion Graphics",
-    heroTitle: "Stories that move.",
+    name: "Meta Ads",
+    tagline: "Facebook & Instagram ads that drive qualified leads",
+    heroTitle: "Meta ads engineered for Bangladeshi buyers.",
     heroOutcome:
-      "We create motion graphics that capture attention in the first 3 seconds. Brand films, social ads, explainer videos, and product animations — every frame designed to stop the scroll and drive action.",
-    bestFor: [" Brands launching campaigns", "SaaS companies", "Social media teams"],
-    notSureText: "Not sure it fits? Talk to us",
-    problemTitle: "Your content doesn't stop the scroll",
+      "Facebook & Instagram ad campaigns with detailed audience targeting, scroll-stopping creatives, and continuous optimization. We help Bangladeshi businesses from Dhaka to Chittagong turn ad spend into revenue.",
+    heroImage: "/images/svc-meta-ads.jpg",
+    bestFor: [
+      "E-commerce brands scaling ROAS",
+      "Local service businesses",
+      "DTC brands targeting Bangladeshi audiences",
+    ],
+    problemTitle: "Why your Meta ads aren't profitable",
     problemPoints: [
-      "Your social posts get lost in the feed within seconds",
-      "Static images don't communicate your product's value",
-      "You need video but don't have a production team",
-      "Your explainer videos look dated and amateur",
-      "Ad fatigue is killing your campaign performance",
+      "Ad spend rises every month while conversions stay flat — no clear return",
+      "Boosted posts and random creatives don't qualify buyers — just burn money",
+      "You're targeting 'interests' instead of intent-based custom audiences",
+      "No pixel tracking means you can't retarget warm leads or measure ROAS",
+      "Creative fatigue kills performance — your ads stop converting after 7 days",
     ],
-    problemImage: "/images/detail-color-problem.jpg",
-    includedTitle: "What's included",
+    includedTitle: "What our Meta Ads management includes",
     subServices: [
-      { title: "Brand Films", desc: "30–90 second cinematic brand stories that define who you are and why you matter.", image: "/images/detail-color-sub-audit.jpg" },
-      { title: "Social Ads", desc: "Scroll-stopping motion ads optimized for Instagram, TikTok, and YouTube.", image: "/images/detail-color-sub-system.jpg" },
-      { title: "Explainer Videos", desc: "Complex products made simple — animated explainers that convert viewers into users.", image: "/images/detail-color-sub-calibration.jpg" },
-      { title: "Product Animation", desc: "3D and 2D product animations that show features no photo could capture.", image: "/images/detail-color-sub-guide.jpg" },
+      { title: "Account Audit & Setup", desc: "Full audit of your ad account, pixel installation, conversion tracking, and audience research." },
+      { title: "Creative Production", desc: "Scroll-stopping ad creatives — static, video, and Reels — built specifically for Bangladeshi audiences." },
+      { title: "Audience Targeting", desc: "Custom audiences, lookalikes, interest stacks, and retargeting sequences tuned to your buyer journey." },
+      { title: "Campaign Management", desc: "Daily monitoring, bid optimization, A/B testing of hooks and offers, scaling what works." },
+      { title: "Conversion Tracking", desc: "Server-side pixel, Conversions API, and CRM pipeline sync so you know exact ROAS." },
+      { title: "Reporting & Analytics", desc: "Weekly performance reports with revenue attribution, not just impressions and clicks." },
     ],
-    processTitle: "How we work",
+    processTitle: "How we run your Meta Ads",
     processSteps: [
-      { step: "01", title: "Script", desc: "We write a script that hooks in 3 seconds and delivers your message in 30–90 seconds.", duration: "Week 1" },
-      { step: "02", title: "Storyboard", desc: "We create frame-by-frame storyboards and style frames for approval.", duration: "Week 1–2" },
-      { step: "03", title: "Animate", desc: "We design and animate every frame — typography, illustration, and 3D elements.", duration: "Week 2–4" },
-      { step: "04", title: "Deliver", desc: "We deliver in all formats — vertical, square, horizontal — ready for every platform.", image: "", duration: "Week 4–5" },
+      { step: "01", title: "Audit & Strategy", desc: "Audit existing account, study your audience, study competitors, design campaign structure.", duration: "Week 1" },
+      { step: "02", title: "Creative Production", desc: "Produce 6–12 ad creatives (video + static), write hooks and copy, A/B test angles.", duration: "Week 2" },
+      { step: "03", title: "Launch & Optimize", desc: "Launch campaigns, monitor daily, kill losers, scale winners, refresh creatives weekly.", duration: "Week 3+" },
+      { step: "04", title: "Scale & Report", desc: "Scale winning campaigns, expand audiences, deliver weekly revenue reports and monthly deep-dives.", duration: "Ongoing" },
     ],
-    processImage: "/images/detail-color-process.jpg",
-    deliverablesTitle: "Deliverables & scope",
+    deliverablesTitle: "Engagement & pricing models",
     deliverablesScope:
-      "One motion graphics package: script, storyboard, animation, sound design, and delivery in 3 aspect ratios. Includes 2 rounds of revisions.",
-    deliverablesStarting: "Starting from $5,000",
-    deliverablesImage: "/images/detail-color-deliverables.jpg",
-    relatedWork: [
-      { title: "Pulse Fintech", cat: "Brand film · 60s", image: "/images/detail-color-work-1.jpg" },
-      { title: "Lumen App", cat: "Explainer · 90s", image: "/images/detail-color-work-2.jpg" },
-      { title: "Vertex Labs", cat: "Social ads · 6 formats", image: "/images/detail-color-work-3.jpg" },
+      "Full Meta Ads management: account setup, creative production, campaign management, conversion tracking, and weekly reporting. Minimum 3-month engagement.",
+    deliverablesStarting: "Starting from ৳25,000/month",
+    pricingModels: [
+      {
+        name: "Starter — Local Business",
+        starting: "৳25,000/month + ad spend",
+        bestFor: "Service businesses, local shops",
+        desc: "Up to ৳50,000/month ad spend. 4 active campaigns, weekly reporting, bi-weekly creative refresh.",
+      },
+      {
+        name: "Growth — E-commerce",
+        starting: "৳45,000/month + ad spend",
+        bestFor: "E-commerce stores scaling ROAS",
+        desc: "Up to ৳2,00,000/month ad spend. 8 active campaigns, daily monitoring, weekly creative refresh, dedicated account manager.",
+      },
+      {
+        name: "Scale — High Volume",
+        starting: "Custom quote",
+        bestFor: "Brands spending ৳2L+/month on ads",
+        desc: "Unlimited campaigns, full creative team, dedicated strategist, weekly strategy calls, server-side tracking.",
+      },
     ],
-    caseStudyImage: "/images/detail-color-casestudy.jpg",
-    caseStudyMetric: "3x engagement rate",
+    caseStudyMetric: "Ongoing monthly orders",
     caseStudyQuote:
-      "Our social engagement tripled after we switched to their motion content. The brand film alone drove 40% of our Q4 signups.",
-    caseStudyAuthor: "Omar Khalid, CMO at Pulse Fintech",
+      "We took over Zyro Fashion's Facebook Ads with detailed audience targeting and scroll-stopping creatives. The result: ongoing monthly orders driven by profitable ad spend.",
+    caseStudyAuthor: "Cynlex Team — Zyro Fashion Project",
+    caseStudySlug: "zyro-fashion",
+    relatedWork: [
+      { title: "Zyro Fashion", cat: "Meta Ads · Monthly orders", image: "/images/portfolio-zyro-fashion.jpg", href: "/portfolio/zyro-fashion" },
+      { title: "Shoe Brand", cat: "Meta Ads · E-commerce", image: "/images/portfolio-shoe-brand.jpg", href: "/portfolio/shoe-brand" },
+      { title: "SlimZenbd", cat: "Meta Ads · Health & Wellness", image: "/images/portfolio-slimzenbd.jpg", href: "/portfolio/slimzenbd" },
+    ],
     faqTitle: "Frequently asked questions",
     faqs: [
-      { q: "What software do you use for motion graphics?", a: "After Effects for 2D animation, Blender and Cinema 4D for 3D, and Premiere Pro for editing. We deliver in any format you need — MP4, WebM, GIF, or Lottie." },
-      { q: "Can you create Lottie animations for our app?", a: "Yes. We export lightweight Lottie files that play natively in iOS, Android, and web — perfect for onboarding flows, loading states, and micro-interactions." },
-      { q: "Do you write the script or do we?", a: "We can do either. Most clients give us a brief and we write the script. We also work with your copywriter if you have one — we'll adapt their words into a visual storyboard." },
-      { q: "How many revisions are included?", a: "Two rounds of revisions are standard. We present storyboards before animation, so you approve the direction before we invest in motion. Additional revisions are billed at an hourly rate." },
-      { q: "Can you match our brand guidelines?", a: "Absolutely. We work from your brand kit — colors, typography, logo, tone — and extend it into motion. If you don't have motion guidelines, we'll create them as part of the project." },
-      { q: "What's the turnaround time?", a: "A 60-second explainer typically takes 3–4 weeks. Social ad packages (6–15 second spots) can be delivered in 1–2 weeks. Rush delivery is available for an additional fee." },
+      { q: "What ad spend do you require to start?", a: "We recommend a minimum of ৳15,000/month in ad spend for Meta Ads. Below that, organic channels (SEO, content) are more cost-effective. We'll tell you honestly which channels make sense for your budget." },
+      { q: "Do you produce the ad creatives?", a: "Yes. We have an in-house creative team that produces static images, video ads, and Reels in Bengali and English. Creative is included in your monthly fee — no extra charge." },
+      { q: "How soon will I see results?", a: "Most clients see meaningful results (qualified leads or sales) within 2–4 weeks. Profitable scaling usually happens in months 2–3 as we optimize audiences and creatives." },
+      { q: "Can you run Instagram ads separately from Facebook?", a: "Yes. We can run Facebook-only, Instagram-only, or combined campaigns based on where your audience is. For Bangladeshi businesses, Facebook usually has the largest reach." },
+      { q: "How do you report on performance?", a: "Weekly performance reports with ROAS, CPA, revenue attributed, creative performance, and audience insights. You also get a live dashboard (Looker Studio) so you can check numbers anytime." },
+      { q: "Can you help with Messenger marketing?", a: "Yes. We set up Messenger auto-responders, lead capture flows, and retargeting sequences through Facebook Messenger. This is especially effective for Bangladeshi e-commerce." },
     ],
-    relatedServices: ["UI/UX Design", "Digital Marketing", "Web & App Development"],
+    relatedServices: [
+      { slug: "web-development", name: "Website Development", no: "01" },
+      { slug: "google-ads", name: "Google Ads", no: "03" },
+      { slug: "seo", name: "Search Engine Optimization", no: "04" },
+    ],
   },
 
   {
-    slug: "digital-marketing",
+    slug: "google-ads",
     no: "03",
-    name: "Digital Marketing",
-    heroTitle: "Growth, engineered.",
+    name: "Google Ads",
+    tagline: "Capture high-intent buyers searching for you",
+    heroTitle: "Google ads that capture buyers at the moment of intent.",
     heroOutcome:
-      "We build and run integrated digital marketing campaigns that drive measurable business growth. SEO, paid media, social, content, and analytics — all working together to acquire, engage, and retain customers.",
-    bestFor: ["Growing startups", "E-commerce brands", "B2B companies"],
-    notSureText: "Not sure it fits? Talk to us",
-    problemTitle: "Your marketing isn't driving growth",
+      "Search, Display, YouTube, and Performance Max campaigns optimized strictly for revenue. We capture Bangladeshi buyers actively searching for your services and turn clicks into qualified leads.",
+    heroImage: "/images/svc-google-ads.jpg",
+    bestFor: [
+      "Service businesses with high-intent keywords",
+      "B2B companies targeting decision-makers",
+      "E-commerce with product-specific searches",
+    ],
+    problemTitle: "Why your Google Ads waste money",
     problemPoints: [
-      "You're spending on ads but can't tell what's actually working",
-      "Your SEO traffic is flat or declining",
-      "Social media takes hours but produces no leads",
-      "Your email list isn't growing and open rates are dropping",
-      "You have data but no strategy — dashboards without decisions",
+      "You're paying for broad match keywords that bring irrelevant traffic",
+      "No negative keyword list means you're wasting spend on 'free' and 'cheap' searches",
+      "Landing pages don't match ad copy — Quality Score tanks, CPC rises",
+      "No conversion tracking means you can't tell which campaigns are actually profitable",
+      "You're not using Performance Max or smart bidding — missing 30%+ efficiency gains",
     ],
-    problemImage: "/images/detail-cgi-problem.jpg",
-    includedTitle: "What's included",
+    includedTitle: "What our Google Ads management includes",
     subServices: [
-      { title: "SEO & Content", desc: "Technical SEO, keyword strategy, and content that ranks — organic growth that compounds.", image: "/images/detail-cgi-sub-virtual.jpg" },
-      { title: "Paid Media", desc: "Google, Meta, and TikTok ads managed and optimized for ROAS, not just clicks.", image: "/images/detail-cgi-sub-product.jpg" },
-      { title: "Social Media", desc: "Organic social strategy, content calendars, and community management that builds brand.", image: "/images/detail-cgi-sub-mocap.jpg" },
-      { title: "Analytics & CRO", desc: "Conversion tracking, A/B testing, and funnel optimization — data-driven decisions.", image: "/images/detail-cgi-sub-finish.jpg" },
+      { title: "Account Audit & Restructure", desc: "Full audit, account restructuring, campaign architecture, and conversion tracking setup." },
+      { title: "Keyword Research", desc: "High-intent keyword mapping, negative keyword lists, and match-type strategy for your niche." },
+      { title: "Search Campaigns", desc: "Search ads with hyper-relevant ad copy, sitelink extensions, and landing page alignment." },
+      { title: "Performance Max", desc: "Google's AI-driven campaigns across Search, Display, YouTube, Discover, and Gmail — fully optimized." },
+      { title: "YouTube & Display", desc: "Brand awareness and retargeting across YouTube and Display network for Bangladeshi audiences." },
+      { title: "Conversion Tracking", desc: "Server-side tracking, GA4 integration, and CRM sync so you know exact cost per acquisition." },
     ],
-    processTitle: "How we work",
+    processTitle: "How we run your Google Ads",
     processSteps: [
-      { step: "01", title: "Audit", desc: "We audit your current marketing — channels, spend, conversion data, and competitor positioning.", duration: "Week 1" },
-      { step: "02", title: "Strategy", desc: "We build a 90-day marketing plan with channel mix, budget allocation, and KPIs.", duration: "Week 1–2" },
-      { step: "03", title: "Execute", desc: "We launch campaigns, create content, and manage ads across all channels.", duration: "Week 2+" },
-      { step: "04", title: "Optimize", desc: "Weekly reporting, A/B testing, and continuous optimization based on real data.", duration: "Ongoing" },
+      { step: "01", title: "Audit & Research", desc: "Audit existing account, research keywords, study competitors, identify quick wins.", duration: "Week 1" },
+      { step: "02", title: "Setup & Launch", desc: "Restructure account, build campaigns, install conversion tracking, write ad copy.", duration: "Week 2" },
+      { step: "03", title: "Optimize & Test", desc: "Daily monitoring, A/B test ad copy, expand negative keywords, tune smart bidding.", duration: "Week 3+" },
+      { step: "04", title: "Scale & Report", desc: "Scale winning campaigns, expand to new keyword verticals, deliver weekly revenue reports.", duration: "Ongoing" },
     ],
-    processImage: "/images/detail-cgi-process.jpg",
-    deliverablesTitle: "Deliverables & scope",
+    deliverablesTitle: "Engagement & pricing models",
     deliverablesScope:
-      "Full digital marketing management: strategy, SEO, paid media (up to $50K/month spend), social media, content, and monthly reporting. Minimum 3-month engagement.",
-    deliverablesStarting: "Starting from $4,000/month",
-    deliverablesImage: "/images/detail-cgi-deliverables.jpg",
-    relatedWork: [
-      { title: "Glow Skincare", cat: "D2C · 3x ROAS", image: "/images/detail-cgi-work-1.jpg" },
-      { title: "TaskFlow", cat: "B2B SaaS · 5x MQL growth", image: "/images/detail-cgi-work-2.jpg" },
-      { title: "Nomad Cafe", cat: "Local · 200% foot traffic", image: "/images/detail-cgi-work-3.jpg" },
+      "Full Google Ads management: account audit, campaign setup, conversion tracking, daily optimization, and weekly reporting. Minimum 3-month engagement.",
+    deliverablesStarting: "Starting from ৳30,000/month",
+    pricingModels: [
+      {
+        name: "Starter — Search Only",
+        starting: "৳30,000/month + ad spend",
+        bestFor: "Local service businesses",
+        desc: "Up to ৳50,000/month ad spend. Search campaigns only, weekly reporting, bi-weekly optimization.",
+      },
+      {
+        name: "Growth — Multi-Channel",
+        starting: "৳50,000/month + ad spend",
+        bestFor: "E-commerce & B2B scaling",
+        desc: "Up to ৳2,00,000/month ad spend. Search + PMax + YouTube, daily monitoring, weekly creative refresh.",
+      },
+      {
+        name: "Scale — Full Funnel",
+        starting: "Custom quote",
+        bestFor: "Brands spending ৳2L+/month",
+        desc: "All channels, full creative team, dedicated strategist, weekly strategy calls, GA4 + CRM integration.",
+      },
     ],
-    caseStudyImage: "/images/detail-cgi-casestudy.jpg",
-    caseStudyMetric: "5x return on ad spend",
+    caseStudyMetric: "32,000+ organic customers",
     caseStudyQuote:
-      "Within 4 months, Katella took us from burning money on ads to a 5x ROAS. Their data-driven approach replaced guesswork with strategy.",
-    caseStudyAuthor: "Fatima Al-Sayed, Founder at Glow Skincare",
+      "Our Google Ads + SEO combination drove 32,000+ organic customers to BD71Shop in 16 months. Search intent is the highest-converting traffic you can buy.",
+    caseStudyAuthor: "Cynlex Team — BD71Shop Project",
+    caseStudySlug: "bd71shop",
+    relatedWork: [
+      { title: "BD71Shop", cat: "Google Ads · 32K+ customers", image: "/images/portfolio-bd71shop.jpg", href: "/portfolio/bd71shop" },
+      { title: "Dailyneed", cat: "Google Ads + Marketing", image: "/images/portfolio-dailyneed.jpg", href: "/portfolio/dailyneed" },
+      { title: "Zaara's Beauty Lounge", cat: "Google Ads + SEO", image: "/images/portfolio-zaara-beauty.jpg", href: "/portfolio/zaara-beauty-lounge" },
+    ],
     faqTitle: "Frequently asked questions",
     faqs: [
-      { q: "Do you require a minimum ad spend budget?", a: "We recommend a minimum of $5,000/month in ad spend for paid media management. Below that, organic channels (SEO, social, content) are more cost-effective. We'll tell you honestly which channels make sense for your budget." },
-      { q: "How soon will we see results?", a: "Paid media can show results within 2–4 weeks. SEO typically takes 3–6 months for meaningful traffic gains. Social and content compound over 6–12 months. We set realistic expectations in our strategy document." },
-      { q: "Do you work with our existing marketing team?", a: "Yes. We can act as your entire marketing department or extend your in-house team. We've worked with solo founders, 10-person marketing teams, and everything in between." },
-      { q: "What platforms do you manage ads on?", a: "Google Ads (Search, Display, YouTube), Meta (Facebook, Instagram), TikTok, LinkedIn, and X. We also handle programmatic display through Google Display Network." },
-      { q: "How do you report on performance?", a: "Monthly performance reports with channel-level breakdowns, ROAS, CPA, and trend analysis. We also provide a live dashboard (Google Looker or GA4) so you can check numbers anytime." },
-      { q: "Can you help with email marketing?", a: "Yes. We design and write email campaigns, manage automation flows (Klaviyo, Mailchimp, HubSpot), and optimize deliverability and open rates. Email is one of the highest-ROI channels we manage." },
+      { q: "What ad spend do you require to start?", a: "We recommend a minimum of ৳20,000/month in ad spend for Google Ads. Search campaigns can be profitable at lower budgets; PMax and YouTube need higher budgets to scale." },
+      { q: "Do you handle the ad copy?", a: "Yes. We write all ad copy, sitelink extensions, call extensions, and structured snippets. Copy is A/B tested weekly to find what converts best for your audience." },
+      { q: "How soon will I see results?", a: "Search campaigns can show qualified leads within 1–2 weeks. PMax and YouTube typically need 3–4 weeks to optimize. Meaningful scale happens in months 2–3." },
+      { q: "Do you do Google Ads in Bengali?", a: "Yes. We write and run ads in both Bengali and English based on your target audience. For Bangladeshi local businesses, Bengali ad copy often outperforms English." },
+      { q: "Can you track phone calls and WhatsApp leads?", a: "Yes. We set up Google's call tracking, WhatsApp click tracking, and form-fill tracking so every conversion is attributed. You'll know exactly which campaigns drive phone calls vs. form leads." },
+      { q: "How do you report on performance?", a: "Weekly reports with cost per acquisition, conversion rate, ROAS, and revenue attributed. You get a live Looker Studio dashboard and monthly deep-dive call." },
     ],
-    relatedServices: ["UI/UX Design", "Motion Graphics", "Web & App Development"],
+    relatedServices: [
+      { slug: "web-development", name: "Website Development", no: "01" },
+      { slug: "meta-ads", name: "Meta Ads", no: "02" },
+      { slug: "seo", name: "Search Engine Optimization", no: "04" },
+    ],
   },
 
   {
-    slug: "web-app-dev",
+    slug: "seo",
     no: "04",
-    name: "Web & App Development",
-    heroTitle: "Built to scale.",
+    name: "Search Engine Optimization",
+    tagline: "Rank higher on Google with data-driven SEO",
+    heroTitle: "SEO that compounds organic demand for years.",
     heroOutcome:
-      "We design and build web applications, mobile apps, and websites that are fast, accessible, and maintainable. From MVP to enterprise — clean code, modern stack, and devOps that doesn't keep you up at night.",
-    bestFor: ["Startups building MVPs", "SaaS companies", "E-commerce brands"],
-    notSureText: "Not sure it fits? Talk to us",
-    problemTitle: "Your tech stack is holding you back",
+      "Technical SEO, content optimization, and local SEO that put your business where Bangladeshi customers are searching. 53% of website traffic comes from organic search — we help you capture your share.",
+    heroImage: "/images/svc-seo.jpg",
+    bestFor: [
+      "Local businesses wanting Google Maps visibility",
+      "E-commerce targeting product searches",
+      "Service businesses targeting intent keywords",
+    ],
+    problemTitle: "Why your SEO isn't working",
     problemPoints: [
-      "Your website is slow and loses visitors before it loads",
-      "Every new feature takes weeks because the codebase is a mess",
-      "Your app crashes on the devices your users actually use",
-      "You can't ship updates without breaking something else",
-      "Your developers left and no one understands the code",
+      "Your site is technically broken — Google can't crawl or index your pages properly",
+      "You're targeting broad keywords with high competition instead of long-tail intent",
+      "No content strategy means you publish random blog posts that never rank",
+      "Local SEO (Google Business Profile) is unoptimized — you don't show in Maps results",
+      "No backlink strategy means your domain authority stays low and competitors outrank you",
     ],
-    problemImage: "/images/detail-whitelabel-problem.jpg",
-    includedTitle: "What's included",
+    includedTitle: "What our SEO includes",
     subServices: [
-      { title: "Web Development", desc: "Next.js, React, and headless CMS — fast, SEO-friendly websites that scale.", image: "/images/detail-whitelabel-sub-design.jpg" },
-      { title: "Mobile Apps", desc: "React Native and Flutter — one codebase, iOS + Android, native performance.", image: "/images/detail-whitelabel-sub-dev.jpg" },
-      { title: "API & Backend", desc: "Node.js, PostgreSQL, and serverless — robust APIs that handle millions of requests.", image: "/images/detail-whitelabel-sub-motion.jpg" },
-      { title: "DevOps & Cloud", desc: "AWS, Vercel, CI/CD pipelines — automated deployments that ship with confidence.", image: "/images/detail-whitelabel-sub-am.jpg" },
+      { title: "Technical SEO Audit", desc: "Full crawl, index, and Core Web Vitals audit. Fix what's blocking Google from ranking you." },
+      { title: "Keyword Research", desc: "High-intent keyword mapping for your Bangladeshi audience — commercial, informational, and local." },
+      { title: "Content Optimization", desc: "Optimize existing pages, write new SEO content, and build topical authority clusters." },
+      { title: "Local SEO", desc: "Google Business Profile optimization, local citations, review strategy, and Maps ranking for Dhaka/Chittagong." },
+      { title: "Link Building", desc: "Earn high-quality backlinks from Bangladeshi and international sites in your niche — no spam." },
+      { title: "AI Search Optimization (GEO)", desc: "Get cited by ChatGPT, Perplexity, and Google AI Overviews with structured data and answer-first content." },
     ],
-    processTitle: "How we work",
+    processTitle: "How we run your SEO",
     processSteps: [
-      { step: "01", title: "Architecture", desc: "We define the tech stack, database schema, API design, and deployment strategy.", duration: "Week 1" },
-      { step: "02", title: "Build", desc: "We develop in 2-week sprints with weekly demos — you see progress every week.", duration: "Week 2+" },
-      { step: "03", title: "Test", desc: "Automated tests, QA across devices, and performance optimization before launch.", duration: "Ongoing" },
-      { step: "04", title: "Launch", desc: "We deploy to production, monitor performance, and hand off full documentation.", duration: "Go-live" },
+      { step: "01", title: "Technical Audit", desc: "Full crawl, index, and Core Web Vitals audit. Fix what's blocking Google from ranking you.", duration: "Week 1" },
+      { step: "02", title: "Keyword & Content Strategy", desc: "Map high-intent keywords, plan content clusters, and identify quick-win pages.", duration: "Week 2" },
+      { step: "03", title: "Execute & Optimize", desc: "Fix technical issues, optimize existing pages, publish new content, build local citations.", duration: "Month 2+" },
+      { step: "04", title: "Build Authority", desc: "Earn backlinks, expand content clusters, monitor rankings, scale what's working.", duration: "Ongoing" },
     ],
-    processImage: "/images/detail-whitelabel-process.jpg",
-    deliverablesTitle: "Deliverables & scope",
+    deliverablesTitle: "Engagement & pricing models",
     deliverablesScope:
-      "Full development of one web or mobile application: architecture, frontend, backend, API, testing, deployment, and 30 days post-launch support.",
-    deliverablesStarting: "Starting from $15,000",
-    deliverablesImage: "/images/detail-whitelabel-deliverables.jpg",
-    relatedWork: [
-      { title: "SwiftPay", cat: "Fintech app · React Native", image: "/images/detail-whitelabel-work-1.jpg" },
-      { title: "ArtHub", cat: "Marketplace · Next.js", image: "/images/detail-whitelabel-work-2.jpg" },
-      { title: "FitTrack", cat: "Health app · Flutter", image: "/images/detail-whitelabel-work-3.jpg" },
+      "Full SEO management: technical audit, content optimization, local SEO, link building, and monthly reporting. Minimum 6-month engagement (SEO compounds over time).",
+    deliverablesStarting: "Starting from ৳20,000/month",
+    pricingModels: [
+      {
+        name: "Local Business SEO",
+        starting: "৳20,000/month",
+        bestFor: "Service businesses targeting local searches",
+        desc: "GBP optimization, local citations, 4 SEO content pieces/month, monthly reporting. Best for Dhaka-based service businesses.",
+      },
+      {
+        name: "E-commerce SEO",
+        starting: "৳35,000/month",
+        bestFor: "Online stores targeting product searches",
+        desc: "Product page optimization, category page SEO, 8 content pieces/month, technical fixes, monthly reporting.",
+      },
+      {
+        name: "Enterprise SEO",
+        starting: "Custom quote",
+        bestFor: "Multi-location or competitive niches",
+        desc: "Full technical + content + link building, dedicated strategist, weekly reporting, multi-location SEO, AI Search (GEO) optimization.",
+      },
     ],
-    caseStudyImage: "/images/detail-whitelabel-casestudy.jpg",
-    caseStudyMetric: "99.9% uptime",
+    caseStudyMetric: "32,000+ organic customers in 16 months",
     caseStudyQuote:
-      "They rebuilt our entire platform in 10 weeks. We went from weekly crashes to 99.9% uptime. The codebase is so clean our new devs onboard in days, not weeks.",
-    caseStudyAuthor: "Khalid Mansour, CTO at SwiftPay",
+      "After their website launched, BD71Shop partnered with Cynlex for long-term SEO and web maintenance. In just 16 months, we brought them over 32,000 organic customers — turning search traffic into consistent revenue.",
+    caseStudyAuthor: "Cynlex Team — BD71Shop SEO Case Study",
+    caseStudySlug: "bd71shop-seo",
+    relatedWork: [
+      { title: "BD71Shop", cat: "SEO · 32K+ organic customers", image: "/images/portfolio-bd71shop.jpg", href: "/portfolio/bd71shop" },
+      { title: "BD71 Pet Shop", cat: "SEO + Web Development", image: "/images/portfolio-bd71-pet-shop.jpg", href: "/portfolio/bd71-pet-shop" },
+      { title: "Zaara's Beauty Lounge", cat: "SEO + Web Dev", image: "/images/portfolio-zaara-beauty.jpg", href: "/portfolio/zaara-beauty-lounge" },
+    ],
     faqTitle: "Frequently asked questions",
     faqs: [
-      { q: "What tech stack do you use?", a: "Frontend: Next.js, React, React Native, Flutter. Backend: Node.js, PostgreSQL, Prisma, serverless. Cloud: AWS, Vercel, Cloudflare. We choose the stack that fits your project — not the other way around." },
-      { q: "Can you work with our existing codebase?", a: "Yes. We do code audits, refactoring, and feature additions on existing codebases. We work in your repo, follow your conventions, and document everything we touch." },
-      { q: "Do you provide ongoing maintenance?", a: "Yes. After launch, we offer monthly maintenance retainers that include bug fixes, security updates, performance monitoring, and feature development. Most clients stay on maintenance long-term." },
-      { q: "How do you handle project management?", a: "We work in 2-week sprints with weekly demo calls. You get a dedicated project manager, a Slack/Discord channel, and access to our project tracker. No surprises — you always know what's happening." },
-      { q: "Do you sign NDAs and handle IP transfer?", a: "Yes. We sign an NDA before any work starts. All intellectual property — code, designs, assets — is transferred to you on final payment. You own everything." },
-      { q: "What if we need to scale the team?", a: "We can scale from 1 developer to a full team (frontend, backend, DevOps, QA) within 2 weeks. Our team is cross-trained, so adding capacity doesn't slow things down." },
+      { q: "How long does SEO take to show results?", a: "Technical fixes can show results in 2–4 weeks. Content optimization shows results in 2–3 months. Authority building (links, content clusters) compounds over 6–12 months. We set realistic expectations in our strategy document." },
+      { q: "Do you do SEO in Bengali?", a: "Yes. We optimize for both English and Bengali search queries. For Bangladeshi local businesses, Bengali SEO often has less competition and higher conversion rates." },
+      { q: "Can you guarantee #1 ranking?", a: "No reputable SEO agency can guarantee #1 ranking — Google's algorithm has 200+ factors. We can guarantee transparent execution, regular reporting, and measurable improvements in rankings, traffic, and conversions." },
+      { q: "Do you write the content?", a: "Yes. We have in-house content writers who produce SEO-optimized content in Bengali and English. Content is included in your monthly fee — typically 4–8 pieces per month depending on plan." },
+      { q: "Do you do local SEO for Google Maps?", a: "Yes. We optimize your Google Business Profile, build local citations (Yellow Pages Bangladesh, local directories), manage reviews, and improve your Maps ranking for Dhaka, Chittagong, and other cities." },
+      { q: "What is AI Search Optimization (GEO)?", a: "Generative Engine Optimization — getting your brand cited by ChatGPT, Perplexity, and Google AI Overviews. We use structured data, answer-first content, and entity clarity to make AI engines cite you as the source." },
     ],
-    relatedServices: ["UI/UX Design", "Motion Graphics", "Digital Marketing"],
+    relatedServices: [
+      { slug: "web-development", name: "Website Development", no: "01" },
+      { slug: "meta-ads", name: "Meta Ads", no: "02" },
+      { slug: "google-ads", name: "Google Ads", no: "03" },
+    ],
   },
 ];
+
+export function getServiceBySlug(slug: string): ServiceDetail | undefined {
+  return serviceDetails.find((s) => s.slug === slug);
+}

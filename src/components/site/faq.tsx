@@ -10,7 +10,7 @@ const faqs = [
     a: "We're a full-service marketing agency. Strategy, brand development, creative production, media planning and buying, digital marketing (SEO, SEM, social), content creation, and analytics. We work with brands across industries — from startups to enterprises.",
   },
   {
-    q: "Why should we choose Katella Digital?",
+    q: "Why should we choose Cynlex Version 2?",
     a: "We don't just execute tactics. We start with strategy, understand your business goals, and build integrated campaigns that drive measurable growth. Every campaign is tied to business outcomes — revenue, leads, market share — not vanity metrics.",
   },
   {

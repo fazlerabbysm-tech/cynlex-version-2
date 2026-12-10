@@ -6,26 +6,29 @@ const footerLinks = [
   {
     title: "Services",
     items: [
-      { label: "UI/UX Design", href: "#services" },
-      { label: "Motion Graphics", href: "#services" },
-      { label: "Digital Marketing", href: "#services" },
-      { label: "Web & App Dev", href: "#services" },
+      { label: "Website Development", href: "/services/web-development" },
+      { label: "Meta Ads", href: "/services/meta-ads" },
+      { label: "Google Ads", href: "/services/google-ads" },
+      { label: "SEO", href: "/services/seo" },
     ],
   },
   {
-    title: "Studio",
+    title: "Company",
     items: [
-      { label: "About", href: "#about" },
-      { label: "Work", href: "#work" },
-      { label: "FAQ", href: "#faq" },
+      { label: "About", href: "/about" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Connect",
     items: [
-      { label: "Instagram", href: "#" },
-      { label: "LinkedIn", href: "#" },
-      { label: "Behance", href: "#" },
+      { label: "Free Consultation", href: "/#contact" },
+      { label: "Facebook", href: "https://facebook.com/cynlex" },
+      { label: "Instagram", href: "https://instagram.com/cynlex" },
+      { label: "LinkedIn", href: "https://linkedin.com/company/cynlex" },
     ],
   },
 ];
@@ -60,16 +63,17 @@ export default function Footer() {
               <a href="#top" className="flex items-center gap-2 group mb-5 md:mb-6">
                 <span className="h-2.5 w-2.5 bg-[#C71F42] rounded-full transition-transform group-hover:scale-150" />
                 <span className="font-display font-bold tracking-tight text-lg md:text-xl">
-                  Katella <span className="font-light">Digital</span>
+                  Cynlex <span className="font-light">Version 2</span>
                 </span>
               </a>
               <p className="text-white/60 text-sm md:text-base max-w-sm leading-relaxed">
-                A full-service marketing agency built to drive business growth.
-                Strategy, creative, digital, and media — all under one roof.
+                Bangladesh's premier digital marketing agency. We help local businesses grow
+                online with Website Development, Meta Ads, Google Ads, and SEO. Free business
+                growth consultation available.
               </p>
               <div className="mt-8 md:mt-10 flex items-center gap-3 text-white/70 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C71F42] animate-pulse" />
-                Anaheim, CA · {time || "—"}
+                Dhaka, Bangladesh · {time || "—"}
               </div>
             </div>
 
@@ -108,14 +112,14 @@ export default function Footer() {
               color: "#C71F42",
             }}
           >
-            Katella Digital
+            Cynlex Version 2
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="border-t border-[#3a1518]">
           <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 py-5 sm:py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-xs font-mono tracking-[0.15em] uppercase text-white/40">
-            <span>© 2026 Katella Digital — Anaheim, CA</span>
+            <span>© 2026 Cynlex Version 2 — Dhaka, Bangladesh</span>
             <div className="flex flex-wrap gap-4 sm:gap-6">
               <a href="#" className="hover:text-[#C71F42] transition-colors">Privacy</a>
               <a href="#" className="hover:text-[#C71F42] transition-colors">Imprint</a>

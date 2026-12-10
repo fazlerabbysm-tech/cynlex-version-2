@@ -12,11 +12,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "UI/UX Design", href: "/services/ui-ux" },
-  { label: "Motion Graphics", href: "/services/motion-graphics" },
-  { label: "Digital Marketing", href: "/services/digital-marketing" },
-  { label: "Web & App Dev", href: "/services/web-app-dev" },
-  { label: "About", href: "/#about" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "Meta Ads", href: "/services/meta-ads" },
+  { label: "Google Ads", href: "/services/google-ads" },
+  { label: "SEO", href: "/services/seo" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {
@@ -78,7 +78,7 @@ export default function Navbar() {
               onDark ? "text-white" : "text-white"
             }`}
           >
-            Katella <span className="font-light">Digital</span>
+            Cynlex <span className="font-light">Version 2</span>
           </span>
         </Link>
 
@@ -108,7 +108,7 @@ export default function Navbar() {
               "bg-[#C71F42] text-white border-[#C71F42] hover:bg-transparent hover:text-[#C71F42]"
             }`}
           >
-            Get a Quote
+            Free Consultation
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </button>
         </div>
@@ -154,7 +154,7 @@ export default function Navbar() {
                 }}
                 className="mt-2 inline-flex items-center justify-center gap-2 bg-[#C71F42] text-white px-5 py-3 text-sm font-medium tracking-wide uppercase"
               >
-                Get a Quote →
+                Free Consultation →
               </button>
             </div>
           </motion.div>

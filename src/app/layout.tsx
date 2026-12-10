@@ -12,24 +12,25 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Katella Digital — Best Marketing Agency in Anaheim California",
+  title: "Cynlex Version 2 — Bangladesh's Premier Digital Marketing Agency",
   description:
-    "Katella Digital is a full-service marketing agency in Anaheim, Orange County, California. UI/UX design, motion graphics, digital marketing, and web & app development — all under one roof.",
+    "Cynlex Version 2 helps Bangladeshi businesses grow online with Website Development, Meta Ads, Google Ads, and SEO. Free business growth consultation available.",
   keywords: [
-    "marketing agency Anaheim",
-    "digital marketing California",
-    "full-service agency",
-    "Katella Digital",
-    "UI/UX design Anaheim",
-    "web development Orange County",
-    "advertising agency",
+    "digital marketing agency Bangladesh",
+    "web development Dhaka",
+    "Meta Ads Bangladesh",
+    "Google Ads Dhaka",
+    "SEO Bangladesh",
+    "Cynlex",
+    "free strategy consultation",
+    "business growth consultation",
   ],
-  authors: [{ name: "Katella Digital" }],
+  authors: [{ name: "Cynlex Version 2" }],
   openGraph: {
-    title: "Katella Digital — Best Marketing Agency in Anaheim California",
+    title: "Cynlex Version 2 — Bangladesh's Premier Digital Marketing Agency",
     description:
-      "Katella Digital is a full-service marketing agency in Anaheim, Orange County, California. UI/UX design, motion graphics, digital marketing, and web & app development.",
-    siteName: "Katella Digital",
+      "Website Development, Meta Ads, Google Ads, SEO. Free business growth consultation.",
+    siteName: "Cynlex Version 2",
     type: "website",
   },
 };
