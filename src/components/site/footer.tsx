@@ -21,6 +21,7 @@ const footerLinks = [
       { label: "About", href: "/about" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "Portfolio", href: "/portfolio" },
+      { label: "Refer & Earn", href: "/refer-and-earn" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],

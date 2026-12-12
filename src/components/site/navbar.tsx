@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
     label: "Company",
     dropdown: [
       { label: "About Us", href: "/about" },
+      { label: "Refer & Earn", href: "/refer-and-earn" },
       { label: "Careers", href: "/careers" },
     ],
   },
