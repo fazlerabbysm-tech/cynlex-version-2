@@ -8,8 +8,6 @@ import {
   ArrowUpRight,
   Layers,
   Sparkles,
-  CheckCircle2,
-  Building2,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import { portfolioDetails } from "@/data/portfolio";
@@ -41,40 +39,6 @@ const agencyImpact = [
 
 export default function PortfolioIndexPage() {
   const [activeCategory, setActiveCategory] = useState("all");
-
-  // Unique client roster with aggregated services & primary project link
-  const clientRoster = useMemo(() => {
-    const map = new Map<
-      string,
-      {
-        client: string;
-        industry: string;
-        services: Set<string>;
-        highlight: string;
-        slug: string;
-        year: string;
-      }
-    >();
-    for (const item of portfolioDetails) {
-      const existing = map.get(item.client);
-      if (existing) {
-        item.services.forEach((s) => existing.services.add(s));
-      } else {
-        map.set(item.client, {
-          client: item.client,
-          industry: item.industry,
-          services: new Set(item.services),
-          highlight: item.results[0] ? `${item.results[0].value} ${item.results[0].label}` : item.year,
-          slug: item.slug,
-          year: item.year,
-        });
-      }
-    }
-    return Array.from(map.values()).map((c) => ({
-      ...c,
-      servicesList: Array.from(c.services),
-    }));
-  }, []);
 
   const filtered = useMemo(
     () => portfolioDetails.filter((p) => matchesCategory(p.services, activeCategory)),
@@ -162,74 +126,8 @@ export default function PortfolioIndexPage() {
         </div>
       </section>
 
-      {/* ============ CLIENTS WE WORK WITH (ROSTER STRIP) ============ */}
-      <section className="relative violet-section-deep py-14 md:py-20 border-y border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1500px] px-5 sm:px-6 md:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div>
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#CA7AFF] flex items-center gap-2">
-                <Building2 size={13} />
-                Who We Work With
-              </span>
-              <h2 className="mt-2 font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#FFFCFF]">
-                Our Client Roster &amp;{" "}
-                <span className="italic font-light violet-text-gradient">What We Build</span>
-              </h2>
-            </div>
-            <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-white/45">
-              {clientRoster.length} Featured Partner Brands
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {clientRoster.map((c, idx) => (
-              <motion.div
-                key={c.client}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-              >
-                <Link
-                  href={`/portfolio/${c.slug}`}
-                  className="group block h-full p-5 rounded-2xl violet-glass-card"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CA7AFF]/80">
-                      0{idx + 1} · {c.year}
-                    </span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-white/40 group-hover:text-[#DB84F9] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                    />
-                  </div>
-                  <h3 className="mt-2.5 font-display font-bold text-lg text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors">
-                    {c.client}
-                  </h3>
-                  <p className="text-xs text-white/50 mt-0.5">{c.industry}</p>
-                  <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {c.servicesList.slice(0, 3).map((svc) => (
-                      <span
-                        key={svc}
-                        className="text-[10px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/25 text-[#FFE3FF]/85"
-                      >
-                        {svc}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#CA7AFF]/15 flex items-center gap-1.5 text-xs text-[#CA7AFF]">
-                    <CheckCircle2 size={13} className="shrink-0" />
-                    <span className="truncate font-medium">{c.highlight}</span>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ============ VISUAL WORK SHOWCASE + INTERACTIVE FILTERS ============ */}
-      <section className="relative violet-section-dark py-16 md:py-24">
+      <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1500px] px-5 sm:px-6 md:px-10">
           {/* Section Header + Category Filter Pills */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-14">
