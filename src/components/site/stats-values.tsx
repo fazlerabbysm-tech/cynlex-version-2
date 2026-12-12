@@ -1,13 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { agencyStats } from "@/data/agencyStats";
 
-const stats = [
-  { value: "9+", label: "Years of marketing experience" },
-  { value: "100+", label: "Successful campaigns delivered" },
-  { value: "250", label: "Trusting clients & partners" },
-  { value: "3", label: "Major regions covered" },
-];
+const stats = agencyStats;
 
 const values = [
   { title: "Think First", desc: "Strategy before tactics. We dig into your data, market, and audience before we touch a single creative asset." },

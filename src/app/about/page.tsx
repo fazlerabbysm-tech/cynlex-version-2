@@ -14,6 +14,7 @@ import {
   MapPin,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import { agencyStats } from "@/data/agencyStats";
 
 const values = [
   {
@@ -34,7 +35,7 @@ const values = [
   },
   {
     title: "Senior-only teams",
-    desc: "No junior account managers. You work directly with specialists who have 3+ years of hands-on experience.",
+    desc: "No junior account managers. You work directly with seasoned specialists backed by 6+ years of marketing experience.",
   },
   {
     title: "Revenue-tied goals",
@@ -74,15 +75,10 @@ const milestones = [
   { year: "2021", title: "Freelance Origins", desc: "Started delivering SEO, ads & web builds on Fiverr and Upwork for global clients." },
   { year: "2022", title: "Local BD Deep-Dive", desc: "Mastered Bangladeshi consumer psychology, mobile-first conversion, and bKash/Nagad e-commerce." },
   { year: "2023", title: "Cynlex Digital Founded", desc: "Launched with one uncompromising rule: results first, zero fluff, revenue-tied marketing." },
-  { year: "2024–26", title: "Full-Service Growth Partner", desc: "Expanded our Mirpur-1, Dhaka studio — scaling 50+ projects with web, SEO, Meta & Google Ads." },
+  { year: "2024–26", title: "Full-Service Growth Partner", desc: "Expanded our Mirpur-1, Dhaka studio — delivering 100+ successful campaigns for 25+ trusting clients & partners." },
 ];
 
-const stats = [
-  { value: "2023", label: "Founded" },
-  { value: "3+", label: "Years of Experience" },
-  { value: "50+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Retention" },
-];
+const stats = agencyStats;
 
 function TeamPortraitCard({ member, index }: { member: TeamMember; index: number }) {
   const [imgFailed, setImgFailed] = useState(false);

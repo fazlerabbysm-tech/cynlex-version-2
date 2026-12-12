@@ -10,6 +10,7 @@ import {
   getProjectCaseStudyUrl,
   type PortfolioDetail,
 } from "@/data/portfolio";
+import { agencyStats } from "@/data/agencyStats";
 
 const filterCategories = [
   { id: "all", label: "All Work" },
@@ -45,12 +46,7 @@ function matchesCategory(services: string[], catId: string) {
   return true;
 }
 
-const agencyImpact = [
-  { value: "12+", label: "Active Client Brands" },
-  { value: "50+", label: "Projects Shipped" },
-  { value: "32K+", label: "Organic Customers" },
-  { value: "40%+", label: "Sales Lift Delivered" },
-];
+const agencyImpact = agencyStats;
 
 function ClientLogoBadge({ project }: { project: PortfolioDetail }) {
   return (
