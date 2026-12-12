@@ -1,36 +1,63 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-const services = [
+interface ServiceItem {
+  no: string;
+  slug: string;
+  title: string;
+  shortTitle: string;
+  desc: string;
+  badge: string;
+  highlights: string[];
+  visualType: "image" | "meta-logo" | "google-ads-logo";
+  image?: string;
+}
+
+const services: ServiceItem[] = [
   {
     no: "01",
     slug: "web-development",
     title: "Website Development",
-    desc: "Fast, mobile-first websites engineered for conversion. Built with Next.js, optimized for Bangladesh's mobile-first audience. bKash/Nagad integration available.",
+    shortTitle: "Web Development",
+    desc: "Fast, mobile-first websites engineered for conversion. Built with Next.js & WordPress, optimized for Bangladesh's mobile-first buyers with bKash, Nagad & SSL Commerz.",
+    badge: "Conversion-First · Under 2s Load",
+    highlights: ["Next.js & WordPress", "bKash / Nagad Ready", "Mobile-First UI"],
+    visualType: "image",
     image: "/images/service-web-dev.jpg",
   },
   {
     no: "02",
     slug: "meta-ads",
     title: "Meta Ads",
-    desc: "Facebook & Instagram ad campaigns with detailed audience targeting, scroll-stopping creatives, and continuous optimization. Turn ad spend into revenue.",
-    image: "/images/service-meta-ads.jpg",
+    shortTitle: "Meta Ads",
+    desc: "Facebook & Instagram ad campaigns powered by precision audience targeting, scroll-stopping weekly creatives, and Conversion API (CAPI) tracking that turn ad spend into orders.",
+    badge: "Facebook · Instagram · CAPI",
+    highlights: ["Weekly Ad Creatives", "Audience & Retargeting", "ROAS Optimization"],
+    visualType: "meta-logo",
   },
   {
     no: "03",
     slug: "google-ads",
     title: "Google Ads",
-    desc: "Search, Display, YouTube, and Performance Max campaigns optimized strictly for revenue. Capture Bangladeshi buyers at the moment of intent.",
-    image: "/images/service-google-ads.jpg",
+    shortTitle: "Google Ads",
+    desc: "Search, Display, YouTube, and Performance Max campaigns engineered strictly for revenue — capturing high-intent Bangladeshi buyers at the exact moment they search.",
+    badge: "Search · YouTube · Performance Max",
+    highlights: ["High-Intent Search", "YouTube & Display", "Conversion Tracking"],
+    visualType: "google-ads-logo",
   },
   {
     no: "04",
     slug: "seo",
     title: "Search Engine Optimization",
-    desc: "Technical SEO, content optimization, and local SEO that put your business where Bangladeshi customers are searching. 53% of traffic comes from organic search.",
+    shortTitle: "SEO & GEO",
+    desc: "Technical SEO, high-intent content clusters, local Dhaka SEO, and AI Search Optimization (GEO) that put your brand #1 on Google, ChatGPT, and Perplexity.",
+    badge: "53% Organic Traffic · AI Search (GEO)",
+    highlights: ["Technical & Local SEO", "Content Clusters", "ChatGPT & AI Citations"],
+    visualType: "image",
     image: "/images/service-seo.jpg",
   },
 ];
@@ -39,137 +66,338 @@ interface Props {
   onServiceClick?: (slug: string) => void;
 }
 
+function MetaAdsLogoStage() {
+  return (
+    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8">
+      {/* Radiant violet & Meta-blue ambient aura */}
+      <div
+        className="pointer-events-none absolute h-72 w-72 rounded-full blur-[90px] opacity-60"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(0, 129, 251, 0.55) 0%, rgba(168, 85, 247, 0.45) 48%, transparent 74%)",
+        }}
+      />
+      {/* Subtle orbital rings */}
+      <div className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#CA7AFF]/20" />
+      <div className="pointer-events-none absolute h-88 w-88 rounded-full border border-dashed border-[#CA7AFF]/15" />
+
+      {/* Luminous Frosted Glass Tile housing Official Meta Logo */}
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 h-36 w-36 sm:h-40 sm:w-40 rounded-[32px] violet-luminous-tile flex items-center justify-center"
+      >
+        <svg viewBox="0 0 64 42" className="w-24 h-16 drop-shadow-[0_0_20px_rgba(0,129,251,0.55)]" fill="none">
+          <defs>
+            <linearGradient id="metaStageGrad" x1="2" y1="21" x2="62" y2="21" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0081FB" />
+              <stop offset="48%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#C084FC" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M10.5 34.5C6.2 34.5 3.5 30.8 3.5 25.4C3.5 15.8 9.9 6.5 17.5 6.5C22.4 6.5 26 9.8 30.8 17.4L32 19.3L33.2 17.4C38 9.8 41.6 6.5 46.5 6.5C54.1 6.5 60.5 15.8 60.5 25.4C60.5 30.8 57.8 34.5 53.5 34.5C48.7 34.5 45.6 31.1 41.2 23.8L36.1 15.4C34.2 12.2 33 11 32 11C31 11 29.8 12.2 27.9 15.4L22.8 23.8C18.4 31.1 15.3 34.5 10.5 34.5Z"
+            stroke="url(#metaStageGrad)"
+            strokeWidth="5.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.div>
+
+      {/* Sub-label + Facebook & Instagram channel pills */}
+      <div className="relative z-10 mt-6 flex items-center gap-3">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#1877F2] shadow-[0_0_8px_#1877F2]" />
+          Facebook Ads
+        </span>
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#E1306C] shadow-[0_0_8px_#E1306C]" />
+          Instagram Ads
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function GoogleAdsLogoStage() {
+  return (
+    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8">
+      {/* Radiant violet & Google Ads ambient glow */}
+      <div
+        className="pointer-events-none absolute h-72 w-72 rounded-full blur-[90px] opacity-55"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(66, 133, 244, 0.5) 0%, rgba(168, 85, 247, 0.45) 50%, transparent 75%)",
+        }}
+      />
+      {/* Subtle orbital rings */}
+      <div className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#CA7AFF]/20" />
+      <div className="pointer-events-none absolute h-88 w-88 rounded-full border border-dashed border-[#CA7AFF]/15" />
+
+      {/* Luminous Frosted Glass Tile housing Official Google Ads Logo */}
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 h-36 w-36 sm:h-40 sm:w-40 rounded-[32px] violet-luminous-tile flex items-center justify-center"
+      >
+        <svg viewBox="0 0 64 64" className="w-24 h-24 drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]" fill="none">
+          <path
+            d="M24.2 10.6L8.8 43.4C7.2 46.8 8.6 50.8 12 52.4C15.4 54 19.4 52.6 21 49.2L36.4 16.4C38 13 36.6 9 33.2 7.4C29.8 5.8 25.8 7.2 24.2 10.6Z"
+            fill="#FBBC04"
+          />
+          <path
+            d="M39.8 10.6L55.2 43.4C56.8 46.8 55.4 50.8 52 52.4C48.6 54 44.6 52.6 43 49.2L27.6 16.4C26 13 27.4 9 30.8 7.4C34.2 5.8 38.2 7.2 39.8 10.6Z"
+            fill="#4285F4"
+          />
+          <circle cx="15.2" cy="46.4" r="6.8" fill="#34A853" />
+        </svg>
+      </motion.div>
+
+      {/* Channel pills */}
+      <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#4285F4]" />
+          Search
+        </span>
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#FBBC04]" />
+          Display
+        </span>
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#34A853]" />
+          Performance Max
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function Services({ onServiceClick }: Props) {
-  const loop = [...services, ...services];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeService = services[activeIndex];
 
   return (
     <section
       id="services"
-      className="relative violet-section-dark text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
+      className="relative violet-section-dark text-white py-16 sm:py-20 md:py-28 overflow-hidden border-t border-[#CA7AFF]/20"
     >
-      {/* Header */}
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mb-8 sm:mb-10 md:mb-12">
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/80">
-            ( 04 ) — Capabilities
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/45 hidden sm:block">
-            Click a service to explore · Auto-rotating
-          </span>
+      {/* Container matched strictly to Hero max-w-[1440px] */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <span className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] block mb-4">
+              ( 04 ) — Capabilities
+            </span>
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold tracking-[-0.03em] leading-[0.96] text-4xl sm:text-5xl md:text-6xl text-[#FFFCFF]"
+            >
+              What can we{" "}
+              <span className="font-light italic violet-text-gradient">help you with?</span>
+            </motion.h2>
+          </div>
+
+          <p className="text-base text-white/65 max-w-md leading-relaxed">
+            Select any capability below to preview how we engineer websites, paid campaigns, and
+            organic growth for Bangladeshi brands.
+          </p>
         </div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
-        >
-          What can we
-          <br />
-          <span className="font-light italic violet-text-gradient">help you with?</span>
-        </motion.h2>
-      </div>
+        {/* Interactive Split Studio: Left Selectable Service List + Right Live Preview Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* LEFT: Interactive 4-Service Selector List */}
+          <div className="lg:col-span-6 flex flex-col gap-3.5">
+            {services.map((s, i) => {
+              const isActive = i === activeIndex;
+              return (
+                <div
+                  key={s.slug}
+                  onMouseEnter={() => setActiveIndex(i)}
+                  onClick={() => setActiveIndex(i)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveIndex(i);
+                    }
+                  }}
+                  className={`group relative rounded-2xl p-5 sm:p-6 transition-all duration-350 cursor-pointer border ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#24094A]/95 via-[#160530]/90 to-[#0C031B]/95 border-[#DB84F9]/65 shadow-[0_0_40px_rgba(168,85,247,0.28),inset_0_1px_0_rgba(255,227,255,0.3)]"
+                      : "bg-[#0B021A]/65 border-[#CA7AFF]/18 hover:border-[#CA7AFF]/45 hover:bg-[#130529]/70"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={`font-mono text-xs sm:text-sm font-semibold h-9 w-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                          isActive
+                            ? "bg-gradient-to-br from-[#8B3DFF] to-[#CA7AFF] text-[#FFFCFF] shadow-[0_0_18px_rgba(168,85,247,0.55)]"
+                            : "bg-[#170034]/80 border border-[#CA7AFF]/25 text-[#CA7AFF]"
+                        }`}
+                      >
+                        {s.no}
+                      </span>
+                      <h3
+                        className={`font-display font-bold text-xl sm:text-2xl tracking-tight transition-colors ${
+                          isActive ? "text-[#FFFCFF]" : "text-white/80 group-hover:text-white"
+                        }`}
+                      >
+                        {s.title}
+                      </h3>
+                    </div>
 
-      {/* Auto-rotating service cards marquee */}
-      <div className="marquee-pause relative">
-        <div className="flex w-max marquee-track-left-slow">
-          {loop.map((s, i) => (
-            <ServiceCard
-              key={i}
-              service={s}
-              total={services.length}
-              onClick={onServiceClick}
-            />
-          ))}
+                    <ArrowUpRight
+                      size={18}
+                      className={`shrink-0 transition-all duration-300 ${
+                        isActive
+                          ? "text-[#DB84F9] translate-x-0.5 -translate-y-0.5"
+                          : "text-white/35 group-hover:text-[#CA7AFF]"
+                      }`}
+                    />
+                  </div>
+
+                  {/* Expandable Description & Deliverables on Active */}
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed pl-0 sm:pl-13">
+                          {s.desc}
+                        </p>
+
+                        <div className="mt-4 pl-0 sm:pl-13 flex flex-wrap gap-2">
+                          {s.highlights.map((h) => (
+                            <span
+                              key={h}
+                              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-emerald-200"
+                            >
+                              <CheckCircle2 size={12} className="text-emerald-300" />
+                              {h}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-5 pl-0 sm:pl-13">
+                          {onServiceClick ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onServiceClick(s.slug);
+                              }}
+                              className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-[#DB84F9] hover:text-[#FFFCFF] transition-colors cursor-pointer"
+                            >
+                              Explore {s.shortTitle}
+                              <ArrowRight size={14} />
+                            </button>
+                          ) : (
+                            <Link
+                              href={`/services/${s.slug}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-[#DB84F9] hover:text-[#FFFCFF] transition-colors"
+                            >
+                              Explore {s.shortTitle}
+                              <ArrowRight size={14} />
+                            </Link>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* RIGHT: Live Interactive Visual Preview Stage */}
+          <div className="lg:col-span-6">
+            <div className="relative h-[420px] sm:h-[480px] lg:h-full lg:min-h-[520px] rounded-3xl overflow-hidden violet-glass-card">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-30" />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.slug}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  {activeService.visualType === "meta-logo" ? (
+                    <MetaAdsLogoStage />
+                  ) : activeService.visualType === "google-ads-logo" ? (
+                    <GoogleAdsLogoStage />
+                  ) : (
+                    <div className="relative h-full w-full bg-[#06010F]">
+                      <img
+                        src={activeService.image}
+                        alt={activeService.title}
+                        className="h-full w-full object-cover opacity-90"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/30 to-transparent" />
+                    </div>
+                  )}
+
+                  {/* Top-left Index + Top-right Status Badge */}
+                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2 z-20">
+                    <span className="font-mono text-xs tracking-[0.18em] text-[#FFE3FF] bg-[#06010F]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#CA7AFF]/35">
+                      {activeService.no} / 04
+                    </span>
+                    <span className="font-mono text-xs tracking-[0.12em] uppercase text-[#FFE3FF]/90 bg-[#170034]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#CA7AFF]/30">
+                      {activeService.badge}
+                    </span>
+                  </div>
+
+                  {/* Bottom Interactive Action Bar */}
+                  <div className="absolute bottom-5 left-5 right-5 z-20 p-4 sm:p-5 rounded-2xl bg-[#070212]/82 backdrop-blur-xl border border-[#CA7AFF]/28 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
+                        {activeService.title}
+                      </p>
+                      <p className="text-xs sm:text-sm text-white/60 mt-0.5">
+                        Full-service strategy &amp; execution
+                      </p>
+                    </div>
+
+                    {onServiceClick ? (
+                      <button
+                        type="button"
+                        onClick={() => onServiceClick(activeService.slug)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold violet-btn-primary cursor-pointer shrink-0"
+                      >
+                        Explore
+                        <ArrowUpRight size={15} />
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/services/${activeService.slug}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold violet-btn-primary shrink-0"
+                      >
+                        Explore
+                        <ArrowUpRight size={15} />
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function ServiceCard({
-  service,
-  total,
-  onClick,
-}: {
-  service: (typeof services)[number];
-  total: number;
-  onClick?: (slug: string) => void;
-}) {
-  const padTotal = String(total).padStart(2, "0");
-
-  if (!onClick) {
-    return (
-      <Link
-        href={`/services/${service.slug}`}
-        className="group relative shrink-0 w-[78vw] sm:w-[360px] md:w-[400px] mx-2 sm:mx-3 md:mx-4 cursor-pointer block"
-      >
-        <ServiceCardContent service={service} padTotal={padTotal} />
-      </Link>
-    );
-  }
-
-  return (
-    <article
-      className="group relative shrink-0 w-[78vw] sm:w-[360px] md:w-[400px] mx-2 sm:mx-3 md:mx-4 cursor-pointer"
-      onClick={() => onClick?.(service.slug)}
-    >
-      <ServiceCardContent service={service} padTotal={padTotal} />
-    </article>
-  );
-}
-
-function ServiceCardContent({
-  service,
-  padTotal,
-}: {
-  service: (typeof services)[number];
-  padTotal: string;
-}) {
-  return (
-    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A0216] rounded-2xl border border-[#CA7AFF]/25 backdrop-blur-md transition-all duration-500 group-hover:border-[#DB84F9]/65 group-hover:shadow-[0_0_50px_rgba(168,85,247,0.32)]">
-      {/* Top-edge specular rim highlight */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent z-20" />
-
-      {/* Image */}
-      <img
-        src={service.image}
-        alt={service.title}
-        loading="eager"
-        className="h-full w-full object-cover opacity-85 transition-all duration-[1.2s] ease-out group-hover:scale-108 group-hover:opacity-100"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
-        }}
-      />
-
-      {/* Deep obsidian-violet glass overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/35 to-transparent" />
-
-      {/* Luminous lavender hover bloom */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#A855F7]/25 via-[#CA7AFF]/10 to-transparent" />
-
-      {/* Number badge */}
-      <div className="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex items-center justify-between z-10">
-        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#FFE3FF] bg-[#170034]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
-          {service.no} / {padTotal}
-        </span>
-        <span className="h-2 w-2 rounded-full bg-[#DB84F9] group-hover:scale-150 transition-transform duration-300 shadow-[0_0_12px_rgba(219,132,249,0.9)]" />
-      </div>
-
-      {/* Title + Explore */}
-      <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7 text-white z-10">
-        <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl tracking-tight leading-[1.05] group-hover:text-[#DB84F9] transition-colors duration-300">
-          {service.title}
-        </h3>
-        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 group-hover:text-[#FFE3FF] transition-colors duration-300">
-          <span>Explore</span>
-          <ArrowRight
-            size={12}
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </div>
-      </div>
-    </div>
   );
 }
