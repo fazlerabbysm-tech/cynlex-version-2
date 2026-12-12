@@ -38,7 +38,7 @@ export default function BrandMarquee() {
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mb-7 sm:mb-10 md:mb-14">
         <p className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF]/90">
-          ✦ Real Brands We Partner With — Cynlex Digital Portfolio
+          ✦ Brands That Trust Us
         </p>
       </div>
 
