@@ -46,9 +46,7 @@ interface TeamMember {
   id: string;
   name: string;
   role: string;
-  bio: string;
   photo: string;
-  specialties: string[];
 }
 
 const teamMembers: TeamMember[] = [
@@ -57,24 +55,18 @@ const teamMembers: TeamMember[] = [
     name: "Fazle Rabby",
     role: "Founder & CMO",
     photo: "/images/team-fazle.jpg",
-    specialties: ["SEO Strategy", "Meta & Google Ads", "AI Automation"],
-    bio: "Digital marketing strategist with over 5 years of experience in SEO, Facebook Ads, web development, and AI automation. Started freelancing in 2021 on Fiverr and Upwork, and has helped dozens of Bangladeshi businesses turn their online presence into revenue engines.",
   },
   {
     id: "najmul",
     name: "Najmul Hossain",
     role: "Co-Founder & CEO",
     photo: "/images/team-najmul.jpg",
-    specialties: ["Next.js & React", "WordPress", "Operations"],
-    bio: "Leads operations and web development. Built 50+ Bangladeshi business websites with WordPress, Next.js, and custom solutions. Oversees every project to ensure quality, speed, and on-time delivery.",
   },
   {
     id: "parvez",
     name: "MD. Parvez Mosharof",
     role: "Assistant General Manager (AGM)",
     photo: "/images/team-parvez.jpg",
-    specialties: ["Client Success", "Project Delivery", "Account Strategy"],
-    bio: "Manages client relationships and project delivery. Ensures every project ships on time and on scope — serving as the dedicated bridge between clients and our technical & marketing teams.",
   },
 ];
 
@@ -156,30 +148,14 @@ function TeamPortraitCard({ member, index }: { member: TeamMember; index: number
           </span>
         </div>
 
-        {/* Name overlay at bottom of portrait */}
-        <div className="absolute bottom-4 left-5 right-5 z-20">
+        {/* Name & Designation overlay at bottom of portrait */}
+        <div className="absolute bottom-5 left-5 right-5 z-20">
           <h3 className="font-display font-bold text-2xl sm:text-[26px] tracking-tight text-[#FFFCFF] leading-tight group-hover:text-[#DB84F9] transition-colors">
             {member.name}
           </h3>
-          <p className="mt-1 text-[11px] font-mono tracking-[0.18em] uppercase text-[#CA7AFF]">
+          <p className="mt-1.5 text-xs font-mono tracking-[0.18em] uppercase text-[#CA7AFF]">
             {member.role}
           </p>
-        </div>
-      </div>
-
-      {/* Details & Specialty Pills */}
-      <div className="p-6 flex flex-col flex-1 justify-between bg-[#080214]/80">
-        <p className="text-sm text-white/70 leading-relaxed">{member.bio}</p>
-
-        <div className="mt-5 pt-4 border-t border-[#CA7AFF]/18 flex flex-wrap gap-1.5">
-          {member.specialties.map((tag) => (
-            <span
-              key={tag}
-              className="text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/25 text-[#FFE3FF]/85"
-            >
-              {tag}
-            </span>
-          ))}
         </div>
       </div>
     </motion.div>

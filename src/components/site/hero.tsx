@@ -1,203 +1,152 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-
-const slides = [
-  {
-    image: "/images/hero-web-dev.jpg",
-    kicker: "Website Development · Conversion UI",
-    title: "Websites engineered\nto convert.",
-  },
-  {
-    image: "/images/hero-paid-ads.jpg",
-    kicker: "Meta Ads · Google Ads · Paid Growth",
-    title: "Campaigns that\ndrive revenue.",
-  },
-  {
-    image: "/images/hero-seo.jpg",
-    kicker: "SEO · Organic Authority · Growth",
-    title: "Organic growth\nthat compounds.",
-  },
-];
-
-const SLIDE_DURATION = 4500;
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+import TechSphere from "@/components/site/tech-sphere";
 
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
-
-  const next = useCallback(() => setIndex((i) => (i + 1) % slides.length), []);
-
-  useEffect(() => {
-    slides.forEach((s, i) => {
-      const img = new Image();
-      img.onload = () => setLoaded((p) => ({ ...p, [i]: true }));
-      img.onerror = () => setLoaded((p) => ({ ...p, [i]: false }));
-      img.src = s.image;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(next, SLIDE_DURATION);
-    return () => clearInterval(t);
-  }, [next, paused]);
+  const openContact = () =>
+    window.dispatchEvent(new CustomEvent("open-contact-modal"));
 
   return (
     <section
       id="top"
-      className="relative h-[100svh] min-h-[600px] sm:min-h-[640px] w-full overflow-hidden bg-[#04010A] text-white"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#04010A] text-white flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20"
     >
-      {/* ===== Background image slider with smooth motion ===== */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{
-            opacity: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
-            scale: { duration: 7, ease: "linear" },
+      {/* Atmospheric Obsidian + Luminous Violet Corner Blooms */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-36 -left-32 h-[540px] w-[540px] rounded-full blur-[140px] opacity-45"
+          style={{
+            background: "radial-gradient(circle, #CA7CF4 0%, #7D53C3 42%, transparent 72%)",
           }}
-          className="absolute inset-0"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-90"
-            style={{
-              backgroundImage: `url(${slides[index].image})`,
-              backgroundColor: "#04010A",
-            }}
-          />
-        </motion.div>
-      </AnimatePresence>
+        />
+        <div
+          className="absolute top-1/2 right-[-8%] -translate-y-1/2 h-[640px] w-[640px] rounded-full blur-[150px] opacity-45"
+          style={{
+            background: "radial-gradient(circle, #A855F7 0%, #572F88 45%, transparent 72%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(202, 122, 255, 0.8) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+      </div>
 
-      {/* Loading skeleton while first image loads */}
-      {!loaded[0] && (
-        <div className="absolute inset-0 bg-[#0B021A] animate-pulse" />
-      )}
-
-      {/* Subtle bottom & left legibility vignette — keeps right-side service visuals crisp */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/25 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#04010A]/80 via-[#04010A]/25 to-transparent" />
-      <div
-        className="pointer-events-none absolute -top-28 -left-24 h-[520px] w-[520px] rounded-full blur-[130px] opacity-55"
-        style={{
-          background: "radial-gradient(circle, #CA7CF4 0%, #7D53C3 42%, transparent 72%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 -right-24 h-[520px] w-[520px] rounded-full blur-[130px] opacity-45"
-        style={{
-          background: "radial-gradient(circle, #DB84F9 0%, #572F88 45%, transparent 72%)",
-        }}
-      />
-
-      {/* ===== Slide indicators (right side, vertical) ===== */}
-      <div className="absolute right-4 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 z-20 hidden sm:flex flex-col gap-4">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            aria-label={`Slide ${i + 1}`}
-            className="group flex items-center gap-3 cursor-pointer"
-          >
-            <span
-              className={`text-xs font-mono tabular-nums transition-opacity ${
-                i === index ? "opacity-100 text-[#FFE3FF]" : "opacity-40 group-hover:opacity-80"
-              }`}
+      {/* Main Split Container */}
+      <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* LEFT COLUMN: Editorial Headline + Pitch + Dual CTAs */}
+          <div className="lg:col-span-6 text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/35 backdrop-blur-md text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6 shadow-[0_0_24px_rgba(168,85,247,0.2)]"
             >
-              0{i + 1}
-            </span>
-            <span className="relative h-px w-10 bg-white/25 overflow-hidden">
-              {i === index && (
-                <motion.span
-                  key={index + "-bar"}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: SLIDE_DURATION / 1000, ease: "linear" }}
-                  className="absolute inset-0 bg-gradient-to-r from-[#A855F7] to-[#DB84F9] origin-left shadow-[0_0_12px_#CA7AFF]"
-                />
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
+              <Sparkles size={14} className="text-[#CA7AFF]" />
+              <span>Every platform, one growth engine</span>
+            </motion.div>
 
-      {/* ===== Minimal text — bottom aligned ===== */}
-      <div className="relative z-10 h-full mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 flex flex-col justify-end pb-20 sm:pb-24 md:pb-28 pt-28 sm:pt-32 md:pt-36">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-3xl"
-          >
-            {/* Minimal kicker */}
-            <p className="font-mono text-[10px] sm:text-xs md:text-sm tracking-[0.25em] uppercase text-[#CA7AFF] mb-3 sm:mb-4 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#DB84F9] shadow-[0_0_12px_#DB84F9]" />
-              {slides[index].kicker}
-            </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold tracking-[-0.035em] leading-[1.0] text-[10vw] sm:text-[7vw] md:text-[5.5vw] lg:text-[4.1rem] xl:text-[4.7rem] text-[#FFFCFF]"
+            >
+              Scale across every platform,{" "}
+              <span className="violet-text-gradient">not just one.</span>
+            </motion.h1>
 
-            {/* Minimal title — 2 lines */}
-            <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.94] text-[11vw] sm:text-[9vw] md:text-[6vw] lg:text-[5.5rem] xl:text-[6.5rem] break-words drop-shadow-[0_4px_30px_rgba(4,1,10,0.65)]">
-              {slides[index].title.split("\n").map((line, i) => (
-                <span
-                  key={i}
-                  className={i === 1 ? "block violet-text-gradient" : "block text-[#FFFCFF]"}
-                >
-                  {line}
+            <motion.p
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-xl"
+            >
+              Website Development, Meta Ads, Google Ads, SEO, WordPress, Shopify, and AI Search —
+              Cynlex Digital connects every digital touchpoint to turn traffic into measurable
+              revenue.
+            </motion.p>
+
+            {/* Primary + Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={openContact}
+                className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary cursor-pointer"
+              >
+                <span className="text-sm sm:text-base font-semibold tracking-wide">
+                  Start Growing Today
                 </span>
-              ))}
-            </h1>
-          </motion.div>
-        </AnimatePresence>
+                <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#04010A] group-hover:text-[#FFE3FF] transition-colors duration-300">
+                  <ArrowUpRight size={18} strokeWidth={2.3} />
+                </span>
+              </button>
 
-        {/* CTA row — minimal */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 sm:mt-8 md:mt-10 flex items-end justify-between gap-4 sm:gap-6"
-        >
-          <a
-            href="#services"
-            className="group inline-flex items-center gap-2 sm:gap-3 pl-5 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full violet-btn-primary"
-          >
-            <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase">
-              Get Started
-            </span>
-            <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors duration-300 shadow-[0_0_18px_rgba(255,227,255,0.4)]">
-              <ArrowUpRight size={16} strokeWidth={2.2} className="sm:hidden" />
-              <ArrowUpRight size={18} strokeWidth={2.2} className="hidden sm:block" />
-            </span>
-          </a>
+              <Link
+                href="/packages"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#140529]/75 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 backdrop-blur-md"
+              >
+                <span>Explore Packages</span>
+                <ArrowRight
+                  size={16}
+                  className="text-[#CA7AFF] transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
+            </motion.div>
 
-          {/* Slide counter */}
-          <div className="flex items-baseline gap-2 font-mono text-sm tabular-nums text-white/80">
-            <span className="text-2xl md:text-4xl font-display font-light text-[#FFE3FF]">
-              0{index + 1}
-            </span>
-            <span className="text-white/40">/ 0{slides.length}</span>
+            {/* Clean Trust Signals */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.38 }}
+              className="mt-10 pt-7 border-t border-[#CA7AFF]/18 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/65"
+            >
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                50+ Projects Delivered
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                32,000+ Organic Customers Driven
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                Mirpur-1, Dhaka Studio
+              </span>
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* RIGHT COLUMN: Interactive 3D Spinning Icon Globe */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 flex items-center justify-center"
+          >
+            <TechSphere />
+          </motion.div>
+        </div>
       </div>
 
-      {/* Scroll hint */}
-      <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/60">
-        <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.3em] uppercase">
-          Scroll
-        </span>
+      {/* Subtle Scroll Hint */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-1.5 text-white/45">
+        <span className="text-[10px] font-mono tracking-[0.28em] uppercase">Scroll</span>
         <motion.span
-          animate={{ y: [0, 6, 0] }}
+          animate={{ y: [0, 5, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="h-6 sm:h-8 w-px bg-gradient-to-b from-[#CA7AFF] to-transparent"
+          className="h-5 w-px bg-gradient-to-b from-[#CA7AFF] to-transparent"
         />
       </div>
     </section>

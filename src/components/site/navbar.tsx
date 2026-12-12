@@ -182,7 +182,7 @@ export default function Navbar() {
             <img
               src="/cynlex-logo.png"
               alt="Cynlex Digital"
-              className="h-[24px] sm:h-[28px] w-auto object-contain group-hover:opacity-90 transition-opacity [filter:hue-rotate(100deg)_saturate(1.25)_brightness(1.08)]"
+              className="h-[22px] sm:h-[26px] md:h-[28px] w-auto object-contain group-hover:opacity-90 transition-opacity"
             />
           </Link>
 
