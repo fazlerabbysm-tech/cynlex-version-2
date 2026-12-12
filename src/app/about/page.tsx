@@ -11,7 +11,6 @@ import {
   Sparkles,
   Quote,
   Award,
-  MapPin,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import { agencyStats } from "@/data/agencyStats";
@@ -327,13 +326,9 @@ export default function AboutPage() {
                   online with real, measurable results. No fluff, no false promises — just honest
                   work that drives revenue.&rdquo;
                 </blockquote>
-                <div className="mt-5 pt-4 border-t border-[#CA7AFF]/20 flex items-center justify-between flex-wrap gap-2">
+                <div className="mt-5 pt-4 border-t border-[#CA7AFF]/20">
                   <span className="text-xs font-mono tracking-[0.2em] uppercase text-[#CA7AFF]">
                     — Fazle Rabby, Founder
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/45">
-                    <MapPin size={12} className="text-[#CA7AFF]" />
-                    Mirpur-1, Dhaka
                   </span>
                 </div>
               </div>
