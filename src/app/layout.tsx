@@ -40,6 +40,14 @@ export const metadata: Metadata = {
     "business growth consultation",
   ],
   authors: [{ name: "Cynlex Digital" }],
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/favicon.png", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: "Cynlex Digital — Bangladesh's Premier Digital Marketing Agency",
     description:
