@@ -2,36 +2,101 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const works = [
+type CardVariant = "photo" | "dark" | "violet" | "pearl";
+
+interface ShowcaseCard {
+  slug: string;
+  tag: string;
+  title: string;
+  metric: string;
+  variant: CardVariant;
+  image?: string;
+  tall?: boolean;
+}
+
+const col1: ShowcaseCard[] = [
   {
-    no: "01",
     slug: "bd71-pet-shop",
-    title: "BD71 Pet Shop",
-    cat: "Web Development · 40%+ sales · 2024",
-    image: "/images/work-ecommerce.jpg",
+    tag: "WEB + SEO",
+    title: "BD71 PET SHOP",
+    metric: "+40% Sales Lift",
+    variant: "pearl",
+    tall: false,
   },
   {
-    no: "02",
-    slug: "bd71shop",
-    title: "BD71Shop",
-    cat: "SEO · 32,000+ organic customers · 2023",
-    image: "/images/work-color.jpg",
-  },
-  {
-    no: "03",
     slug: "zyro-fashion",
-    title: "Zyro Fashion",
-    cat: "Meta Ads · Ongoing orders · 2024",
-    image: "/images/work-cgi.jpg",
+    tag: "META ADS",
+    title: "ZYRO FASHION",
+    metric: "Ongoing Monthly Orders",
+    variant: "dark",
+    tall: true,
   },
   {
-    no: "04",
+    slug: "zaara-beauty-lounge",
+    tag: "WEB DESIGN",
+    title: "ZAARA'S BEAUTY",
+    metric: "Live Booking Store",
+    variant: "photo",
+    image: "/images/portfolio-maison-7.jpg",
+    tall: true,
+  },
+];
+
+const col2: ShowcaseCard[] = [
+  {
+    slug: "bd71shop",
+    tag: "E-COMMERCE",
+    title: "BD71SHOP STORE",
+    metric: "Built From Scratch",
+    variant: "photo",
+    image: "/images/portfolio-agency-1.jpg",
+    tall: false,
+  },
+  {
+    slug: "bd71shop-seo",
+    tag: "ORGANIC SEO",
+    title: "32K+ ORGANIC CUSTOMERS",
+    metric: "16 Months Growth",
+    variant: "pearl",
+    tall: true,
+  },
+  {
     slug: "kiddo-need",
-    title: "Kiddo Need",
-    cat: "Graphics + Video · 36K+ followers · 2024",
-    image: "/images/work-whitelabel.jpg",
+    tag: "VIDEO + SOCIAL",
+    title: "KIDDO NEED 36K+",
+    metric: "+220% Engagement",
+    variant: "violet",
+    tall: true,
+  },
+];
+
+const col3: ShowcaseCard[] = [
+  {
+    slug: "shoe-brand",
+    tag: "PAID MEDIA",
+    title: "FOOTWEAR SCALING",
+    metric: "Profitable ROAS",
+    variant: "photo",
+    image: "/images/portfolio-maison-4.jpg",
+    tall: true,
+  },
+  {
+    slug: "dailyneed",
+    tag: "MAINTENANCE",
+    title: "DAILYNEED CARE",
+    metric: "99.9% Uptime",
+    variant: "pearl",
+    tall: true,
+  },
+  {
+    slug: "slimzenbd",
+    tag: "META ADS",
+    title: "SLIMZENBD",
+    metric: "Intent-Driven Leads",
+    variant: "dark",
+    tall: false,
   },
 ];
 
@@ -40,146 +105,259 @@ interface Props {
 }
 
 export default function WorkShowcase({ onWorkClick }: Props) {
-  const loop = [...works, ...works, ...works];
+  const openContact = () =>
+    window.dispatchEvent(new CustomEvent("open-contact-modal"));
 
   return (
     <section
       id="work"
-      className="relative violet-section-deep text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
+      className="relative violet-section-dark text-white py-16 sm:py-20 md:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
     >
-      {/* Header */}
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mb-6 sm:mb-8 md:mb-10">
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/80">
-            ( 05 ) — Selected Work
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/45 hidden sm:block">
-            Click a project to explore · Auto-rotating
-          </span>
+      {/* Ambient right-side violet glow */}
+      <div
+        className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 h-[540px] w-[540px] rounded-full blur-[150px] opacity-30"
+        style={{
+          background: "radial-gradient(circle, #A855F7 0%, #572F88 48%, transparent 72%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1520px] px-5 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT COLUMN: Editorial Headline + Copy + Dual Pill CTAs */}
+          <div className="lg:col-span-5 flex flex-col items-start">
+            <motion.span
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] mb-4"
+            >
+              ( 05 ) — Selected Work
+            </motion.span>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold uppercase tracking-[-0.03em] leading-[0.98] text-4xl sm:text-5xl md:text-[52px] xl:text-[58px] text-[#FFFCFF]"
+            >
+              What We <span className="violet-text-gradient">Achieved</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-md"
+            >
+              Websites, SEO engines, Meta Ads, and brand systems delivered for Bangladeshi
+              e-commerce and service brands — from{" "}
+              <strong className="font-semibold text-[#FFFCFF]">40%+ sales lifts</strong> to{" "}
+              <strong className="font-semibold text-[#FFFCFF]">32,000+ organic customers</strong>.
+            </motion.p>
+
+            {/* Dual Pill Action Row — matching reference */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: 0.18 }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+            >
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold violet-btn-primary"
+              >
+                View Case Studies
+              </Link>
+
+              <button
+                type="button"
+                onClick={openContact}
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/75 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 cursor-pointer backdrop-blur-md"
+              >
+                <span>Book a Call</span>
+                <ArrowUpRight
+                  size={16}
+                  className="text-[#CA7AFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                />
+              </button>
+            </motion.div>
+          </div>
+
+          {/* RIGHT COLUMN: 3-Column Vertical Staggered Auto-Scrolling Card Wall */}
+          <div className="lg:col-span-7">
+            <div className="relative h-[540px] sm:h-[620px] md:h-[680px] overflow-hidden">
+              {/* Top & Bottom Obsidian Fade Masks */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#04010A] via-[#04010A]/75 to-transparent z-20" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04010A] via-[#04010A]/75 to-transparent z-20" />
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 h-full">
+                {/* Column 1 (Left) — scrolls UP seamlessly */}
+                <div className="overflow-hidden">
+                  <div className="flex flex-col marquee-track-up hover:[animation-play-state:paused]">
+                    <div className="flex flex-col gap-4 pb-4">
+                      {col1.map((card, i) => (
+                        <BentoWorkCard key={`c1-a-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                      {col1.map((card, i) => (
+                        <BentoWorkCard key={`c1-b-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Column 2 (Middle) — scrolls DOWN seamlessly */}
+                <div className="overflow-hidden">
+                  <div className="flex flex-col marquee-track-down hover:[animation-play-state:paused]">
+                    <div className="flex flex-col gap-4 pb-4">
+                      {col2.map((card, i) => (
+                        <BentoWorkCard key={`c2-a-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                      {col2.map((card, i) => (
+                        <BentoWorkCard key={`c2-b-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Column 3 (Right) — scrolls UP seamlessly */}
+                <div className="hidden sm:block overflow-hidden">
+                  <div
+                    className="flex flex-col marquee-track-up hover:[animation-play-state:paused]"
+                    style={{ animationDuration: "40s" }}
+                  >
+                    <div className="flex flex-col gap-4 pb-4">
+                      {col3.map((card, i) => (
+                        <BentoWorkCard key={`c3-a-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                      {col3.map((card, i) => (
+                        <BentoWorkCard key={`c3-b-${i}`} card={card} onClick={onWorkClick} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
-        >
-          Recent
-          <br />
-          <span className="font-light italic violet-text-gradient">work.</span>
-        </motion.h2>
-      </div>
-
-      {/* Auto-rotating carousel — moves RIGHT */}
-      <div className="marquee-pause relative">
-        <div className="flex w-max marquee-track-right-slow items-center gap-3 sm:gap-4 md:gap-6 px-2 sm:px-3 md:px-5">
-          {loop.map((w, i) => (
-            <WorkCard key={i} work={w} onClick={onWorkClick} />
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mt-8 sm:mt-10 md:mt-12 flex flex-wrap items-end justify-between gap-4 sm:gap-6">
-        <p className="text-white/75 text-sm sm:text-base md:text-lg max-w-lg">
-          A complete archive lives in our studio. Below is what fit on a single
-          strip of 35mm.
-        </p>
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-          className="group inline-flex items-center gap-3 border border-[#CA7AFF]/40 bg-[#170034]/60 hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_32px_rgba(168,85,247,0.45)] text-white px-5 md:px-6 py-2.5 md:py-3 rounded-full text-[11px] sm:text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 cursor-pointer backdrop-blur-md"
-        >
-          View full archive
-          <span className="transition-transform duration-300 group-hover:translate-x-1">
-            →
-          </span>
-        </button>
       </div>
     </section>
   );
 }
 
-function WorkCard({
-  work,
+function BentoWorkCard({
+  card,
   onClick,
 }: {
-  work: (typeof works)[number];
+  card: ShowcaseCard;
   onClick?: (slug: string) => void;
 }) {
-  if (!onClick) {
+  const heightClass = card.tall ? "h-[280px] sm:h-[310px]" : "h-[215px] sm:h-[235px]";
+
+  const content = (
+    <div
+      className={`group relative w-full ${heightClass} rounded-[24px] overflow-hidden transition-all duration-400 hover:-translate-y-1 ${
+        card.variant === "pearl"
+          ? "bg-gradient-to-b from-[#F5F0FF] to-[#E6DAFB] text-[#090214] border border-white/60 shadow-[0_12px_32px_rgba(4,1,10,0.45)] hover:shadow-[0_0_36px_rgba(202,122,255,0.4)]"
+          : card.variant === "violet"
+          ? "bg-gradient-to-br from-[#8B3DFF] via-[#A855F7] to-[#DB84F9] text-[#FFFCFF] border border-[#FFE3FF]/45 shadow-[0_14px_38px_rgba(168,85,247,0.42)] hover:shadow-[0_0_48px_rgba(202,122,255,0.65)]"
+          : card.variant === "dark"
+          ? "bg-gradient-to-b from-[#1A0B33] to-[#0D041C] text-[#FFFCFF] border border-[#CA7AFF]/28 shadow-[0_14px_34px_rgba(4,1,10,0.65)] hover:border-[#DB84F9]/70"
+          : "bg-[#0D041C] text-[#FFFCFF] border border-[#CA7AFF]/30 shadow-[0_14px_34px_rgba(4,1,10,0.65)] hover:border-[#DB84F9]/70"
+      }`}
+    >
+      {/* Photo background for photo cards */}
+      {card.variant === "photo" && card.image && (
+        <>
+          <img
+            src={card.image}
+            alt={card.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-108 group-hover:opacity-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/90 via-[#170034]/25 to-transparent" />
+        </>
+      )}
+
+      {/* Subtle violet gloss sheen on non-photo cards */}
+      {card.variant !== "photo" && (
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
+            card.variant === "pearl" ? "via-white" : "via-[#FFE3FF]/55"
+          } to-transparent`}
+        />
+      )}
+
+      {/* Card Inner Layout: Top-Left Tag + Bottom-Left Bold Title */}
+      <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase ${
+              card.variant === "pearl"
+                ? "text-[#4C1D95]/75 font-semibold"
+                : card.variant === "violet"
+                ? "text-[#FFE3FF]/90"
+                : "text-[#CA7AFF]"
+            }`}
+          >
+            {card.tag}
+          </span>
+          <ArrowUpRight
+            size={15}
+            className={`opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ${
+              card.variant === "pearl" ? "text-[#4C1D95]" : "text-[#FFE3FF]"
+            }`}
+          />
+        </div>
+
+        <div>
+          <p
+            className={`font-mono text-[11px] tracking-wide mb-1.5 ${
+              card.variant === "pearl"
+                ? "text-[#4C1D95]/70"
+                : card.variant === "violet"
+                ? "text-white/85"
+                : "text-white/60"
+            }`}
+          >
+            {card.metric}
+          </p>
+          <h3
+            className={`font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-lg sm:text-xl ${
+              card.variant === "pearl" ? "text-[#0B021A]" : "text-[#FFFCFF]"
+            }`}
+          >
+            {card.title}
+          </h3>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (onClick) {
     return (
-      <Link
-        href={`/portfolio/${work.slug}`}
-        className="group relative shrink-0 w-[78vw] sm:w-[330px] md:w-[380px] cursor-pointer block"
+      <button
+        type="button"
+        onClick={() => onClick(card.slug)}
+        className="w-full text-left cursor-pointer block"
       >
-        <WorkCardContent work={work} />
-      </Link>
+        {content}
+      </button>
     );
   }
 
   return (
-    <article
-      className="group relative shrink-0 w-[78vw] sm:w-[330px] md:w-[380px] cursor-pointer"
-      onClick={() => onClick?.(work.slug)}
-    >
-      <WorkCardContent work={work} />
-    </article>
-  );
-}
-
-function WorkCardContent({ work }: { work: (typeof works)[number] }) {
-  return (
-    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A0216] rounded-2xl border border-[#CA7AFF]/25 backdrop-blur-md transition-all duration-500 group-hover:border-[#DB84F9]/65 group-hover:shadow-[0_0_50px_rgba(168,85,247,0.32)]">
-      {/* Top-edge specular rim */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent z-20" />
-
-      {/* Image */}
-      <img
-        src={work.image}
-        alt={`${work.title} — ${work.cat}`}
-        loading="eager"
-        className="h-full w-full object-cover opacity-65 transition-all duration-[1.4s] ease-out group-hover:scale-110 group-hover:opacity-85"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
-        }}
-      />
-
-      {/* Obsidian-violet glass overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/65 to-[#04010A]/25 backdrop-blur-[1.5px]" />
-
-      {/* Lavender bloom on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#A855F7]/25 via-[#CA7AFF]/10 to-transparent" />
-
-      {/* Top row: index + play hint */}
-      <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#FFE3FF] bg-[#170034]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
-          {work.no} / 04
-        </span>
-        <span className="h-8 w-8 md:h-9 md:w-9 rounded-full border border-[#CA7AFF]/45 bg-[#170034]/65 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] group-hover:shadow-[0_0_20px_rgba(202,122,255,0.7)] transition-all duration-300 backdrop-blur-md">
-          <svg width="8" height="10" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true" className="sm:hidden">
-            <path d="M0 0 L10 6 L0 12 Z" />
-          </svg>
-          <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true" className="hidden sm:block">
-            <path d="M0 0 L10 6 L0 12 Z" />
-          </svg>
-        </span>
-      </div>
-
-      {/* Bottom: title */}
-      <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7 text-white z-10">
-        <h3 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none group-hover:text-[#DB84F9] transition-colors duration-300">
-          {work.title}
-        </h3>
-        <p className="mt-2 font-mono text-xs tracking-[0.14em] uppercase text-white/65">
-          {work.cat}
-        </p>
-        <div className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 group-hover:text-[#FFE3FF] transition-colors duration-300">
-          <span>View project</span>
-          <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
-        </div>
-      </div>
-    </div>
+    <Link href={`/portfolio/${card.slug}`} className="w-full block">
+      {content}
+    </Link>
   );
 }
