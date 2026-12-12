@@ -37,7 +37,7 @@ const tiers = [
   {
     badge: "Level 01 · Starter",
     referrals: "1st – 2nd Referral",
-    rate: "10%",
+    rate: "20%",
     unit: "Project Profit Share",
     note: "Start earning right from your very first closed project.",
     featured: false,
@@ -45,7 +45,7 @@ const tiers = [
   {
     badge: "Level 02 · Growing",
     referrals: "3rd – 5th Referral",
-    rate: "15%",
+    rate: "25%",
     unit: "Project Profit Share",
     note: "Your commission jumps automatically as you keep referring.",
     featured: true,
@@ -53,7 +53,7 @@ const tiers = [
   {
     badge: "Level 03 · Elite Partner",
     referrals: "6+ Referrals",
-    rate: "20%+",
+    rate: "30%",
     unit: "Project Profit Share",
     note: "Maximum profit share, recurring bonuses & priority payouts.",
     featured: false,
