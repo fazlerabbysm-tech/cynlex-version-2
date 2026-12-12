@@ -11,7 +11,11 @@ export interface Credit {
   name: string;
 }
 
-export type LogoPresentation = "dark-frame" | "light-plaque" | "light-circle";
+export type LogoPresentation =
+  | "dark-frame"
+  | "dark-circle"
+  | "light-plaque"
+  | "light-circle";
 
 export interface PortfolioDetail {
   slug: string;
@@ -30,7 +34,7 @@ export interface PortfolioDetail {
   overviewText: string[];
   gallery: GalleryImage[];
   credits: Credit[];
-  /** Only set when this exact brand/project has a published Case Study in caseStudies.ts */
+  /** Only set when this exact brand has a published Case Study in caseStudies.ts */
   caseStudySlug?: string;
   results: { label: string; value: string }[];
   ctaTitle: string;
@@ -42,7 +46,8 @@ export const portfolioDetails: PortfolioDetail[] = [
     slug: "bd71-pet-shop",
     no: "01",
     title: "BD71 Pet Shop",
-    subtitle: "Web design & development for Bangladesh's growing online pet food store",
+    subtitle:
+      "Full-stack e-commerce website redesign and technical SEO for Bangladesh's online pet food store.",
     heroImage: "/images/portfolio-aurora-1.jpg",
     logo: "/images/clients/bd71-pet.png",
     logoStyle: "light-plaque",
@@ -51,38 +56,72 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2024",
     services: ["Web Design", "Web Development", "SEO"],
     serviceSlug: "web-development",
-    overviewTitle: "An outdated website that wasn't converting — rebuilt from scratch",
+    overviewTitle: "Mobile-first e-commerce rebuild and SEO foundations",
     overviewText: [
-      "BD71 Pet Shop is one of Bangladesh's growing online pet food stores, selling premium cat food, dog food, bird food, and fish food. They came to Cynlex with an outdated website that wasn't converting visitors into buyers.",
-      "We redesigned their entire website from scratch — modern, mobile-first, fast, and optimized for conversion. The new site loads in under 2 seconds on 3G, has clear product categories, easy checkout with bKash/Nagad integration, and SEO foundations baked in.",
-      "The results spoke for themselves. Within months of launching, BD71 Pet Shop saw a 40%+ increase in sales. The new website became their primary revenue channel, with organic search traffic compounding month over month.",
+      "BD71 Pet Shop is an online Bangladeshi pet food store offering cat food, dog food, bird food, and fish food. We rebuilt their e-commerce experience from scratch with local payment integration and technical SEO.",
     ],
     gallery: [
-      { src: "/images/portfolio-aurora-1.jpg", alt: "BD71 Pet Shop homepage", caption: "Modern, mobile-first homepage" },
-      { src: "/images/portfolio-aurora-2.jpg", alt: "Product category page", caption: "Clear product categories for pet food" },
-      { src: "/images/portfolio-aurora-3.jpg", alt: "Checkout with bKash/Nagad", caption: "Easy checkout with bKash/Nagad integration" },
+      {
+        src: "/images/portfolio-aurora-1.jpg",
+        alt: "BD71 Pet Shop homepage",
+        caption: "Modern, mobile-first homepage",
+      },
     ],
     credits: [
       { role: "Project Lead", name: "Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
-      { role: "Designer", name: "Cynlex Team" },
-      { role: "SEO Strategist", name: "Cynlex Team" },
     ],
     caseStudySlug: "bd71-pet-shop",
     results: [
-      { label: "Sales increase", value: "40%+" },
-      { label: "Load time", value: "Under 2s on 3G" },
-      { label: "Mobile conversion", value: "+38%" },
+      { label: "Platform", value: "WordPress" },
       { label: "Timeline", value: "4 weeks" },
     ],
     ctaTitle: "Want a website that sells like this?",
   },
 
   {
-    slug: "bdtreat",
+    slug: "bd71shop",
     no: "02",
+    title: "BD71Shop",
+    subtitle:
+      "Custom WordPress e-commerce build from scratch alongside long-term SEO and content strategy for digital products.",
+    heroImage: "/images/portfolio-agency-1.jpg",
+    logo: "/images/clients/bd71shop.png",
+    logoStyle: "dark-frame",
+    client: "BD71Shop",
+    industry: "E-commerce / Digital Products",
+    year: "2023–2024",
+    services: ["Web Development", "WordPress", "SEO", "Content Strategy"],
+    serviceSlug: "web-development",
+    overviewTitle: "Custom digital products storefront and organic search growth",
+    overviewText: [
+      "BD71Shop is an online Bangladeshi digital product store offering gaming top-ups and digital gift cards. We built their custom WordPress storefront with local payments and partnered with them on long-term SEO.",
+    ],
+    gallery: [
+      {
+        src: "/images/portfolio-agency-1.jpg",
+        alt: "BD71Shop homepage",
+        caption: "WordPress e-commerce homepage",
+      },
+    ],
+    credits: [
+      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "WordPress Developer", name: "Najmul Hossain" },
+    ],
+    caseStudySlug: "bd71shop",
+    results: [
+      { label: "Platform", value: "WordPress" },
+      { label: "Scope", value: "Web + SEO" },
+    ],
+    ctaTitle: "Want to build your e-commerce store?",
+  },
+
+  {
+    slug: "bdtreat",
+    no: "03",
     title: "BDTreat",
-    subtitle: "Custom e-commerce web development for Bangladesh's sweet gifting brand",
+    subtitle:
+      "Custom mobile-first e-commerce storefront designed and developed for a Bangladeshi gifting and treats brand.",
     heroImage: "/images/portfolio-aurora-4.jpg",
     logo: "/images/clients/bdtreat.jpg",
     logoStyle: "light-circle",
@@ -93,32 +132,30 @@ export const portfolioDetails: PortfolioDetail[] = [
     serviceSlug: "web-development",
     overviewTitle: "A fast, joyful gifting storefront built for seamless online ordering",
     overviewText: [
-      "BDTreat — 'Make Life Sweeter' — partnered with Cynlex Digital to build a vibrant, conversion-ready online store for gift boxes, treats, and occasion bundles across Bangladesh.",
-      "We engineered a mobile-first shopping experience with smooth category browsing, quick checkout, and local payment readiness designed to turn impulse gift shoppers into repeat customers.",
+      "BDTreat partnered with Cynlex Digital to build a vibrant, conversion-ready online store for gift boxes, treats, and occasion bundles across Bangladesh.",
     ],
     gallery: [
-      { src: "/images/clients/bdtreat.jpg", alt: "BDTreat brand", caption: "BDTreat gifting e-commerce store" },
+      {
+        src: "/images/clients/bdtreat.jpg",
+        alt: "BDTreat brand",
+        caption: "BDTreat gifting e-commerce store",
+      },
     ],
     credits: [
       { role: "Project Lead", name: "Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
-      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    results: [
-      { label: "Scope", value: "Full Web Build" },
-      { label: "Experience", value: "Mobile-First" },
-      { label: "Checkout", value: "Streamlined" },
-      { label: "Status", value: "Live" },
-    ],
+    results: [{ label: "Scope", value: "Web Development" }],
     ctaTitle: "Want an e-commerce store built for growth?",
     isNew: true,
   },
 
   {
     slug: "bdgiftora",
-    no: "03",
+    no: "04",
     title: "BDGiftora",
-    subtitle: "End-to-end web development for a modern Bangladeshi online gift shop",
+    subtitle:
+      "End-to-end e-commerce web development built for seamless gift curation and nationwide online ordering.",
     heroImage: "/images/portfolio-agency-4.jpg",
     logo: "/images/clients/bdgiftora.jpg",
     logoStyle: "light-circle",
@@ -129,32 +166,30 @@ export const portfolioDetails: PortfolioDetail[] = [
     serviceSlug: "web-development",
     overviewTitle: "Clean, high-speed gifting storefront built for effortless product discovery",
     overviewText: [
-      "BDGiftora came to Cynlex Digital for a complete website build tailored for online gift curation and nationwide delivery in Bangladesh.",
-      "We designed and developed a fast, structured catalog with intuitive mobile navigation, clear product presentation, and conversion-focused checkout.",
+      "BDGiftora partnered with Cynlex Digital for a complete e-commerce website build tailored for curated online gifting across Bangladesh.",
     ],
     gallery: [
-      { src: "/images/clients/bdgiftora.jpg", alt: "BDGiftora brand", caption: "BDGiftora e-commerce platform" },
+      {
+        src: "/images/clients/bdgiftora.jpg",
+        alt: "BDGiftora brand",
+        caption: "BDGiftora e-commerce platform",
+      },
     ],
     credits: [
       { role: "Project Lead", name: "Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
-      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    results: [
-      { label: "Scope", value: "Full Web Build" },
-      { label: "Design", value: "Custom UI" },
-      { label: "Performance", value: "Fast Mobile" },
-      { label: "Status", value: "Live" },
-    ],
+    results: [{ label: "Scope", value: "Web Development" }],
     ctaTitle: "Need a modern storefront for your brand?",
     isNew: true,
   },
 
   {
     slug: "alrakib",
-    no: "04",
+    no: "05",
     title: "AlRakib.com",
-    subtitle: "Full web development & Meta Ads growth partnership",
+    subtitle:
+      "Complete e-commerce website development paired with targeted Meta Ads campaigns across Facebook and Instagram.",
     heroImage: "/images/portfolio-maison-4.jpg",
     logo: "/images/clients/alrakib.png",
     logoStyle: "dark-frame",
@@ -163,74 +198,100 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2025",
     services: ["Web Development", "Meta Ads", "Facebook Ads"],
     serviceSlug: "meta-ads",
-    overviewTitle: "Custom website paired with performance Meta Ads driving consistent orders",
+    overviewTitle: "Custom website paired with targeted Meta Ads campaigns",
     overviewText: [
-      "AlRakib.com partnered with Cynlex Digital for both end-to-end website development and ongoing Meta Ads management.",
-      "We built their conversion-focused online store and run targeted Facebook & Instagram campaigns designed to scale sales profitably across Bangladesh.",
+      "AlRakib.com partnered with Cynlex Digital for end-to-end website development alongside targeted Meta Ads campaigns across Bangladesh.",
     ],
     gallery: [
-      { src: "/images/clients/alrakib.png", alt: "AlRakib.com brand", caption: "AlRakib.com website & Meta Ads" },
+      {
+        src: "/images/clients/alrakib.png",
+        alt: "AlRakib.com brand",
+        caption: "AlRakib.com website & Meta Ads",
+      },
     ],
     credits: [
       { role: "Strategy & Ads", name: "Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
-      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    results: [
-      { label: "Services", value: "Web + Meta Ads" },
-      { label: "Channels", value: "FB & Instagram" },
-      { label: "Storefront", value: "Live & Fast" },
-      { label: "Status", value: "Active Partner" },
-    ],
+    results: [{ label: "Scope", value: "Web + Meta Ads" }],
     ctaTitle: "Want website + Meta Ads working together?",
     isNew: true,
   },
 
   {
-    slug: "bd71shop",
-    no: "05",
-    title: "BD71Shop",
-    subtitle: "E-commerce store built from scratch on WordPress + long-term SEO",
-    heroImage: "/images/portfolio-agency-1.jpg",
-    logo: "/images/clients/bd71shop.png",
-    logoStyle: "dark-frame",
-    client: "BD71Shop",
-    industry: "E-commerce / Digital Products",
-    year: "2023",
-    services: ["Web Development", "SEO", "WordPress"],
-    serviceSlug: "web-development",
-    overviewTitle: "From zero to 32,000+ organic customers in 16 months",
+    slug: "t-haven-bd",
+    no: "06",
+    title: "T-Haven BD",
+    subtitle:
+      "Performance-driven Meta Ads campaigns tailored for a kitchen, home, and lifestyle brand in Bangladesh.",
+    heroImage: "/images/clients/t-haven-bd.jpg",
+    logo: "/images/clients/t-haven-bd.jpg",
+    logoStyle: "light-circle",
+    client: "T-Haven BD",
+    industry: "Kitchen, Home & Lifestyle",
+    year: "2025",
+    services: ["Meta Ads", "Facebook Ads"],
+    serviceSlug: "meta-ads",
+    overviewTitle: "Targeted Meta Ads for kitchen, home, and lifestyle shoppers",
     overviewText: [
-      "BD71Shop is one of Bangladesh's fast-growing online digital product stores, selling gaming top-ups and gift cards — from Free Fire and PUBG to Google Play, Amazon, and Apple Gift Cards.",
-      "They came to Cynlex with no proper website and needed a professional e-commerce store built from scratch. We designed and developed their entire WordPress website with custom theme, payment integration, and SEO foundations.",
-      "After their website launched, they partnered with Cynlex for long-term SEO and web maintenance. In just 16 months, we brought them over 32,000 organic customers — turning search traffic into consistent revenue.",
+      "T-Haven BD partnered with Cynlex Digital to run audience-targeted Meta Ads across Facebook and Instagram for their kitchen, home, and lifestyle catalog.",
     ],
     gallery: [
-      { src: "/images/portfolio-agency-1.jpg", alt: "BD71Shop homepage", caption: "WordPress e-commerce homepage" },
-      { src: "/images/portfolio-agency-2.jpg", alt: "Product listing page", caption: "Gaming top-ups and gift cards catalog" },
-      { src: "/images/portfolio-agency-3.jpg", alt: "SEO ranking growth", caption: "16-month organic traffic growth" },
+      {
+        src: "/images/clients/t-haven-bd.jpg",
+        alt: "T-Haven BD brand",
+        caption: "T-Haven BD Meta Ads",
+      },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
-      { role: "WordPress Developer", name: "Najmul Hossain" },
-      { role: "SEO Lead", name: "Cynlex Team" },
-      { role: "Content Writer", name: "Cynlex Team" },
+      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    caseStudySlug: "bd71shop",
-    results: [
-      { label: "Organic customers", value: "32,000+" },
-      { label: "Timeline", value: "16 months" },
-      { label: "Built from", value: "100% scratch" },
-      { label: "Platform", value: "WordPress" },
+    results: [{ label: "Scope", value: "Meta Ads" }],
+    ctaTitle: "Want Meta Ads tailored for your store?",
+    isNew: true,
+  },
+
+  {
+    slug: "rimelle-footwear",
+    no: "07",
+    title: "Rimelle Footwear",
+    subtitle:
+      "Targeted Facebook and Instagram Meta Ads campaigns crafted for a contemporary Bangladeshi footwear brand.",
+    heroImage: "/images/clients/rimelle-footwear.jpg",
+    logo: "/images/clients/rimelle-footwear.jpg",
+    logoStyle: "dark-circle",
+    client: "Rimelle Footwear",
+    industry: "Footwear & Fashion",
+    year: "2025",
+    services: ["Meta Ads", "Facebook Ads"],
+    serviceSlug: "meta-ads",
+    overviewTitle: "Audience-first Meta Ads for a contemporary footwear label",
+    overviewText: [
+      "Rimelle Footwear partnered with Cynlex Digital to plan, launch, and optimize Meta Ads campaigns connecting their footwear collection with shoppers across Bangladesh.",
     ],
-    ctaTitle: "Want to build your e-commerce store?",
+    gallery: [
+      {
+        src: "/images/clients/rimelle-footwear.jpg",
+        alt: "Rimelle Footwear brand",
+        caption: "Rimelle Footwear Meta Ads",
+      },
+    ],
+    credits: [
+      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
+    ],
+    results: [{ label: "Scope", value: "Meta Ads" }],
+    ctaTitle: "Want Meta Ads tailored for your fashion brand?",
+    isNew: true,
   },
 
   {
     slug: "zyro-fashion",
-    no: "06",
+    no: "08",
     title: "Zyro Fashion",
-    subtitle: "Ongoing Meta Ads management for a fashion e-commerce brand",
+    subtitle:
+      "Structured Meta Ads campaigns and fresh creative direction for a modern Bangladeshi fashion e-commerce brand.",
     heroImage: "/images/portfolio-maison-1.jpg",
     logo: "/images/clients/zyro-fashion.webp",
     logoStyle: "dark-frame",
@@ -239,38 +300,32 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2024",
     services: ["Meta Ads", "Facebook Ads", "Creative Production"],
     serviceSlug: "meta-ads",
-    overviewTitle: "Facebook Ads driving ongoing monthly orders",
+    overviewTitle: "Structured Meta Ads & creative testing for fashion e-commerce",
     overviewText: [
-      "Zyro Fashion is a Bangladeshi fashion e-commerce brand selling clothing and accessories. They needed ongoing Facebook Ads management to drive consistent monthly orders.",
-      "We took over their Facebook Ads with detailed audience targeting, scroll-stopping creatives, and continuous optimization. Our creative team produces fresh ad content weekly to combat creative fatigue.",
-      "The result: ongoing monthly Facebook Ads management driving orders at profitable ROAS. We continue to scale the account while maintaining profitability.",
+      "Zyro Fashion is a Bangladeshi fashion e-commerce brand selling clothing and accessories. We manage their Meta Ads structure, audience targeting, and fresh ad creatives.",
     ],
     gallery: [
-      { src: "/images/portfolio-maison-1.jpg", alt: "Zyro Fashion ad creatives", caption: "Scroll-stopping ad creatives" },
-      { src: "/images/portfolio-maison-2.jpg", alt: "Facebook Ads dashboard", caption: "Ongoing campaign management" },
-      { src: "/images/portfolio-maison-3.jpg", alt: "Creative A/B testing", caption: "Weekly creative refresh" },
+      {
+        src: "/images/portfolio-maison-1.jpg",
+        alt: "Zyro Fashion ad creatives",
+        caption: "Fashion Meta Ads",
+      },
     ],
     credits: [
       { role: "Ads Strategist", name: "Fazle Rabby" },
-      { role: "Creative Lead", name: "Cynlex Team" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
-      { role: "Performance Analyst", name: "Cynlex Team" },
     ],
     caseStudySlug: "zyro-fashion",
-    results: [
-      { label: "Campaign type", value: "Ongoing monthly" },
-      { label: "Channel", value: "Facebook + Instagram" },
-      { label: "Creative refresh", value: "Weekly" },
-      { label: "Status", value: "Active retainer" },
-    ],
-    ctaTitle: "Want Meta Ads that drive monthly orders?",
+    results: [{ label: "Scope", value: "Meta Ads" }],
+    ctaTitle: "Want Meta Ads for your fashion brand?",
   },
 
   {
     slug: "kiddo-need",
-    no: "07",
+    no: "09",
     title: "Kiddo Need",
-    subtitle: "Graphics design + video editing building a 36K+ Facebook community",
+    subtitle:
+      "Cohesive social media design system and engaging video production for a Bangladeshi baby products brand.",
     heroImage: "/images/portfolio-echo-1.jpg",
     logo: "/images/clients/kiddo-need.png",
     logoStyle: "light-plaque",
@@ -279,38 +334,32 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2024",
     services: ["Graphics Design", "Video Editing", "Social Media"],
     serviceSlug: "meta-ads",
-    overviewTitle: "A consistent design system + engaging video content",
+    overviewTitle: "Consistent visual identity and video storytelling",
     overviewText: [
-      "Kiddo Need is a Bangladeshi baby products brand building a loyal Facebook community. They needed consistent graphic design and engaging video content to grow their audience.",
-      "We created a consistent, beautiful design system across all their social media posts, product photography, and packaging. Our video team produced polished, warm, and engaging video content for their Facebook page.",
-      "The result: 36K+ Facebook followers engaging with branded content. Kiddo Need's community became their primary marketing channel, driving organic word-of-mouth growth.",
+      "Kiddo Need is a Bangladeshi baby products brand. We designed a cohesive social media visual system and produced warm, engaging video content for their community.",
     ],
     gallery: [
-      { src: "/images/portfolio-echo-1.jpg", alt: "Kiddo Need branded design system", caption: "Consistent design system" },
-      { src: "/images/portfolio-echo-2.jpg", alt: "Facebook video content", caption: "Warm, engaging video content" },
-      { src: "/images/portfolio-echo-3.jpg", alt: "36K+ Facebook audience", caption: "36K+ Facebook community" },
+      {
+        src: "/images/portfolio-echo-1.jpg",
+        alt: "Kiddo Need branded design system",
+        caption: "Consistent design system",
+      },
     ],
     credits: [
-      { role: "Design Lead", name: "Cynlex Team" },
-      { role: "Video Editor", name: "Cynlex Team" },
       { role: "Content Strategist", name: "Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     caseStudySlug: "kiddo-need",
-    results: [
-      { label: "Facebook followers", value: "36K+" },
-      { label: "Engagement rate", value: "+220%" },
-      { label: "Content produced", value: "120+ posts" },
-      { label: "Timeline", value: "8 months" },
-    ],
+    results: [{ label: "Scope", value: "Design + Video" }],
     ctaTitle: "Want to build a brand community?",
   },
 
   {
     slug: "slimzenbd",
-    no: "08",
+    no: "10",
     title: "SlimZen",
-    subtitle: "Meta Ads for a Bangladeshi health & wellness brand",
+    subtitle:
+      "Audience-focused Meta Ads campaigns crafted for a Bangladeshi health and wellness e-commerce brand.",
     heroImage: "/images/portfolio-aurora-4.jpg",
     logo: "/images/clients/slimzen.jpg",
     logoStyle: "light-circle",
@@ -321,34 +370,29 @@ export const portfolioDetails: PortfolioDetail[] = [
     serviceSlug: "meta-ads",
     overviewTitle: "Health & wellness Meta Ads with intent-driven targeting",
     overviewText: [
-      "SlimZen is a Bangladeshi health & wellness brand offering weight management and fitness products. They needed Meta Ads to reach their target audience of health-conscious Bangladeshi women.",
-      "We built audience targeting focused on health interests, fitness pages, and wellness communities. Creative production emphasized transformation stories and social proof, in both Bengali and English.",
-      "The result: ongoing Meta Ads driving qualified leads and sales at profitable cost per acquisition.",
+      "SlimZen is a Bangladeshi health and wellness brand. We managed targeted Facebook and Instagram advertising campaigns with tailored bilingual creatives.",
     ],
     gallery: [
-      { src: "/images/portfolio-aurora-4.jpg", alt: "SlimZen product photography", caption: "Health & wellness creative" },
-      { src: "/images/portfolio-aurora-5.jpg", alt: "Facebook ad creatives", caption: "Transformation-focused ads" },
-      { src: "/images/portfolio-aurora-6.jpg", alt: "Audience targeting dashboard", caption: "Health-interest audience targeting" },
+      {
+        src: "/images/portfolio-aurora-4.jpg",
+        alt: "SlimZen creative",
+        caption: "Health & wellness creative",
+      },
     ],
     credits: [
       { role: "Ads Strategist", name: "Fazle Rabby" },
-      { role: "Creative Lead", name: "Cynlex Team" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    results: [
-      { label: "Target audience", value: "Health-conscious BD" },
-      { label: "Languages", value: "Bengali + English" },
-      { label: "Channel", value: "Facebook + Instagram" },
-      { label: "Status", value: "Active" },
-    ],
+    results: [{ label: "Scope", value: "Meta Ads" }],
     ctaTitle: "Want health & wellness Meta Ads?",
   },
 
   {
     slug: "dailyneed",
-    no: "09",
+    no: "11",
     title: "Daily Need",
-    subtitle: "Web maintenance + marketing for an online daily essentials store",
+    subtitle:
+      "Website maintenance, performance care, and digital marketing support for an online daily essentials store.",
     heroImage: "/images/portfolio-agency-4.jpg",
     logo: "/images/clients/dailyneed.png",
     logoStyle: "light-plaque",
@@ -357,36 +401,31 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2024",
     services: ["Web Maintenance", "Marketing", "SEO"],
     serviceSlug: "web-development",
-    overviewTitle: "Ongoing web maintenance + marketing partnership",
+    overviewTitle: "Web maintenance and digital marketing support",
     overviewText: [
-      "Daily Need is a Bangladeshi online store selling daily essentials. They needed ongoing web maintenance and marketing support to grow their online presence.",
-      "We took over their website maintenance, security updates, performance optimization, and content updates. We also run ongoing marketing across Meta Ads and SEO to drive consistent traffic.",
-      "The result: a stable, fast, secure website with ongoing marketing driving qualified traffic and sales.",
+      "Daily Need is an online Bangladeshi daily essentials store. We handle website upkeep, technical performance, and digital marketing across search and social.",
     ],
     gallery: [
-      { src: "/images/portfolio-agency-4.jpg", alt: "Daily Need homepage", caption: "Online daily essentials store" },
-      { src: "/images/portfolio-agency-5.jpg", alt: "Website maintenance dashboard", caption: "Ongoing maintenance + security" },
-      { src: "/images/portfolio-agency-6.jpg", alt: "Marketing performance", caption: "Ongoing marketing performance" },
+      {
+        src: "/images/portfolio-agency-4.jpg",
+        alt: "Daily Need homepage",
+        caption: "Online daily essentials store",
+      },
     ],
     credits: [
       { role: "Project Lead", name: "Najmul Hossain" },
       { role: "Marketing Lead", name: "Fazle Rabby" },
-      { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    results: [
-      { label: "Engagement", value: "Monthly retainer" },
-      { label: "Services", value: "Maintenance + Marketing" },
-      { label: "Uptime", value: "99.9%" },
-      { label: "Status", value: "Active" },
-    ],
-    ctaTitle: "Want ongoing web + marketing support?",
+    results: [{ label: "Scope", value: "Web + Marketing" }],
+    ctaTitle: "Want dedicated web and marketing support?",
   },
 
   {
     slug: "zaara-beauty-lounge",
-    no: "10",
+    no: "12",
     title: "Zaara's Beauty Lounge & Fitness Centre",
-    subtitle: "Web development + SEO for a Bangladeshi beauty & fitness brand",
+    subtitle:
+      "Custom mobile-first website development and SEO foundations for a beauty lounge and fitness brand.",
     heroImage: "/images/portfolio-maison-7.jpg",
     logo: "/images/clients/zaara-beauty.jpg",
     logoStyle: "dark-frame",
@@ -395,108 +434,23 @@ export const portfolioDetails: PortfolioDetail[] = [
     year: "2024",
     services: ["Web Development", "SEO"],
     serviceSlug: "web-development",
-    overviewTitle: "A premium website for a premium beauty & fitness brand",
+    overviewTitle: "Custom website development for a beauty & fitness destination",
     overviewText: [
-      "Zaara's Beauty Lounge & Fitness Centre is a Bangladeshi beauty and fitness brand offering services and memberships. They needed a premium website that matched their brand positioning.",
-      "We built a custom, mobile-first website with online booking, service catalog, membership signup, and SEO foundations. The design emphasized elegance and trust — key for a beauty & fitness brand.",
-      "The result: a premium website that converts visitors into bookings and memberships, with SEO driving consistent organic traffic.",
+      "Zaara's Beauty Lounge & Fitness Centre partnered with Cynlex Digital for a bespoke mobile-first website featuring service showcase, booking inquiry flow, and SEO foundations.",
     ],
     gallery: [
-      { src: "/images/portfolio-maison-7.jpg", alt: "Zaara's Beauty Lounge homepage", caption: "Premium beauty & fitness website" },
-      { src: "/images/portfolio-maison-8.jpg", alt: "Online booking system", caption: "Online booking + membership signup" },
-      { src: "/images/portfolio-aurora-7.jpg", alt: "SEO ranking growth", caption: "SEO driving organic bookings" },
+      {
+        src: "/images/portfolio-maison-7.jpg",
+        alt: "Zaara's Beauty Lounge homepage",
+        caption: "Beauty & fitness website",
+      },
     ],
     credits: [
       { role: "Project Lead", name: "Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
-      { role: "Designer", name: "Cynlex Team" },
-      { role: "SEO Strategist", name: "Cynlex Team" },
     ],
-    results: [
-      { label: "Online bookings", value: "Live" },
-      { label: "Membership signup", value: "Active" },
-      { label: "SEO traffic", value: "Growing" },
-      { label: "Timeline", value: "5 weeks" },
-    ],
-    ctaTitle: "Want a premium website for your brand?",
-  },
-
-  {
-    slug: "bd71shop-seo",
-    no: "11",
-    title: "BD71Shop SEO",
-    subtitle: "Long-term SEO driving 32,000+ organic customers",
-    heroImage: "/images/portfolio-agency-1.jpg",
-    logo: "/images/clients/bd71shop.png",
-    logoStyle: "dark-frame",
-    client: "BD71Shop",
-    industry: "E-commerce / Digital Products",
-    year: "2023–2024",
-    services: ["SEO", "Content Strategy", "Technical SEO"],
-    serviceSlug: "seo",
-    overviewTitle: "16 months of compounding organic growth",
-    overviewText: [
-      "After launching BD71Shop's website, they partnered with Cynlex for long-term SEO and web maintenance. The goal: build organic traffic that compounds month over month.",
-      "We executed a full SEO strategy: technical audit and fixes, keyword research for gaming top-ups and gift cards in Bangladesh, content clusters, and AI Search Optimization (GEO) to get cited by ChatGPT and Perplexity.",
-      "In 16 months, we brought them over 32,000 organic customers — turning search traffic into consistent revenue. SEO is now their primary customer acquisition channel.",
-    ],
-    gallery: [
-      { src: "/images/portfolio-agency-1.jpg", alt: "BD71Shop SEO ranking growth", caption: "16-month organic traffic growth" },
-      { src: "/images/portfolio-agency-2.jpg", alt: "Keyword ranking dashboard", caption: "Top rankings for gaming top-up keywords" },
-      { src: "/images/portfolio-agency-3.jpg", alt: "AI Search citations", caption: "Cited by ChatGPT and Perplexity" },
-    ],
-    credits: [
-      { role: "SEO Lead", name: "Fazle Rabby" },
-      { role: "Content Strategist", name: "Cynlex Team" },
-      { role: "Technical SEO", name: "Najmul Hossain" },
-    ],
-    caseStudySlug: "bd71shop-seo",
-    results: [
-      { label: "Organic customers", value: "32,000+" },
-      { label: "Timeline", value: "16 months" },
-      { label: "Top rankings", value: "50+ keywords" },
-      { label: "AI citations", value: "ChatGPT + Perplexity" },
-    ],
-    ctaTitle: "Want SEO that compounds for years?",
-  },
-
-  {
-    slug: "bd71shop-web",
-    no: "12",
-    title: "BD71Shop Web Development",
-    subtitle: "WordPress e-commerce store built from scratch",
-    heroImage: "/images/portfolio-agency-1.jpg",
-    logo: "/images/clients/bd71shop.png",
-    logoStyle: "dark-frame",
-    client: "BD71Shop",
-    industry: "E-commerce / Digital Products",
-    year: "2023",
-    services: ["Web Development", "WordPress", "E-commerce"],
-    serviceSlug: "web-development",
-    overviewTitle: "From zero to a full e-commerce store in 4 weeks",
-    overviewText: [
-      "BD71Shop came to Cynlex with no proper website and needed a professional e-commerce store built from scratch. They sold gaming top-ups and digital gift cards — Free Fire, PUBG, Google Play, Amazon, and Apple Gift Cards.",
-      "We designed and developed their entire WordPress website with a custom theme, payment integration (bKash, Nagad, SSL Commerz), product catalog, and order management.",
-      "The results were immediate. The new website launched and started driving sales from day one. This project became the foundation for their 16-month SEO engagement that brought 32,000+ organic customers.",
-    ],
-    gallery: [
-      { src: "/images/portfolio-agency-1.jpg", alt: "BD71Shop WordPress homepage", caption: "Custom WordPress theme" },
-      { src: "/images/portfolio-agency-2.jpg", alt: "Product catalog", caption: "Gaming top-ups and gift cards catalog" },
-      { src: "/images/portfolio-agency-3.jpg", alt: "Payment integration", caption: "bKash, Nagad, SSL Commerz integrated" },
-    ],
-    credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
-      { role: "WordPress Developer", name: "Najmul Hossain" },
-      { role: "Designer", name: "Cynlex Team" },
-    ],
-    caseStudySlug: "bd71shop-web",
-    results: [
-      { label: "Built from", value: "100% scratch" },
-      { label: "Platform", value: "WordPress + Custom Theme" },
-      { label: "Payment gateways", value: "bKash + Nagad + SSL" },
-      { label: "Timeline", value: "4 weeks" },
-    ],
-    ctaTitle: "Want an e-commerce store built from scratch?",
+    results: [{ label: "Scope", value: "Web + SEO" }],
+    ctaTitle: "Want a tailored website for your brand?",
   },
 ];
 
@@ -506,7 +460,7 @@ export function getPortfolioBySlug(slug: string): PortfolioDetail | undefined {
 
 /**
  * Single source of truth connecting Portfolio projects -> Case Study routes.
- * Returns "/case-studies/<slug>" ONLY if this brand/project has its own
+ * Returns "/case-studies/<slug>" ONLY if this brand has its own
  * published Case Study in caseStudies.ts; otherwise returns null.
  */
 export function getProjectCaseStudyUrl(project: PortfolioDetail): string | null {

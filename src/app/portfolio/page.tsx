@@ -3,13 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Layers,
-  Sparkles,
-  Lock,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers, Lock } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import {
   portfolioDetails,
@@ -29,10 +23,18 @@ function matchesCategory(services: string[], catId: string) {
   if (catId === "all") return true;
   const joined = services.join(" ").toLowerCase();
   if (catId === "web")
-    return joined.includes("web") || joined.includes("wordpress") || joined.includes("e-commerce");
+    return (
+      joined.includes("web") ||
+      joined.includes("wordpress") ||
+      joined.includes("e-commerce")
+    );
   if (catId === "seo") return joined.includes("seo") || joined.includes("content");
   if (catId === "meta")
-    return joined.includes("meta") || joined.includes("facebook") || joined.includes("marketing");
+    return (
+      joined.includes("meta") ||
+      joined.includes("facebook") ||
+      joined.includes("marketing")
+    );
   if (catId === "creative")
     return (
       joined.includes("graphics") ||
@@ -44,40 +46,30 @@ function matchesCategory(services: string[], catId: string) {
 }
 
 const agencyImpact = [
-  { value: "12+", label: "Featured Deliveries" },
-  { value: "10+", label: "Active Client Brands" },
-  { value: "32K+", label: "Organic Customers Driven" },
+  { value: "12+", label: "Active Client Brands" },
+  { value: "50+", label: "Projects Shipped" },
+  { value: "32K+", label: "Organic Customers" },
   { value: "40%+", label: "Sales Lift Delivered" },
 ];
 
-function ClientLogoStage({
-  project,
-  featured = false,
-}: {
-  project: PortfolioDetail;
-  featured?: boolean;
-}) {
+function ClientLogoBadge({ project }: { project: PortfolioDetail }) {
   return (
-    <div className="relative h-full w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0218] via-[#1A0738] to-[#060110] p-8">
+    <div className="relative w-full h-48 sm:h-auto sm:w-[215px] md:w-[235px] shrink-0 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0218] via-[#1A0738] to-[#060110] p-6 border-b sm:border-b-0 sm:border-r border-[#CA7AFF]/20">
       {/* Harmonious obsidian-violet ambient radial glow */}
       <div
-        className="pointer-events-none absolute h-64 w-64 rounded-full blur-[80px] opacity-55 group-hover:opacity-80 transition-opacity duration-500"
+        className="pointer-events-none absolute h-48 w-48 rounded-full blur-[65px] opacity-55 group-hover:opacity-80 transition-opacity duration-500"
         style={{
           background:
-            "radial-gradient(circle, rgba(202, 122, 255, 0.5) 0%, rgba(125, 83, 195, 0.3) 48%, transparent 74%)",
+            "radial-gradient(circle, rgba(202, 122, 255, 0.5) 0%, rgba(125, 83, 195, 0.28) 48%, transparent 74%)",
         }}
       />
       {/* Subtle geometric rings */}
-      <div className="pointer-events-none absolute h-56 w-56 rounded-full border border-[#CA7AFF]/15" />
-      <div className="pointer-events-none absolute h-80 w-80 rounded-full border border-dashed border-[#CA7AFF]/12" />
+      <div className="pointer-events-none absolute h-44 w-44 rounded-full border border-[#CA7AFF]/15" />
+      <div className="pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-[#CA7AFF]/10" />
 
-      {/* Brand-harmonized Logo Holder */}
+      {/* Brand-harmonized Logo Holder (keeps crisp consistent size) */}
       {project.logoStyle === "light-circle" ? (
-        <div
-          className={`relative z-10 ${
-            featured ? "h-48 w-48 sm:h-56 sm:w-56" : "h-36 w-36 sm:h-40 sm:w-40"
-          } rounded-full bg-[#FFFCFF] p-1.5 flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_14px_38px_rgba(4,1,10,0.65),0_0_32px_rgba(202,122,255,0.32)] transition-transform duration-500 group-hover:scale-105`}
-        >
+        <div className="relative z-10 h-36 w-36 rounded-full bg-[#FFFCFF] p-1.5 flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_12px_32px_rgba(4,1,10,0.65),0_0_28px_rgba(202,122,255,0.3)] transition-transform duration-500 group-hover:scale-105">
           <img
             src={project.logo}
             alt={`${project.client} logo`}
@@ -85,14 +77,17 @@ function ClientLogoStage({
             className="h-full w-full object-contain rounded-full"
           />
         </div>
+      ) : project.logoStyle === "dark-circle" ? (
+        <div className="relative z-10 h-36 w-36 rounded-full bg-[#09070C] p-1 flex items-center justify-center overflow-hidden border border-[#CA7AFF]/45 shadow-[0_12px_36px_rgba(4,1,10,0.8),0_0_28px_rgba(168,85,247,0.32)] transition-transform duration-500 group-hover:scale-105">
+          <img
+            src={project.logo}
+            alt={`${project.client} logo`}
+            loading="lazy"
+            className="h-full w-full object-cover rounded-full"
+          />
+        </div>
       ) : project.logoStyle === "light-plaque" ? (
-        <div
-          className={`relative z-10 ${
-            featured
-              ? "px-9 py-6 max-w-[78%] h-36 sm:h-40"
-              : "px-6 py-4 max-w-[82%] h-28 sm:h-30"
-          } rounded-2xl bg-[#FFFCFF] flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_14px_38px_rgba(4,1,10,0.65),0_0_32px_rgba(202,122,255,0.3)] transition-transform duration-500 group-hover:scale-105`}
-        >
+        <div className="relative z-10 w-full max-w-[178px] h-28 px-4 py-3 rounded-2xl bg-[#FFFCFF] flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_12px_32px_rgba(4,1,10,0.65),0_0_28px_rgba(202,122,255,0.28)] transition-transform duration-500 group-hover:scale-105">
           <img
             src={project.logo}
             alt={`${project.client} logo`}
@@ -101,13 +96,7 @@ function ClientLogoStage({
           />
         </div>
       ) : (
-        <div
-          className={`relative z-10 ${
-            featured
-              ? "px-9 py-7 max-w-[80%] h-44 sm:h-52"
-              : "px-6 py-5 max-w-[84%] h-34 sm:h-38"
-          } rounded-2xl bg-[#05010B]/92 flex items-center justify-center overflow-hidden border border-[#CA7AFF]/35 shadow-[0_14px_42px_rgba(4,1,10,0.8),0_0_32px_rgba(168,85,247,0.32)] transition-transform duration-500 group-hover:scale-105`}
-        >
+        <div className="relative z-10 w-full max-w-[178px] h-32 px-4 py-4 rounded-2xl bg-[#05010B]/92 flex items-center justify-center overflow-hidden border border-[#CA7AFF]/35 shadow-[0_12px_36px_rgba(4,1,10,0.8),0_0_28px_rgba(168,85,247,0.3)] transition-transform duration-500 group-hover:scale-105">
           <img
             src={project.logo}
             alt={`${project.client} logo`}
@@ -128,16 +117,10 @@ export default function PortfolioIndexPage() {
     [activeCategory]
   );
 
-  const featuredProject = activeCategory === "all" ? filtered[0] : null;
-  const featuredCaseStudyUrl = featuredProject
-    ? getProjectCaseStudyUrl(featuredProject)
-    : null;
-  const gridProjects = activeCategory === "all" ? filtered.slice(1) : filtered;
-
   return (
     <PageShell>
       {/* ============ HERO ============ */}
-      <section className="relative min-h-[54vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32 pb-14 md:pb-20">
+      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32 pb-14 md:pb-20">
         <div className="absolute inset-0 bg-gradient-to-br from-[#04010A] via-[#170034]/90 to-[#7D53C3]/35" />
         <div
           className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full opacity-45 blur-[130px]"
@@ -181,9 +164,8 @@ export default function PortfolioIndexPage() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-6 text-base md:text-lg text-white/75 leading-relaxed max-w-2xl"
               >
-                Explore the Bangladeshi brands we actively partner with — from high-converting
-                e-commerce websites and compounding SEO engines to profitable Meta Ads and brand
-                storytelling.
+                Explore the Bangladeshi brands we partner with across website development,
+                search engine optimization, Meta Ads, and creative production.
               </motion.p>
             </div>
 
@@ -212,7 +194,7 @@ export default function PortfolioIndexPage() {
         </div>
       </section>
 
-      {/* ============ VISUAL WORK SHOWCASE + INTERACTIVE FILTERS ============ */}
+      {/* ============ BRAND PORTFOLIO CARDS (1 UNIQUE CARD PER BRAND) ============ */}
       <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           {/* Section Header + Category Filter Pills */}
@@ -220,11 +202,11 @@ export default function PortfolioIndexPage() {
             <div>
               <span className="font-mono text-xs tracking-[0.25em] uppercase text-[#CA7AFF] flex items-center gap-2">
                 <Layers size={14} />
-                Project Portfolio
+                Client Portfolio
               </span>
               <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#FFFCFF]">
-                Selected{" "}
-                <span className="italic font-light violet-text-gradient">deliveries</span>
+                Brands we{" "}
+                <span className="italic font-light violet-text-gradient">work with</span>
               </h2>
             </div>
 
@@ -249,111 +231,13 @@ export default function PortfolioIndexPage() {
             </div>
           </div>
 
-          {/* Featured Flagship Spotlight Card */}
-          {featuredProject && (
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="mb-10"
-            >
-              <div className="group relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden violet-glass-card">
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-20" />
-
-                {/* Left visual: Branded Client Logo Stage */}
-                <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[460px] overflow-hidden bg-[#0A0216]">
-                  <ClientLogoStage project={featuredProject} featured />
-                  <div className="pointer-events-none absolute top-5 left-5 flex items-center gap-2 z-20">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full violet-luminous-tile text-[#FFFCFF]">
-                      <Sparkles size={12} />
-                      Featured Project
-                    </span>
-                    <span className="font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]">
-                      {featuredProject.year}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right editorial project details */}
-                <div className="lg:col-span-5 p-7 sm:p-9 md:p-10 flex flex-col justify-between bg-gradient-to-b from-[#170034]/40 to-[#06010F]/90">
-                  <div>
-                    <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#CA7AFF]">
-                      {featuredProject.no} · {featuredProject.industry}
-                    </span>
-                    <h3 className="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#FFFCFF]">
-                      {featuredProject.title}
-                    </h3>
-                    <p className="mt-3 text-base text-white/75 leading-relaxed">
-                      {featuredProject.overviewText[0]}
-                    </p>
-
-                    {/* Services Delivered */}
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {featuredProject.services.map((s) => (
-                        <span
-                          key={s}
-                          className="text-xs font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 text-[#FFE3FF]"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Key Metrics */}
-                    <div className="mt-6 grid grid-cols-2 gap-3">
-                      {featuredProject.results.slice(0, 4).map((r) => (
-                        <div
-                          key={r.label}
-                          className="p-3.5 rounded-xl bg-[#04010A]/65 border border-[#CA7AFF]/20"
-                        >
-                          <div className="font-display font-bold text-xl sm:text-2xl violet-text-gradient">
-                            {r.value}
-                          </div>
-                          <div className="text-[11px] font-mono tracking-[0.14em] uppercase text-white/55 mt-0.5">
-                            {r.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Single Action Button — Enabled ONLY when this brand has a Case Study */}
-                  <div className="mt-8 pt-5 border-t border-[#CA7AFF]/20 flex items-center justify-between gap-4">
-                    {featuredCaseStudyUrl ? (
-                      <Link
-                        href={featuredCaseStudyUrl}
-                        className="group/btn inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase violet-btn-primary"
-                      >
-                        <span>Explore Full Project</span>
-                        <ArrowRight
-                          size={15}
-                          className="transition-transform group-hover/btn:translate-x-1"
-                        />
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/5 border border-white/15 text-white/35 cursor-not-allowed"
-                      >
-                        <Lock size={14} />
-                        <span>Explore Full Project</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Main Visual Portfolio Grid */}
+          {/* Horizontal Brand Cards Grid (Logo Left · Brand, Category, Short Desc, Work Chips & View Project Right) */}
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-7"
           >
             <AnimatePresence mode="popLayout">
-              {gridProjects.map((p, i) => {
+              {filtered.map((p, i) => {
                 const caseStudyUrl = getProjectCaseStudyUrl(p);
                 const hasCaseStudy = Boolean(caseStudyUrl);
 
@@ -361,97 +245,58 @@ export default function PortfolioIndexPage() {
                   <motion.article
                     key={p.slug}
                     layout
-                    initial={{ opacity: 0, y: 28 }}
+                    initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.45, delay: i * 0.04 }}
-                    className="group flex flex-col rounded-3xl overflow-hidden violet-glass-card"
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.4, delay: i * 0.03 }}
+                    className="group relative flex flex-col sm:flex-row rounded-3xl overflow-hidden violet-glass-card"
                   >
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/50 to-transparent z-20" />
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/55 to-transparent z-20" />
 
-                    {/* Visual Header: Original Client Logo on Branded Obsidian-Violet Stage */}
-                    <div className="relative aspect-[16/11] overflow-hidden bg-[#0A0216]">
-                      <ClientLogoStage project={p} />
+                    {/* LEFT: Client Logo in consistent crisp size */}
+                    <ClientLogoBadge project={p} />
 
-                      {/* Top Pills */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs tracking-[0.16em] text-[#FFE3FF] bg-[#06010F]/80 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
-                            {p.no} / {String(portfolioDetails.length).padStart(2, "0")}
+                    {/* RIGHT: Brand Name, Business Category, Short Description, Service Scope & View Project */}
+                    <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-5">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
+                            {p.industry}
                           </span>
                           {p.isNew && (
-                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/50 text-emerald-200 backdrop-blur-md">
-                              New Client
+                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/45 text-emerald-200">
+                              New
                             </span>
                           )}
                         </div>
-                        <span className="font-mono text-xs tracking-[0.14em] text-white/80 bg-[#04010A]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/25">
-                          {p.year}
-                        </span>
-                      </div>
 
-                      {/* Top Highlight Result Pill */}
-                      {p.results[0] && (
-                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 z-20">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#06010F]/80 backdrop-blur-md border border-[#CA7AFF]/40 text-[#FFFCFF]">
-                            <Sparkles size={12} className="text-[#CA7AFF]" />
-                            {p.results[0].value} · {p.results[0].label}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Inline Project Details Body */}
-                    <div className="p-6 flex flex-col flex-1 justify-between">
-                      <div>
-                        <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]/90">
-                          {p.industry}
-                        </span>
-                        <h3 className="mt-1.5 font-display font-bold text-2xl tracking-tight text-[#FFFCFF]">
+                        <h3 className="mt-2 font-display font-bold text-2xl sm:text-[26px] tracking-tight text-[#FFFCFF] leading-snug">
                           {p.title}
                         </h3>
-                        <p className="mt-2.5 text-sm sm:text-base text-white/70 leading-relaxed">
-                          {p.overviewTitle}. {p.subtitle}.
+
+                        <p className="mt-2.5 text-sm sm:text-base text-white/75 leading-relaxed">
+                          {p.subtitle}
                         </p>
 
-                        {/* Work Scope Chips */}
-                        <div className="mt-4 flex flex-wrap gap-1.5">
+                        {/* Work Category / Scope Chips */}
+                        <div className="mt-4 flex flex-wrap gap-2">
                           {p.services.map((s) => (
                             <span
                               key={s}
-                              className="text-[11px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#170034]/75 border border-[#CA7AFF]/20 text-white/85"
+                              className="text-[11px] font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/25 text-white/85"
                             >
                               {s}
                             </span>
                           ))}
                         </div>
-
-                        {/* Compact 2-Metric Row right on the card */}
-                        {p.results.length > 1 && (
-                          <div className="mt-5 grid grid-cols-2 gap-2.5">
-                            {p.results.slice(0, 2).map((r) => (
-                              <div
-                                key={r.label}
-                                className="p-3 rounded-xl bg-[#04010A]/60 border border-[#CA7AFF]/18"
-                              >
-                                <div className="font-display font-bold text-base text-[#FFE3FF] truncate">
-                                  {r.value}
-                                </div>
-                                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50 truncate mt-0.5">
-                                  {r.label}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
                       </div>
 
-                      {/* Single View Project Button — Links directly to Case Study if available, disabled otherwise */}
-                      <div className="mt-6 pt-4 border-t border-[#CA7AFF]/18 flex items-center justify-between gap-3">
+                      {/* View Project Button — Enabled ONLY if Case Study exists for this brand */}
+                      <div className="pt-4 border-t border-[#CA7AFF]/18 flex items-center justify-between gap-3">
                         {hasCaseStudy && caseStudyUrl ? (
                           <Link
                             href={caseStudyUrl}
-                            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-[#CA7AFF]/18 border border-[#CA7AFF]/45 text-[#FFFCFF] hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_24px_rgba(168,85,247,0.45)] transition-all duration-300"
+                            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-[#CA7AFF]/20 border border-[#CA7AFF]/50 text-[#FFFCFF] hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_24px_rgba(168,85,247,0.45)] transition-all duration-300"
                           >
                             <span>View Project</span>
                             <ArrowRight
@@ -464,7 +309,7 @@ export default function PortfolioIndexPage() {
                             type="button"
                             disabled
                             title="Case study not published yet for this brand"
-                            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/5 border border-white/12 text-white/35 cursor-not-allowed"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/5 border border-white/12 text-white/35 cursor-not-allowed"
                           >
                             <span>View Project</span>
                             <Lock size={14} className="opacity-70" />
