@@ -10,28 +10,28 @@ const services = [
     slug: "web-development",
     title: "Website Development",
     desc: "Fast, mobile-first websites engineered for conversion. Built with Next.js, optimized for Bangladesh's mobile-first audience. bKash/Nagad integration available.",
-    image: "/images/svc-ecommerce.jpg",
+    image: "/images/service-web-dev.jpg",
   },
   {
     no: "02",
     slug: "meta-ads",
     title: "Meta Ads",
     desc: "Facebook & Instagram ad campaigns with detailed audience targeting, scroll-stopping creatives, and continuous optimization. Turn ad spend into revenue.",
-    image: "/images/svc-color.jpg",
+    image: "/images/service-meta-ads.jpg",
   },
   {
     no: "03",
     slug: "google-ads",
     title: "Google Ads",
     desc: "Search, Display, YouTube, and Performance Max campaigns optimized strictly for revenue. Capture Bangladeshi buyers at the moment of intent.",
-    image: "/images/svc-cgi.jpg",
+    image: "/images/service-google-ads.jpg",
   },
   {
     no: "04",
     slug: "seo",
     title: "Search Engine Optimization",
     desc: "Technical SEO, content optimization, and local SEO that put your business where Bangladeshi customers are searching. 53% of traffic comes from organic search.",
-    image: "/images/svc-whitelabel.jpg",
+    image: "/images/service-seo.jpg",
   },
 ];
 
@@ -137,14 +137,14 @@ function ServiceCardContent({
         src={service.image}
         alt={service.title}
         loading="eager"
-        className="h-full w-full object-cover opacity-65 transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:opacity-85"
+        className="h-full w-full object-cover opacity-85 transition-all duration-[1.2s] ease-out group-hover:scale-108 group-hover:opacity-100"
         onError={(e) => {
           (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
         }}
       />
 
       {/* Deep obsidian-violet glass overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/65 to-[#04010A]/25 backdrop-blur-[1.5px]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/35 to-transparent" />
 
       {/* Luminous lavender hover bloom */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#A855F7]/25 via-[#CA7AFF]/10 to-transparent" />
