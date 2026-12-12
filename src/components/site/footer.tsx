@@ -10,6 +10,7 @@ const footerLinks = [
       { label: "Meta Ads", href: "/services/meta-ads" },
       { label: "Google Ads", href: "/services/google-ads" },
       { label: "SEO", href: "/services/seo" },
+      { label: "Packages", href: "/packages" },
     ],
   },
   {

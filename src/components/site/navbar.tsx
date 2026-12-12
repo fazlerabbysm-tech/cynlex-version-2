@@ -28,6 +28,7 @@ const navItems: NavItem[] = [
       { label: "Search Engine Optimization", href: "/services/seo", desc: "Rank higher on Google with data-driven SEO" },
     ],
   },
+  { label: "Packages", href: "/packages" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Case Studies", href: "/case-studies" },
   {

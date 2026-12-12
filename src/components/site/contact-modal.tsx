@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, ShieldCheck, Loader2 } from "lucide-react";
 
 const services = [
+  "Launch Starter Package (৳25,000)",
+  "Organic Growth Package (৳45,000/mo)",
+  "Full-Scale Dominance Package (৳85,000/mo)",
   "Website Development",
   "Meta Ads",
   "Google Ads",
