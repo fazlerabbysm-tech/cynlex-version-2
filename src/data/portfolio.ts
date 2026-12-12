@@ -90,7 +90,7 @@ export const portfolioDetails: PortfolioDetail[] = [
     logoStyle: "dark-frame",
     client: "BD71Shop",
     industry: "E-commerce / Digital Products",
-    year: "2023–2024",
+    year: "2025",
     services: ["Web Development", "WordPress", "SEO", "Content Strategy"],
     serviceSlug: "web-development",
     overviewTitle: "Custom digital products storefront and organic search growth",

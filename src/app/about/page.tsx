@@ -78,9 +78,9 @@ const teamMembers: TeamMember[] = [
 
 const milestones = [
   { year: "2021", title: "Freelance Origins", desc: "Started delivering SEO, ads & web builds on Fiverr and Upwork for global clients." },
-  { year: "2022", title: "Local BD Deep-Dive", desc: "Mastered Bangladeshi consumer psychology, mobile-first conversion, and bKash/Nagad e-commerce." },
-  { year: "2023", title: "Cynlex Digital Founded", desc: "Launched with one uncompromising rule: results first, zero fluff, revenue-tied marketing." },
-  { year: "2024–26", title: "Full-Service Growth Partner", desc: "Expanded our Mirpur-1, Dhaka studio — delivering 100+ successful campaigns for 25+ trusting clients & partners." },
+  { year: "2022–24", title: "Local BD Deep-Dive", desc: "Mastered Bangladeshi consumer psychology, mobile-first conversion, and bKash/Nagad e-commerce." },
+  { year: "2025", title: "Cynlex Digital Founded", desc: "Launched with one uncompromising rule: results first, zero fluff, revenue-tied marketing." },
+  { year: "2025–26", title: "Full-Service Growth Partner", desc: "Expanded our Dhaka studio — delivering 100+ successful campaigns for 25+ trusting clients & partners." },
 ];
 
 const stats = agencyStats;
@@ -307,14 +307,14 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-5 text-base md:text-lg text-white/72 leading-relaxed">
                 <p>
-                  Cynlex was founded in 2023 by Fazle Rabby, evolving from freelance work that began
-                  in 2021 on platforms like Fiverr and Upwork. In 2022, the founder built deep
-                  expertise in the local Bangladeshi business niche.
+                  Cynlex was founded in 2025 by Fazle Rabby, evolving from freelance work that began
+                  in 2021 on platforms like Fiverr and Upwork. From 2022 to 2024, the founder built
+                  deep expertise in the local Bangladeshi business niche.
                 </p>
                 <p>
-                  By 2023, Cynlex launched with a clear mission: results first, always. Today we are
+                  In 2025, Cynlex launched with a clear mission: results first, always. Today we are
                   expanding our specialist team, building proprietary client systems, and serving
-                  ambitious businesses nationwide from our Mirpur-1, Dhaka 1216 headquarters.
+                  ambitious businesses nationwide from our Dhaka headquarters.
                 </p>
               </div>
 
