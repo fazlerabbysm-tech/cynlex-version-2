@@ -6,14 +6,19 @@ import { ArrowUpRight } from "lucide-react";
 
 const slides = [
   {
-    image: "/images/hero-fashion.jpg",
-    kicker: "Full-Service Marketing",
-    title: "Campaigns that\ndrive growth.",
+    image: "/images/hero-web-dev.jpg",
+    kicker: "Website Development · Conversion UI",
+    title: "Websites engineered\nto convert.",
   },
   {
-    image: "/images/hero-bridal.jpg",
-    kicker: "Strategy · Creative · Digital",
-    title: "Built to\nmove markets.",
+    image: "/images/hero-paid-ads.jpg",
+    kicker: "Meta Ads · Google Ads · Paid Growth",
+    title: "Campaigns that\ndrive revenue.",
+  },
+  {
+    image: "/images/hero-seo.jpg",
+    kicker: "SEO · Organic Authority · Growth",
+    title: "Organic growth\nthat compounds.",
   },
 ];
 
@@ -62,7 +67,7 @@ export default function Hero() {
           className="absolute inset-0"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-90"
             style={{
               backgroundImage: `url(${slides[index].image})`,
               backgroundColor: "#04010A",
@@ -76,8 +81,9 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[#0B021A] animate-pulse" />
       )}
 
-      {/* Atmospheric obsidian + violet/lavender light bloom overlays */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/55 to-[#04010A]/45" />
+      {/* Subtle bottom & left legibility vignette — keeps right-side service visuals crisp */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#04010A]/80 via-[#04010A]/25 to-transparent" />
       <div
         className="pointer-events-none absolute -top-28 -left-24 h-[520px] w-[520px] rounded-full blur-[130px] opacity-55"
         style={{
