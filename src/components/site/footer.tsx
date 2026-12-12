@@ -19,6 +19,7 @@ const footerLinks = [
     title: "Company",
     items: [
       { label: "About", href: "/about" },
+      { label: "Blog", href: "/blog" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "Our Clients", href: "/portfolio" },
       { label: "Refer & Earn", href: "/refer-and-earn" },
