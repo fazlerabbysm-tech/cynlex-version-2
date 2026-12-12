@@ -141,7 +141,7 @@ export default function PortfolioIndexPage() {
                 className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#CA7AFF] mb-5 flex items-center gap-3"
               >
                 <span className="h-px w-8 bg-[#CA7AFF]" />
-                Client Portfolio &amp; Work Archive
+                Our Clients &amp; Work Archive
               </motion.p>
               <motion.h1
                 initial={{ opacity: 0, y: 30 }}

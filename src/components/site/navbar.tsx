@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
     ],
   },
   { label: "Packages", href: "/packages" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Our Clients", href: "/portfolio" },
   { label: "Case Studies", href: "/case-studies" },
   {
     label: "Company",
