@@ -209,6 +209,22 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-right: 0.14em;
+    padding-bottom: 0.08em;
+  }
+
+  span.violet-text-gradient {
+    padding-inline: 0.06em 0.22em;
+    margin-inline: -0.06em -0.22em;
+    padding-block: 0.1em 0.14em;
+    margin-block: -0.1em -0.14em;
+  }
+
+  span.violet-text-gradient.italic {
+    padding-inline: 0.08em 0.3em;
+    margin-inline: -0.08em -0.3em;
   }
 
   .violet-btn-primary {
