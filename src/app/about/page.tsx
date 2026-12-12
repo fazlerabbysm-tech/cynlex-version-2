@@ -71,7 +71,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: "hr",
-    name: "Human Resources",
+    name: "Sinthiya Gomez",
     role: "HR",
     photo: "/images/team-hr.jpg",
   },
