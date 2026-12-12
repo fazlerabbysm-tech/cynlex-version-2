@@ -11,7 +11,11 @@ import {
   Lock,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
-import { portfolioDetails, getProjectCaseStudyUrl } from "@/data/portfolio";
+import {
+  portfolioDetails,
+  getProjectCaseStudyUrl,
+  type PortfolioDetail,
+} from "@/data/portfolio";
 
 const filterCategories = [
   { id: "all", label: "All Work" },
@@ -40,11 +44,81 @@ function matchesCategory(services: string[], catId: string) {
 }
 
 const agencyImpact = [
-  { value: "10+", label: "Featured Deliveries" },
-  { value: "8+", label: "Active Client Brands" },
+  { value: "12+", label: "Featured Deliveries" },
+  { value: "10+", label: "Active Client Brands" },
   { value: "32K+", label: "Organic Customers Driven" },
   { value: "40%+", label: "Sales Lift Delivered" },
 ];
+
+function ClientLogoStage({
+  project,
+  featured = false,
+}: {
+  project: PortfolioDetail;
+  featured?: boolean;
+}) {
+  return (
+    <div className="relative h-full w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0218] via-[#1A0738] to-[#060110] p-8">
+      {/* Harmonious obsidian-violet ambient radial glow */}
+      <div
+        className="pointer-events-none absolute h-64 w-64 rounded-full blur-[80px] opacity-55 group-hover:opacity-80 transition-opacity duration-500"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(202, 122, 255, 0.5) 0%, rgba(125, 83, 195, 0.3) 48%, transparent 74%)",
+        }}
+      />
+      {/* Subtle geometric rings */}
+      <div className="pointer-events-none absolute h-56 w-56 rounded-full border border-[#CA7AFF]/15" />
+      <div className="pointer-events-none absolute h-80 w-80 rounded-full border border-dashed border-[#CA7AFF]/12" />
+
+      {/* Brand-harmonized Logo Holder */}
+      {project.logoStyle === "light-circle" ? (
+        <div
+          className={`relative z-10 ${
+            featured ? "h-48 w-48 sm:h-56 sm:w-56" : "h-36 w-36 sm:h-40 sm:w-40"
+          } rounded-full bg-[#FFFCFF] p-1.5 flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_14px_38px_rgba(4,1,10,0.65),0_0_32px_rgba(202,122,255,0.32)] transition-transform duration-500 group-hover:scale-105`}
+        >
+          <img
+            src={project.logo}
+            alt={`${project.client} logo`}
+            loading="lazy"
+            className="h-full w-full object-contain rounded-full"
+          />
+        </div>
+      ) : project.logoStyle === "light-plaque" ? (
+        <div
+          className={`relative z-10 ${
+            featured
+              ? "px-9 py-6 max-w-[78%] h-36 sm:h-40"
+              : "px-6 py-4 max-w-[82%] h-28 sm:h-30"
+          } rounded-2xl bg-[#FFFCFF] flex items-center justify-center overflow-hidden border border-[#FFE3FF]/85 shadow-[0_14px_38px_rgba(4,1,10,0.65),0_0_32px_rgba(202,122,255,0.3)] transition-transform duration-500 group-hover:scale-105`}
+        >
+          <img
+            src={project.logo}
+            alt={`${project.client} logo`}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div
+          className={`relative z-10 ${
+            featured
+              ? "px-9 py-7 max-w-[80%] h-44 sm:h-52"
+              : "px-6 py-5 max-w-[84%] h-34 sm:h-38"
+          } rounded-2xl bg-[#05010B]/92 flex items-center justify-center overflow-hidden border border-[#CA7AFF]/35 shadow-[0_14px_42px_rgba(4,1,10,0.8),0_0_32px_rgba(168,85,247,0.32)] transition-transform duration-500 group-hover:scale-105`}
+        >
+          <img
+            src={project.logo}
+            alt={`${project.client} logo`}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function PortfolioIndexPage() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -187,15 +261,10 @@ export default function PortfolioIndexPage() {
               <div className="group relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden violet-glass-card">
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-20" />
 
-                {/* Left visual */}
+                {/* Left visual: Branded Client Logo Stage */}
                 <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[460px] overflow-hidden bg-[#0A0216]">
-                  <img
-                    src={featuredProject.heroImage}
-                    alt={featuredProject.title}
-                    className="h-full w-full object-cover opacity-85 transition-transform duration-1000 ease-out group-hover:scale-105 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/35 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#0D031E]/30 lg:to-[#0D031E]" />
-                  <div className="absolute top-5 left-5 flex items-center gap-2">
+                  <ClientLogoStage project={featuredProject} featured />
+                  <div className="pointer-events-none absolute top-5 left-5 flex items-center gap-2 z-20">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full violet-luminous-tile text-[#FFFCFF]">
                       <Sparkles size={12} />
                       Featured Project
@@ -300,21 +369,22 @@ export default function PortfolioIndexPage() {
                   >
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/50 to-transparent z-20" />
 
-                    {/* Visual Header */}
+                    {/* Visual Header: Original Client Logo on Branded Obsidian-Violet Stage */}
                     <div className="relative aspect-[16/11] overflow-hidden bg-[#0A0216]">
-                      <img
-                        src={p.heroImage}
-                        alt={p.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-108 group-hover:opacity-95"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#06010F] via-[#170034]/35 to-transparent" />
+                      <ClientLogoStage project={p} />
 
                       {/* Top Pills */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs tracking-[0.16em] text-[#FFE3FF] bg-[#170034]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
-                          {p.no} / {String(portfolioDetails.length).padStart(2, "0")}
-                        </span>
+                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs tracking-[0.16em] text-[#FFE3FF] bg-[#06010F]/80 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
+                            {p.no} / {String(portfolioDetails.length).padStart(2, "0")}
+                          </span>
+                          {p.isNew && (
+                            <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/50 text-emerald-200 backdrop-blur-md">
+                              New Client
+                            </span>
+                          )}
+                        </div>
                         <span className="font-mono text-xs tracking-[0.14em] text-white/80 bg-[#04010A]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/25">
                           {p.year}
                         </span>
@@ -322,9 +392,9 @@ export default function PortfolioIndexPage() {
 
                       {/* Top Highlight Result Pill */}
                       {p.results[0] && (
-                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#CA7AFF]/25 backdrop-blur-md border border-[#FFE3FF]/40 text-[#FFFCFF]">
-                            <Sparkles size={12} className="text-[#FFE3FF]" />
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 z-20">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#06010F]/80 backdrop-blur-md border border-[#CA7AFF]/40 text-[#FFFCFF]">
+                            <Sparkles size={12} className="text-[#CA7AFF]" />
                             {p.results[0].value} · {p.results[0].label}
                           </span>
                         </div>

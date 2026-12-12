@@ -2,21 +2,27 @@
 
 const brandsTop = [
   "BD71 PET SHOP",
+  "BDTREAT",
+  "BDGIFTORA",
+  "ALRAKIB.COM",
   "BD71SHOP",
   "ZYRO FASHION",
   "KIDDO NEED",
-  "SLIMZENBD",
-  "DAILYNEED",
+  "SLIMZEN",
+  "DAILY NEED",
   "ZAARA'S BEAUTY LOUNGE",
 ];
 
 const brandsBottom = [
   "ZAARA'S BEAUTY LOUNGE",
-  "DAILYNEED",
-  "SLIMZENBD",
+  "DAILY NEED",
+  "SLIMZEN",
   "KIDDO NEED",
   "ZYRO FASHION",
   "BD71SHOP",
+  "ALRAKIB.COM",
+  "BDGIFTORA",
+  "BDTREAT",
   "BD71 PET SHOP",
 ];
 
