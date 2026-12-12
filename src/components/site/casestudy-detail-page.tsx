@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
@@ -21,15 +21,6 @@ import { caseStudyDetails, type CaseStudyDetail } from "@/data/caseStudies";
 interface Props {
   caseStudy: CaseStudyDetail;
 }
-
-const storyChapters = [
-  { id: "challenge", no: "01", label: "The Challenge" },
-  { id: "approach", no: "02", label: "Our Strategy" },
-  { id: "visuals", no: "03", label: "Visual Highlights" },
-  { id: "shipped", no: "04", label: "What We Shipped" },
-  { id: "results", no: "05", label: "Results & Impact" },
-  { id: "learnings", no: "06", label: "Key Learnings" },
-];
 
 export default function CaseStudyDetailPage({ caseStudy }: Props) {
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption: string } | null>(null);
@@ -56,34 +47,62 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
     caseStudyDetails[(currentIndex - 1 + caseStudyDetails.length) % caseStudyDetails.length];
   const nextCS = caseStudyDetails[(currentIndex + 1) % caseStudyDetails.length];
 
-  // Curated 3 visual showcase images for each case study
-  const visualHighlights = [
-    {
-      src: caseStudy.challengeImage,
-      tag: "Visual 01 · Discovery & Audit",
-      caption: caseStudy.challengeTitle,
-    },
-    {
-      src: caseStudy.approachImage,
-      tag: "Visual 02 · Strategy & Execution",
-      caption: caseStudy.approachTitle,
-    },
-    {
-      src: caseStudy.resultsImage,
-      tag: "Visual 03 · Outcome & Growth",
-      caption: caseStudy.resultsTitle,
-    },
-  ];
+  // Top Hero feature image (optional — only rendered if present)
+  const featureImage = caseStudy.resultsImage || undefined;
+
+  // At most 2 Before/After or Breakdown images (only rendered when this project has images)
+  const breakdownVisuals = useMemo(() => {
+    if (caseStudy.breakdownImages && caseStudy.breakdownImages.length > 0) {
+      return caseStudy.breakdownImages.slice(0, 2);
+    }
+    const items: { src: string; tag: string; caption: string }[] = [];
+    if (caseStudy.challengeImage) {
+      items.push({
+        src: caseStudy.challengeImage,
+        tag: "Before · Challenge & Audit",
+        caption: caseStudy.challengeTitle,
+      });
+    }
+    if (caseStudy.approachImage) {
+      items.push({
+        src: caseStudy.approachImage,
+        tag: "After · Strategy & Breakdown",
+        caption: caseStudy.approachTitle,
+      });
+    }
+    return items.slice(0, 2);
+  }, [caseStudy]);
+
+  const hasBreakdownVisuals = breakdownVisuals.length > 0;
+
+  // Dynamically numbered story outline (omits Visual Breakdown if project has no images)
+  const storyChapters = useMemo(() => {
+    const raw = [
+      { id: "challenge", label: "The Challenge" },
+      { id: "approach", label: "Our Strategy" },
+      ...(hasBreakdownVisuals ? [{ id: "visuals", label: "Project Breakdown" }] : []),
+      { id: "shipped", label: "What We Shipped" },
+      { id: "results", label: "Results & Impact" },
+      { id: "learnings", label: "Key Learnings" },
+    ];
+    return raw.map((ch, idx) => ({
+      ...ch,
+      no: String(idx + 1).padStart(2, "0"),
+    }));
+  }, [hasBreakdownVisuals]);
+
+  const chapterNo = (id: string) =>
+    storyChapters.find((c) => c.id === id)?.no || "01";
 
   return (
     <div className="relative">
       {/* Reading progress bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-16 md:top-20 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#FFE3FF] origin-left z-40 shadow-[0_0_12px_rgba(202,122,255,0.85)]"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#FFE3FF] origin-left z-[60] shadow-[0_0_12px_rgba(202,122,255,0.85)]"
       />
 
-      {/* ============ EDITORIAL SPLIT HERO ============ */}
+      {/* ============ EDITORIAL HERO (with optional single feature image) ============ */}
       <section className="relative overflow-hidden bg-[#04010A] text-white pt-28 md:pt-36 pb-14 md:pb-20 border-b border-[#CA7AFF]/20">
         <div className="absolute inset-0 bg-gradient-to-br from-[#04010A] via-[#170034]/85 to-[#7D53C3]/30" />
         <div
@@ -93,7 +112,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           {/* Breadcrumb */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
@@ -105,19 +124,19 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
             </Link>
             <span className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-[#CA7AFF]/85">
               <BookOpen size={13} />
-              3 Min Visual Read · {caseStudy.snapshot.timeline}
+              3 Min Read · {caseStudy.snapshot.timeline}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left headline + identity */}
-            <div className="lg:col-span-7">
+            <div className={featureImage ? "lg:col-span-7" : "lg:col-span-10"}>
               <div className="mb-6 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl violet-luminous-tile overflow-hidden flex items-center justify-center shrink-0">
+                <div className="h-14 w-14 rounded-2xl bg-[#120426]/90 border border-[#CA7AFF]/35 p-2 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(168,85,247,0.22)]">
                   <img
                     src={caseStudy.clientLogo}
                     alt={`${caseStudy.clientName} logo`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain rounded-lg"
                   />
                 </div>
                 <div>
@@ -132,7 +151,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 {caseStudy.title}
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl">
+              <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl">
                 {caseStudy.shippedIntro}
               </p>
 
@@ -142,7 +161,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                   <Link
                     key={s}
                     href={`/services/${caseStudy.serviceSlug}`}
-                    className="text-[11px] font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/30 text-[#FFE3FF] hover:border-[#DB84F9] transition-colors"
+                    className="text-xs font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/30 text-[#FFE3FF] hover:border-[#DB84F9] transition-colors"
                   >
                     {s}
                   </Link>
@@ -163,60 +182,61 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                     <ArrowUpRight size={17} strokeWidth={2.2} />
                   </span>
                 </button>
-                <a
-                  href="#visuals"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 hover:text-[#DB84F9] transition-colors"
-                >
-                  Jump to Visuals ↓
-                </a>
+                {hasBreakdownVisuals && (
+                  <a
+                    href="#visuals"
+                    className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 hover:text-[#DB84F9] transition-colors"
+                  >
+                    View Breakdown ↓
+                  </a>
+                )}
               </div>
             </div>
 
-            {/* Right: Hero Visual Preview Frame */}
-            <div className="lg:col-span-5">
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxImg({
-                    src: caseStudy.resultsImage,
-                    caption: `${caseStudy.clientName} — ${caseStudy.resultsTitle}`,
-                  })
-                }
-                className="group relative w-full aspect-[4/3] rounded-3xl overflow-hidden violet-glass-card block cursor-pointer text-left"
-              >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-20" />
-                <img
-                  src={caseStudy.resultsImage}
-                  alt={caseStudy.title}
-                  className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/85 via-transparent to-transparent" />
-                <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
-                  <Maximize2 size={14} />
-                </span>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CA7AFF]">
-                    Featured Outcome Snapshot
+            {/* Right: Single Hero Feature Image (only shown if present) */}
+            {featureImage && (
+              <div className="lg:col-span-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxImg({
+                      src: featureImage,
+                      caption: `${caseStudy.clientName} — ${caseStudy.resultsTitle}`,
+                    })
+                  }
+                  className="group relative w-full aspect-[4/3] rounded-3xl overflow-hidden violet-glass-card block cursor-pointer text-left"
+                >
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-20" />
+                  <img
+                    src={featureImage}
+                    alt={caseStudy.title}
+                    className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/85 via-transparent to-transparent" />
+                  <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
+                    <Maximize2 size={14} />
                   </span>
-                  <p className="mt-1 font-display font-semibold text-sm sm:text-base text-white">
-                    {caseStudy.resultsTitle}
-                  </p>
-                </div>
-              </button>
-            </div>
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#CA7AFF]">
+                      Featured Visual
+                    </span>
+                    <p className="mt-1 font-display font-semibold text-sm sm:text-base text-white">
+                      {caseStudy.resultsTitle}
+                    </p>
+                  </div>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* 4 Impact Metric Glass Tiles */}
           <div className="mt-10 md:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {caseStudy.metrics.map((m, i) => (
-              <div
-                key={i}
-                className="p-5 sm:p-6 rounded-2xl violet-glass-card"
-              >
+              <div key={i} className="p-5 sm:p-6 rounded-2xl violet-glass-card">
                 <div className="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight violet-text-gradient">
                   {m.value}
                 </div>
-                <div className="mt-1.5 text-[11px] font-mono tracking-[0.16em] uppercase text-white/55">
+                <div className="mt-1.5 text-xs font-mono tracking-[0.14em] uppercase text-white/60">
                   {m.label}
                 </div>
               </div>
@@ -227,22 +247,22 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
 
       {/* ============ MAGAZINE 2-COLUMN READING EXPERIENCE ============ */}
       <section className="relative violet-section-dark py-16 md:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* LEFT STICKY RAIL: Story Navigator + Quick Snapshot */}
             <aside className="lg:col-span-3 lg:sticky lg:top-28 space-y-6">
               <div className="p-6 rounded-2xl violet-glass-card">
-                <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#CA7AFF] mb-4">
+                <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF] mb-4">
                   Story Outline
                 </p>
-                <nav className="space-y-2">
+                <nav className="space-y-2.5">
                   {storyChapters.map((ch) => (
                     <a
                       key={ch.id}
                       href={`#${ch.id}`}
-                      className="group flex items-center gap-3 py-1.5 text-sm text-white/65 hover:text-[#FFE3FF] transition-colors"
+                      className="group flex items-center gap-3 py-1 text-sm sm:text-[15px] text-white/70 hover:text-[#FFE3FF] transition-colors"
                     >
-                      <span className="font-mono text-[10px] tracking-[0.15em] text-[#CA7AFF]/70 group-hover:text-[#DB84F9]">
+                      <span className="font-mono text-xs tracking-[0.14em] text-[#CA7AFF]/75 group-hover:text-[#DB84F9]">
                         {ch.no}
                       </span>
                       <span className="font-medium">{ch.label}</span>
@@ -252,25 +272,25 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
               </div>
 
               <div className="p-6 rounded-2xl violet-glass-card space-y-4">
-                <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#CA7AFF]">
+                <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
                   Project Brief
                 </p>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-white/40 block">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/45 block">
                     Client
                   </span>
-                  <span className="font-display font-bold text-sm text-white">
+                  <span className="font-display font-bold text-base text-white">
                     {caseStudy.snapshot.client}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-white/40 block">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/45 block">
                     Industry
                   </span>
                   <span className="text-sm text-white/80">{caseStudy.snapshot.industry}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-white/40 block">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/45 block">
                     Timeline
                   </span>
                   <span className="text-sm text-white/80">{caseStudy.snapshot.timeline}</span>
@@ -288,10 +308,10 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
 
             {/* RIGHT EDITORIAL STORY CANVAS */}
             <div className="lg:col-span-9 space-y-16 md:space-y-20">
-              {/* CHAPTER 01 — THE CHALLENGE */}
+              {/* CHAPTER — THE CHALLENGE */}
               <div id="challenge" className="scroll-mt-28">
-                <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF]">
-                  01 — The Challenge
+                <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
+                  {chapterNo("challenge")} — The Challenge
                 </span>
                 <h2 className="mt-3 font-display font-bold tracking-[-0.025em] leading-[1.08] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF]">
                   {caseStudy.challengeTitle}
@@ -305,7 +325,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                       <span className="font-mono text-xs text-[#CA7AFF] bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 h-7 w-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                         0{i + 1}
                       </span>
-                      <p className="text-base sm:text-[17px] text-white/78 leading-[1.75]">
+                      <p className="text-base sm:text-[17px] text-white/80 leading-[1.75]">
                         {para}
                       </p>
                     </div>
@@ -313,10 +333,10 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 </div>
               </div>
 
-              {/* CHAPTER 02 — OUR STRATEGY & APPROACH */}
+              {/* CHAPTER — OUR STRATEGY & APPROACH */}
               <div id="approach" className="scroll-mt-28">
-                <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF]">
-                  02 — Strategy &amp; Approach
+                <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
+                  {chapterNo("approach")} — Strategy &amp; Approach
                 </span>
                 <h2 className="mt-3 font-display font-bold tracking-[-0.025em] leading-[1.08] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF]">
                   {caseStudy.approachTitle}
@@ -336,96 +356,72 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 </div>
               </div>
 
-              {/* CHAPTER 03 — 3-IMAGE VISUAL STORY GALLERY */}
-              <div id="visuals" className="scroll-mt-28">
-                <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-                  <div>
-                    <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF] flex items-center gap-2">
-                      <Sparkles size={13} />
-                      03 — Visual Highlights
-                    </span>
-                    <h2 className="mt-2 font-display font-bold tracking-[-0.025em] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF]">
-                      Inside the{" "}
-                      <span className="italic font-light violet-text-gradient">transformation</span>
-                    </h2>
-                  </div>
-                  <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-white/45">
-                    Click any visual to inspect full size
-                  </span>
-                </div>
-
-                {/* 3-Photo Editorial Bento Showcase */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-                  {/* Large Feature Photo #1 */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxImg({
-                        src: visualHighlights[0].src,
-                        caption: visualHighlights[0].caption,
-                      })
-                    }
-                    className="group md:col-span-12 relative aspect-[16/9] rounded-3xl overflow-hidden violet-glass-card cursor-pointer text-left"
-                  >
-                    <img
-                      src={visualHighlights[0].src}
-                      alt={visualHighlights[0].caption}
-                      className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/90 via-[#170034]/20 to-transparent" />
-                    <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
-                      <Maximize2 size={14} />
-                    </span>
-                    <div className="absolute bottom-5 left-5 right-5">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
-                        {visualHighlights[0].tag}
+              {/* OPTIONAL CHAPTER — MAX 2 BEFORE/AFTER OR BREAKDOWN IMAGES (only shown if project has images) */}
+              {hasBreakdownVisuals && (
+                <div id="visuals" className="scroll-mt-28">
+                  <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                    <div>
+                      <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF] flex items-center gap-2">
+                        <Sparkles size={13} />
+                        {chapterNo("visuals")} — Before &amp; After Breakdown
                       </span>
-                      <p className="mt-1 font-display font-semibold text-base sm:text-xl text-white">
-                        {visualHighlights[0].caption}
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* Side-by-side Photos #2 and #3 */}
-                  {visualHighlights.slice(1).map((v, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setLightboxImg({ src: v.src, caption: v.caption })}
-                      className="group md:col-span-6 relative aspect-[16/11] rounded-3xl overflow-hidden violet-glass-card cursor-pointer text-left"
-                    >
-                      <img
-                        src={v.src}
-                        alt={v.caption}
-                        loading="lazy"
-                        className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/90 via-[#170034]/25 to-transparent" />
-                      <span className="absolute top-4 right-4 h-8 w-8 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
-                        <Maximize2 size={13} />
-                      </span>
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CA7AFF]">
-                          {v.tag}
+                      <h2 className="mt-2 font-display font-bold tracking-[-0.025em] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF]">
+                        Inside the{" "}
+                        <span className="italic font-light violet-text-gradient">
+                          transformation
                         </span>
-                        <p className="mt-1 font-display font-semibold text-sm sm:text-base text-white">
-                          {v.caption}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      </h2>
+                    </div>
+                    <span className="font-mono text-xs tracking-[0.14em] uppercase text-white/45">
+                      Click to inspect full size
+                    </span>
+                  </div>
 
-              {/* CHAPTER 04 — WHAT WE SHIPPED */}
+                  <div
+                    className={`grid grid-cols-1 gap-6 ${
+                      breakdownVisuals.length > 1 ? "md:grid-cols-2" : ""
+                    }`}
+                  >
+                    {breakdownVisuals.map((v, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setLightboxImg({ src: v.src, caption: v.caption })}
+                        className="group relative aspect-[16/10] rounded-3xl overflow-hidden violet-glass-card cursor-pointer text-left"
+                      >
+                        <img
+                          src={v.src}
+                          alt={v.caption}
+                          loading="lazy"
+                          className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/90 via-[#170034]/25 to-transparent" />
+                        <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
+                          <Maximize2 size={14} />
+                        </span>
+                        <div className="absolute bottom-4 left-5 right-5">
+                          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#CA7AFF]">
+                            {v.tag}
+                          </span>
+                          <p className="mt-1 font-display font-semibold text-base text-white">
+                            {v.caption}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* CHAPTER — WHAT WE SHIPPED (Clean typography-only cards: NO images, NO icons) */}
               <div id="shipped" className="scroll-mt-28">
-                <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF]">
-                  04 — Deliverables
+                <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
+                  {chapterNo("shipped")} — Deliverables
                 </span>
                 <h2 className="mt-3 font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF]">
                   {caseStudy.shippedTitle}
                 </h2>
-                <p className="mt-3 text-base text-white/65 max-w-2xl leading-relaxed">
+                <p className="mt-3 text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">
                   {caseStudy.shippedIntro}
                 </p>
 
@@ -433,39 +429,28 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                   {caseStudy.shipItems.map((item, idx) => (
                     <div
                       key={idx}
-                      className="group rounded-2xl overflow-hidden violet-glass-card flex flex-col"
+                      className="group p-6 sm:p-7 rounded-2xl violet-glass-card flex flex-col justify-between"
                     >
-                      <button
-                        type="button"
-                        onClick={() => setLightboxImg({ src: item.image, caption: item.title })}
-                        className="relative aspect-[16/10] overflow-hidden bg-[#04010A] cursor-pointer block w-full"
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#080214] via-transparent to-transparent" />
-                        <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.18em] px-2.5 py-1 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-[#FFE3FF]">
+                      <div>
+                        <span className="font-mono text-xs tracking-[0.2em] text-[#CA7AFF]/80">
                           0{idx + 1}
                         </span>
-                      </button>
-                      <div className="p-5 flex-1">
-                        <h3 className="font-display font-bold text-lg text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors">
+                        <h3 className="mt-3 font-display font-bold text-xl text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors leading-snug">
                           {item.title}
                         </h3>
-                        <p className="mt-2 text-sm text-white/65 leading-relaxed">{item.desc}</p>
+                        <p className="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">
+                          {item.desc}
+                        </p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* CHAPTER 05 — RESULTS & TESTIMONIAL */}
+              {/* CHAPTER — RESULTS & TESTIMONIAL */}
               <div id="results" className="scroll-mt-28">
-                <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF]">
-                  05 — Measured Impact
+                <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
+                  {chapterNo("results")} — Measured Impact
                 </span>
                 <h2 className="mt-3 font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF]">
                   {caseStudy.resultsTitle}
@@ -473,14 +458,11 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
 
                 <div className="mt-7 grid grid-cols-2 md:grid-cols-4 gap-4">
                   {caseStudy.resultsMetrics.map((m, i) => (
-                    <div
-                      key={i}
-                      className="p-5 rounded-2xl violet-luminous-tile text-left"
-                    >
+                    <div key={i} className="p-5 rounded-2xl violet-luminous-tile text-left">
                       <div className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
                         {m.value}
                       </div>
-                      <div className="mt-1.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#FFE3FF]/80">
+                      <div className="mt-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-[#FFE3FF]/85">
                         {m.label}
                       </div>
                     </div>
@@ -497,34 +479,29 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                     <p className="font-display font-bold text-base text-white">
                       {caseStudy.testimonial.name}
                     </p>
-                    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#CA7AFF]">
+                    <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#CA7AFF]">
                       {caseStudy.testimonial.role}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* CHAPTER 06 — KEY LEARNINGS */}
+              {/* CHAPTER — KEY LEARNINGS */}
               <div id="learnings" className="scroll-mt-28">
-                <span className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF] flex items-center gap-2">
+                <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF] flex items-center gap-2">
                   <Lightbulb size={14} />
-                  06 — Key Takeaways
+                  {chapterNo("learnings")} — Key Takeaways
                 </span>
                 <h2 className="mt-3 font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl text-[#FFFCFF]">
                   {caseStudy.learningsTitle}
                 </h2>
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                   {caseStudy.learningsText.map((para, i) => (
-                    <div
-                      key={i}
-                      className="p-6 rounded-2xl violet-glass-card"
-                    >
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#DB84F9]">
+                    <div key={i} className="p-6 rounded-2xl violet-glass-card">
+                      <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#DB84F9]">
                         {i === 0 ? "What Worked Best" : "Next Evolution"}
                       </span>
-                      <p className="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">
-                        {para}
-                      </p>
+                      <p className="mt-3 text-base text-white/75 leading-relaxed">{para}</p>
                     </div>
                   ))}
                 </div>
@@ -533,7 +510,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
               {/* INLINE CTA BANNER */}
               <div className="p-7 sm:p-10 rounded-3xl violet-luminous-tile flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div>
-                  <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#FFE3FF]/85">
+                  <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FFE3FF]/85">
                     Ready To Replicate This?
                   </span>
                   <h3 className="mt-2 font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
@@ -556,7 +533,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
 
       {/* ============ PREV / NEXT + RELATED CASE STUDIES ============ */}
       <section className="relative violet-section-deep py-16 md:py-24 border-t border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
             <Link
               href={`/case-studies/${prevCS.slug}`}
@@ -566,7 +543,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 <ArrowLeft size={16} />
               </span>
               <div className="min-w-0">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/45 block">
+                <span className="font-mono text-xs tracking-[0.18em] uppercase text-white/45 block">
                   Previous Case Study
                 </span>
                 <p className="font-display font-bold text-lg text-white group-hover:text-[#DB84F9] truncate transition-colors">
@@ -580,7 +557,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
               className="group p-6 rounded-2xl violet-glass-card flex items-center justify-between gap-4 text-right"
             >
               <div className="min-w-0 flex-1">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/45 block">
+                <span className="font-mono text-xs tracking-[0.18em] uppercase text-white/45 block">
                   Next Case Study
                 </span>
                 <p className="font-display font-bold text-lg text-white group-hover:text-[#DB84F9] truncate transition-colors">
@@ -593,7 +570,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
             </Link>
           </div>
 
-          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#CA7AFF] mb-6">
+          <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF] mb-6">
             More Case Studies
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -603,14 +580,14 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 href={`/case-studies/${rel.slug}`}
                 className="group p-6 rounded-2xl violet-glass-card block"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
+                <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
                   {rel.snapshot.industry}
                 </span>
                 <h4 className="mt-2 font-display font-bold text-xl text-white group-hover:text-[#DB84F9] transition-colors">
                   {rel.clientName}
                 </h4>
-                <p className="mt-2 text-xs sm:text-sm text-white/60 line-clamp-2">{rel.title}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-mono tracking-[0.18em] uppercase text-[#CA7AFF]">
+                <p className="mt-2 text-sm text-white/65 line-clamp-2">{rel.title}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.16em] uppercase text-[#CA7AFF]">
                   Read Story <ArrowRight size={12} />
                 </span>
               </Link>

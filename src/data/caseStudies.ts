@@ -12,7 +12,13 @@ export interface CaseStudySection {
 export interface ShipItem {
   title: string;
   desc: string;
-  image: string;
+  image?: string;
+}
+
+export interface BreakdownVisual {
+  src: string;
+  tag: string;
+  caption: string;
 }
 
 export interface CaseStudyDetail {
@@ -31,16 +37,18 @@ export interface CaseStudyDetail {
   serviceSlug: string;
   challengeTitle: string;
   challengeText: string[];
-  challengeImage: string;
+  challengeImage?: string;
   approachTitle: string;
   approachText: string[];
-  approachImage: string;
+  approachImage?: string;
+  /** Optional up to 2 Before/After or project breakdown images; omitted when a project has no breakdown visuals */
+  breakdownImages?: BreakdownVisual[];
   shippedTitle: string;
   shippedIntro: string;
   shipItems: ShipItem[];
   resultsTitle: string;
   resultsMetrics: Metric[];
-  resultsImage: string;
+  resultsImage?: string;
   testimonial: {
     quote: string;
     name: string;
@@ -58,7 +66,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "bd71-pet-shop",
     title: "BD71 Pet Shop: 40%+ sales increase in months",
     clientName: "BD71 Pet Shop",
-    clientLogo: "/images/casestudy-aurora-logo.png",
+    clientLogo: "/images/clients/bd71-pet.png",
     metrics: [
       { label: "Sales increase", value: "40%+" },
       { label: "Mobile conversion", value: "+38%" },
@@ -90,9 +98,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "A complete e-commerce website built from scratch in 4 weeks — modern, fast, mobile-first, and optimized for conversion.",
     shipItems: [
-      { title: "Custom WordPress theme", desc: "Built from scratch with custom design, mobile-first responsive layout, and optimized for speed.", image: "/images/casestudy-aurora-ship-1.jpg" },
-      { title: "Payment integration", desc: "bKash, Nagad, SSL Commerz, and COD integrated. Streamlined 3-step checkout with guest checkout option.", image: "/images/casestudy-aurora-ship-2.jpg" },
-      { title: "SEO foundations", desc: "Technical SEO, schema markup, product page optimization, and sitemap submission. Ranked for 30+ pet food keywords within 3 months.", image: "/images/casestudy-aurora-ship-3.jpg" },
+      { title: "Custom WordPress theme", desc: "Built from scratch with custom design, mobile-first responsive layout, and optimized for speed." },
+      { title: "Payment integration", desc: "bKash, Nagad, SSL Commerz, and COD integrated. Streamlined 3-step checkout with guest checkout option." },
+      { title: "SEO foundations", desc: "Technical SEO, schema markup, product page optimization, and sitemap submission. Ranked for 30+ pet food keywords within 3 months." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [
@@ -121,7 +129,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "bd71shop",
     title: "BD71Shop: 32,000+ organic customers in 16 months",
     clientName: "BD71Shop",
-    clientLogo: "/images/casestudy-agency-logo.png",
+    clientLogo: "/images/clients/bd71shop.png",
     metrics: [
       { label: "Organic customers", value: "32,000+" },
       { label: "Timeline", value: "16 months" },
@@ -153,9 +161,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "A complete SEO strategy executed over 16 months — technical fixes, content clusters, link building, and AI Search Optimization.",
     shipItems: [
-      { title: "Technical SEO foundation", desc: "Full crawl audit, Core Web Vitals optimization, schema markup, sitemap submission, and indexation strategy.", image: "/images/casestudy-agency-ship-1.jpg" },
-      { title: "Content clusters", desc: "5 product cluster pillars + 40+ supporting blog posts in Bengali and English targeting commercial intent keywords.", image: "/images/casestudy-agency-ship-2.jpg" },
-      { title: "AI Search (GEO) optimization", desc: "Structured data, answer-first content, and entity clarity to get cited by ChatGPT, Perplexity, and Google AI Overviews.", image: "/images/casestudy-agency-ship-3.jpg" },
+      { title: "Technical SEO foundation", desc: "Full crawl audit, Core Web Vitals optimization, schema markup, sitemap submission, and indexation strategy." },
+      { title: "Content clusters", desc: "5 product cluster pillars + 40+ supporting blog posts in Bengali and English targeting commercial intent keywords." },
+      { title: "AI Search (GEO) optimization", desc: "Structured data, answer-first content, and entity clarity to get cited by ChatGPT, Perplexity, and Google AI Overviews." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [
@@ -184,7 +192,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "bd71shop-seo",
     title: "BD71Shop SEO: 32,000+ organic customers in 16 months",
     clientName: "BD71Shop",
-    clientLogo: "/images/casestudy-agency-logo.png",
+    clientLogo: "/images/clients/bd71shop.png",
     metrics: [
       { label: "Organic customers", value: "32,000+" },
       { label: "Timeline", value: "16 months" },
@@ -217,9 +225,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "A complete SEO strategy executed over 16 months — technical foundation, content clusters, link building, and AI Search Optimization.",
     shipItems: [
-      { title: "Technical SEO foundation", desc: "Full crawl audit, Core Web Vitals optimization, schema markup, sitemap, and indexation strategy.", image: "/images/casestudy-agency-ship-1.jpg" },
-      { title: "Content clusters", desc: "5 product cluster pillars + 40+ supporting blog posts in Bengali and English targeting commercial intent.", image: "/images/casestudy-agency-ship-2.jpg" },
-      { title: "AI Search (GEO)", desc: "Structured data, answer-first content, entity clarity — cited by ChatGPT, Perplexity, and Google AI Overviews.", image: "/images/casestudy-agency-ship-3.jpg" },
+      { title: "Technical SEO foundation", desc: "Full crawl audit, Core Web Vitals optimization, schema markup, sitemap, and indexation strategy." },
+      { title: "Content clusters", desc: "5 product cluster pillars + 40+ supporting blog posts in Bengali and English targeting commercial intent." },
+      { title: "AI Search (GEO)", desc: "Structured data, answer-first content, entity clarity — cited by ChatGPT, Perplexity, and Google AI Overviews." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [
@@ -248,7 +256,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "zyro-fashion",
     title: "Zyro Fashion: Ongoing Meta Ads driving monthly orders",
     clientName: "Zyro Fashion",
-    clientLogo: "/images/casestudy-maison-logo.png",
+    clientLogo: "/images/clients/zyro-fashion.webp",
     metrics: [
       { label: "Campaign type", value: "Ongoing" },
       { label: "ROAS", value: "Profitable" },
@@ -280,9 +288,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "Ongoing Meta Ads management with weekly creative production, advanced audience targeting, and continuous optimization.",
     shipItems: [
-      { title: "Account restructure + tracking", desc: "Account restructure, pixel + Conversions API setup, conversion tracking, and audience research.", image: "/images/casestudy-maison-ship-1.jpg" },
-      { title: "Weekly creative production", desc: "6–12 fresh ad creatives per week — video, static, and Reels — built for Bangladeshi fashion audiences.", image: "/images/casestudy-maison-ship-2.jpg" },
-      { title: "Advanced audience targeting", desc: "Custom audiences, lookalikes, retargeting sequences, and intent-based targeting tuned to the buyer journey.", image: "/images/casestudy-maison-ship-3.jpg" },
+      { title: "Account restructure + tracking", desc: "Account restructure, pixel + Conversions API setup, conversion tracking, and audience research." },
+      { title: "Weekly creative production", desc: "6–12 fresh ad creatives per week — video, static, and Reels — built for Bangladeshi fashion audiences." },
+      { title: "Advanced audience targeting", desc: "Custom audiences, lookalikes, retargeting sequences, and intent-based targeting tuned to the buyer journey." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [
@@ -311,7 +319,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "kiddo-need",
     title: "Kiddo Need: 36K+ Facebook community with design + video",
     clientName: "Kiddo Need",
-    clientLogo: "/images/casestudy-echo-logo.png",
+    clientLogo: "/images/clients/kiddo-need.png",
     metrics: [
       { label: "Facebook followers", value: "36K+" },
       { label: "Engagement rate", value: "+220%" },
@@ -343,9 +351,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "8 months of consistent design + video content production, building a 36K+ Facebook community from under 2K.",
     shipItems: [
-      { title: "Design system", desc: "A consistent design system across all social posts, product photography, and packaging. Warm, baby-friendly colors and typography.", image: "/images/casestudy-echo-ship-1.jpg" },
-      { title: "Video content production", desc: "120+ video posts — product demos, parent testimonials, educational content for new parents. Polished, warm, and engaging.", image: "/images/casestudy-echo-ship-2.jpg" },
-      { title: "Community management", desc: "4–5 posts per week mixing static, video, and Reels. Engagement responses, comment moderation, and community building.", image: "/images/casestudy-echo-ship-3.jpg" },
+      { title: "Design system", desc: "A consistent design system across all social posts, product photography, and packaging. Warm, baby-friendly colors and typography." },
+      { title: "Video content production", desc: "120+ video posts — product demos, parent testimonials, educational content for new parents. Polished, warm, and engaging." },
+      { title: "Community management", desc: "4–5 posts per week mixing static, video, and Reels. Engagement responses, comment moderation, and community building." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [
@@ -374,7 +382,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     slug: "bd71shop-web",
     title: "BD71Shop Web: Built from scratch on WordPress in 4 weeks",
     clientName: "BD71Shop",
-    clientLogo: "/images/casestudy-agency-logo.png",
+    clientLogo: "/images/clients/bd71shop.png",
     metrics: [
       { label: "Built from", value: "100% scratch" },
       { label: "Platform", value: "WordPress + Custom" },
@@ -407,9 +415,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     shippedTitle: "What we shipped",
     shippedIntro: "A complete WordPress e-commerce store built from scratch in 4 weeks — design, development, payment integration, and SEO.",
     shipItems: [
-      { title: "Custom WordPress theme", desc: "Built from scratch with custom design, mobile-first responsive layout, optimized for speed and SEO.", image: "/images/casestudy-agency-ship-1.jpg" },
-      { title: "Payment integration", desc: "bKash, Nagad, SSL Commerz integrated. Instant digital product delivery after payment confirmation.", image: "/images/casestudy-agency-ship-2.jpg" },
-      { title: "Product catalog + order management", desc: "Catalog organized by category (Free Fire, PUBG, Google Play, Amazon, Apple), with search, filtering, and order management dashboard.", image: "/images/casestudy-agency-ship-3.jpg" },
+      { title: "Custom WordPress theme", desc: "Built from scratch with custom design, mobile-first responsive layout, optimized for speed and SEO." },
+      { title: "Payment integration", desc: "bKash, Nagad, SSL Commerz integrated. Instant digital product delivery after payment confirmation." },
+      { title: "Product catalog + order management", desc: "Catalog organized by category (Free Fire, PUBG, Google Play, Amazon, Apple), with search, filtering, and order management dashboard." },
     ],
     resultsTitle: "The numbers, before and after",
     resultsMetrics: [

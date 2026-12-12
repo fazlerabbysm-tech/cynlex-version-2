@@ -25,7 +25,7 @@ export default function CaseStudiesIndexPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1400px] w-full px-5 sm:px-6 md:px-10">
+        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -58,13 +58,13 @@ export default function CaseStudiesIndexPage() {
 
       {/* ============ EDITORIAL CASE STUDIES LIST ============ */}
       <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10 space-y-8 md:space-y-10">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 space-y-8 md:space-y-10">
           {caseStudyDetails.map((c, i) => {
-            const previewImages = [
-              c.challengeImage,
-              c.approachImage,
-              c.resultsImage,
-            ].filter(Boolean);
+            const featureImg = c.resultsImage || undefined;
+            const breakdownImgs =
+              c.breakdownImages && c.breakdownImages.length > 0
+                ? c.breakdownImages.map((b) => b.src).slice(0, 2)
+                : ([c.challengeImage, c.approachImage].filter(Boolean) as string[]).slice(0, 2);
 
             return (
               <motion.article
@@ -80,47 +80,79 @@ export default function CaseStudiesIndexPage() {
                 >
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent z-20" />
 
-                  {/* Left: 3-Image Visual Collage */}
-                  <div className="lg:col-span-5 p-4 sm:p-5 bg-[#080214]/70 flex flex-col gap-3">
-                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#CA7AFF]/25 bg-[#04010A]">
-                      <img
-                        src={previewImages[0]}
-                        alt={c.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/80 via-transparent to-transparent" />
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
-                        <span className="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-full bg-[#170034]/85 backdrop-blur-md border border-[#CA7AFF]/35 text-[#FFE3FF]">
-                          Case 0{i + 1}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase text-white/75">
-                        <span className="flex items-center gap-1.5">
-                          <Clock size={11} className="text-[#CA7AFF]" />
-                          {c.snapshot.timeline}
-                        </span>
-                        <span className="text-[#DB84F9]">3 Visuals</span>
-                      </div>
-                    </div>
-
-                    {/* Two secondary visual frames */}
-                    <div className="grid grid-cols-2 gap-3">
-                      {previewImages.slice(1, 3).map((imgSrc, imgIdx) => (
-                        <div
-                          key={imgIdx}
-                          className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#CA7AFF]/20 bg-[#04010A]"
-                        >
-                          <img
-                            src={imgSrc}
-                            alt={`${c.clientName} visual ${imgIdx + 2}`}
-                            loading="lazy"
-                            className="h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-95"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/55 to-transparent" />
+                  {/* Left: Optional Feature Image + Optional Up-to-2 Breakdown Thumbnails (or branded fallback) */}
+                  <div className="lg:col-span-5 p-4 sm:p-5 bg-[#080214]/70 flex flex-col justify-center gap-3">
+                    {featureImg ? (
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#CA7AFF]/25 bg-[#04010A]">
+                        <img
+                          src={featureImg}
+                          alt={c.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/85 via-transparent to-transparent" />
+                        <div className="absolute top-3 left-3 flex items-center gap-2">
+                          <span className="font-mono text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-full bg-[#170034]/85 backdrop-blur-md border border-[#CA7AFF]/35 text-[#FFE3FF]">
+                            Case 0{i + 1}
+                          </span>
                         </div>
-                      ))}
-                    </div>
+                        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase text-white/75">
+                          <span className="flex items-center gap-1.5">
+                            <Clock size={11} className="text-[#CA7AFF]" />
+                            {c.snapshot.timeline}
+                          </span>
+                          {breakdownImgs.length > 0 && (
+                            <span className="text-[#DB84F9]">
+                              Before &amp; After
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#CA7AFF]/25 bg-gradient-to-br from-[#170034] via-[#0B021B] to-[#04010A] flex flex-col items-center justify-center p-6 text-center">
+                        <div className="h-16 w-16 rounded-2xl bg-[#04010A]/75 border border-[#CA7AFF]/35 p-2.5 flex items-center justify-center mb-3">
+                          <img
+                            src={c.clientLogo}
+                            alt={`${c.clientName} logo`}
+                            loading="lazy"
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
+                          Case 0{i + 1} · {c.snapshot.timeline}
+                        </span>
+                        <p className="mt-1 font-display font-bold text-xl text-white">
+                          {c.clientName}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Optional up to 2 Before/After breakdown thumbnails (only shown when project has images) */}
+                    {breakdownImgs.length > 0 && (
+                      <div
+                        className={`grid gap-3 ${
+                          breakdownImgs.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                        }`}
+                      >
+                        {breakdownImgs.map((imgSrc, imgIdx) => (
+                          <div
+                            key={imgIdx}
+                            className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#CA7AFF]/20 bg-[#04010A]"
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`${c.clientName} breakdown ${imgIdx + 1}`}
+                              loading="lazy"
+                              className="h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-95"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#04010A]/65 to-transparent" />
+                            <span className="absolute bottom-2 left-2.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#FFE3FF]/85">
+                              {imgIdx === 0 ? "Before" : "After"}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Right: Story Overview & Metrics */}
