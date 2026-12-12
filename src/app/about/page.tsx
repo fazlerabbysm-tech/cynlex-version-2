@@ -54,20 +54,26 @@ const teamMembers: TeamMember[] = [
   {
     id: "fazle",
     name: "Fazle Rabby",
-    role: "Founder & CMO",
-    photo: "/images/team-fazle.jpg",
+    role: "Founder",
+    photo: "/images/team-fazle.png",
   },
   {
     id: "najmul",
     name: "Najmul Hossain",
     role: "Co-Founder & CEO",
-    photo: "/images/team-najmul.jpg",
+    photo: "/images/team-najmul.png",
   },
   {
     id: "parvez",
     name: "MD. Parvez Mosharof",
-    role: "Assistant General Manager (AGM)",
-    photo: "/images/team-parvez.jpg",
+    role: "Managing Director",
+    photo: "/images/team-parvez.webp",
+  },
+  {
+    id: "hr",
+    name: "Human Resources",
+    role: "HR",
+    photo: "/images/team-hr.jpg",
   },
 ];
 
@@ -140,7 +146,7 @@ function TeamPortraitCard({ member, index }: { member: TeamMember; index: number
             0{index + 1}
           </span>
           <span className="font-mono text-[10px] tracking-[0.16em] uppercase px-3 py-1 rounded-full bg-[#170034]/80 backdrop-blur-md border border-[#CA7AFF]/30 text-[#CA7AFF]">
-            Leadership
+            {member.id === "hr" ? "People & HR" : "Leadership"}
           </span>
         </div>
 
@@ -260,7 +266,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
             {teamMembers.map((m, i) => (
               <TeamPortraitCard key={m.id} member={m} index={i} />
             ))}
@@ -307,7 +313,7 @@ export default function AboutPage() {
                 </blockquote>
                 <div className="mt-5 pt-4 border-t border-[#CA7AFF]/20 flex items-center justify-between flex-wrap gap-2">
                   <span className="text-xs font-mono tracking-[0.2em] uppercase text-[#CA7AFF]">
-                    — Fazle Rabby, Founder &amp; CMO
+                    — Fazle Rabby, Founder
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/45">
                     <MapPin size={12} className="text-[#CA7AFF]" />

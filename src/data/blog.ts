@@ -104,7 +104,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/images/service-seo.jpg",
     author: {
       name: "Fazle Rabby",
-      role: "Founder & CMO",
+      role: "Founder",
       initials: "FR",
     },
     keyTakeaways: [
@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
     ],
     quote: {
       text: "The best time to build your organic search engine was a year ago. The second best time is before your competitors lock in the top spots.",
-      attribution: "Fazle Rabby — Founder & CMO, Cynlex Digital",
+      attribution: "Fazle Rabby — Founder, Cynlex Digital",
     },
   },
   {
@@ -164,7 +164,7 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/images/service-meta-ads.jpg",
     author: {
       name: "Fazle Rabby",
-      role: "Founder & CMO",
+      role: "Founder",
       initials: "FR",
     },
     keyTakeaways: [
@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
     ],
     quote: {
       text: "Great media buying cannot save tired creatives — and great creatives cannot scale without clean conversion tracking.",
-      attribution: "Fazle Rabby — Founder & CMO, Cynlex Digital",
+      attribution: "Fazle Rabby — Founder, Cynlex Digital",
     },
   },
 ];
