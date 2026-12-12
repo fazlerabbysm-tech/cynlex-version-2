@@ -118,16 +118,19 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mega wordmark — responsive, centered, one line with space */}
-        <div className="px-5 sm:px-6 md:px-10 pb-6 sm:pb-8">
+        {/* Mega wordmark — full-width, centered, single line */}
+        <div
+          className="w-full px-4 sm:px-6 md:px-10 pb-6 sm:pb-8"
+          style={{ containerType: "inline-size" }}
+        >
           <div
-            className="font-display font-bold tracking-[-0.04em] leading-none text-center select-none whitespace-nowrap inline-flex items-baseline"
+            className="w-full font-display font-bold tracking-[-0.02em] leading-[0.95] text-center select-none whitespace-nowrap"
             style={{
-              fontSize: "clamp(2rem, 13vw, 12rem)",
+              fontSize: "clamp(2rem, 14.8cqw, 18rem)",
               color: "#2EC4B6",
             }}
           >
-            Cynlex<span className="text-white">.</span>
+            Cynlex Digital<span className="text-white">.</span>
           </div>
         </div>
 
