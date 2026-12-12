@@ -4,24 +4,11 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  ArrowUpRight,
-  Globe,
-  Megaphone,
-  TrendingUp,
-  Search,
-  Users,
-  Briefcase,
-} from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
 interface DropdownItem {
   label: string;
   href: string;
-  desc: string;
-  icon: "globe" | "megaphone" | "trending" | "search" | "users" | "briefcase";
 }
 
 interface NavItem {
@@ -34,30 +21,10 @@ const navItems: NavItem[] = [
   {
     label: "Services",
     dropdown: [
-      {
-        label: "Website Development",
-        href: "/services/web-development",
-        desc: "Fast, mobile-first websites with bKash/Nagad",
-        icon: "globe",
-      },
-      {
-        label: "Meta Ads",
-        href: "/services/meta-ads",
-        desc: "Facebook & Instagram ads that drive revenue",
-        icon: "megaphone",
-      },
-      {
-        label: "Google Ads",
-        href: "/services/google-ads",
-        desc: "Capture buyers at the moment of intent",
-        icon: "trending",
-      },
-      {
-        label: "SEO",
-        href: "/services/seo",
-        desc: "Rank higher on Google with data-driven SEO",
-        icon: "search",
-      },
+      { label: "Website Development", href: "/services/web-development" },
+      { label: "Meta Ads", href: "/services/meta-ads" },
+      { label: "Google Ads", href: "/services/google-ads" },
+      { label: "SEO", href: "/services/seo" },
     ],
   },
   { label: "Packages", href: "/packages" },
@@ -66,39 +33,11 @@ const navItems: NavItem[] = [
   {
     label: "Company",
     dropdown: [
-      {
-        label: "About Us",
-        href: "/about",
-        desc: "Our story, mission, values & leadership team",
-        icon: "users",
-      },
-      {
-        label: "Careers",
-        href: "/careers",
-        desc: "Join our growing digital studio in Dhaka",
-        icon: "briefcase",
-      },
+      { label: "About Us", href: "/about" },
+      { label: "Careers", href: "/careers" },
     ],
   },
 ];
-
-function DropdownIcon({ icon }: { icon: DropdownItem["icon"] }) {
-  const cls = "text-[#CA7AFF] group-hover:text-[#FFFCFF] transition-colors";
-  switch (icon) {
-    case "globe":
-      return <Globe size={17} className={cls} />;
-    case "megaphone":
-      return <Megaphone size={17} className={cls} />;
-    case "trending":
-      return <TrendingUp size={17} className={cls} />;
-    case "search":
-      return <Search size={17} className={cls} />;
-    case "users":
-      return <Users size={17} className={cls} />;
-    case "briefcase":
-      return <Briefcase size={17} className={cls} />;
-  }
-}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -149,10 +88,6 @@ export default function Navbar() {
     if (item.dropdown) return item.dropdown.some((d) => pathname.startsWith(d.href));
     return false;
   };
-
-  const activeDropdownItem = navItems.find(
-    (item) => item.label === openDropdown && item.dropdown
-  );
 
   return (
     <header
@@ -213,34 +148,81 @@ export default function Navbar() {
               }
 
               return (
-                <button
+                <div
                   key={item.label}
-                  type="button"
-                  aria-expanded={isOpen}
+                  className="relative"
                   onMouseEnter={() => setOpenDropdown(item.label)}
-                  onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                  className={`relative px-4 py-2 rounded-full text-[15px] font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
-                    active || isOpen
-                      ? "bg-[#CA7AFF]/18 text-[#E0B3FF]"
-                      : "text-white/75 hover:text-white hover:bg-white/6"
-                  }`}
+                  onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  {item.label}
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#CA7AFF]" : "text-white/55"
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                    className={`relative px-4 py-2 rounded-full text-[15px] font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
+                      active || isOpen
+                        ? "bg-[#CA7AFF]/18 text-[#E0B3FF]"
+                        : "text-white/75 hover:text-white hover:bg-white/6"
                     }`}
-                  />
-                  {(active || isOpen) && (
-                    <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF]" />
-                  )}
-                </button>
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#CA7AFF]" : "text-white/55"
+                      }`}
+                    />
+                    {(active || isOpen) && (
+                      <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF]" />
+                    )}
+                  </button>
+
+                  {/* Minimal Text-Only Dropdown List anchored directly below trigger */}
+                  <AnimatePresence>
+                    {isOpen && item.dropdown && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "100%",
+                          left: "50%",
+                          transform: "translateX(-50%)",
+                          paddingTop: "14px",
+                          zIndex: 70,
+                        }}
+                      >
+                        <motion.div
+                          initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                          className="min-w-[215px] rounded-2xl bg-[#0E051E]/96 backdrop-blur-2xl border border-[#CA7AFF]/32 shadow-[0_20px_52px_rgba(0,0,0,0.88),0_0_30px_rgba(168,85,247,0.18),inset_0_1px_0_rgba(255,227,255,0.18)] p-1.5 flex flex-col gap-0.5"
+                        >
+                          {item.dropdown.map((d) => {
+                            const subActive = pathname === d.href;
+                            return (
+                              <Link
+                                key={d.href}
+                                href={d.href}
+                                onClick={() => setOpenDropdown(null)}
+                                className={`block px-4 py-2.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-colors duration-150 ${
+                                  subActive
+                                    ? "bg-[#CA7AFF]/20 text-[#E0B3FF]"
+                                    : "text-white/80 hover:text-[#FFFCFF] hover:bg-[#CA7AFF]/14"
+                                }`}
+                              >
+                                {d.label}
+                              </Link>
+                            );
+                          })}
+                        </motion.div>
+                      </div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </div>
 
-          {/* Right: Dual Rounded Pill Buttons (matching reference Contact + Get Started) */}
+          {/* Right: Dual Rounded Pill Buttons */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <Link
               href="/contact"
@@ -273,80 +255,6 @@ export default function Navbar() {
             {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </nav>
-
-        {/* Desktop Dropdown Panel — rendered as clean sibling strictly BELOW the pill bar */}
-        <AnimatePresence>
-          {activeDropdownItem?.dropdown && (
-            <div
-              className="hidden lg:block"
-              style={{
-                position: "absolute",
-                top: "100%",
-                left: "50%",
-                transform: "translateX(-50%)",
-                paddingTop: "12px",
-                zIndex: 70,
-                width: activeDropdownItem.dropdown.length > 2 ? "620px" : "440px",
-              }}
-            >
-              <motion.div
-                key={activeDropdownItem.label}
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-3xl overflow-hidden bg-[#0E051E]/98 backdrop-blur-2xl border border-[#CA7AFF]/35 shadow-[0_28px_70px_rgba(0,0,0,0.9),0_0_45px_rgba(168,85,247,0.22),inset_0_1px_0_rgba(255,227,255,0.2)] p-3"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/65 to-transparent" />
-
-                <div className="px-3 pt-1 pb-2.5 flex items-center justify-between border-b border-[#CA7AFF]/15 mb-2">
-                  <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#CA7AFF]">
-                    {activeDropdownItem.label}
-                  </span>
-                  <span className="text-xs text-white/45">
-                    Cynlex Digital
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-1.5">
-                  {activeDropdownItem.dropdown.map((d) => {
-                    const subActive = pathname === d.href;
-                    return (
-                      <Link
-                        key={d.href}
-                        href={d.href}
-                        onClick={() => setOpenDropdown(null)}
-                        className={`group flex items-start gap-3.5 p-3.5 rounded-2xl transition-all duration-200 ${
-                          subActive
-                            ? "bg-[#CA7AFF]/18 border border-[#CA7AFF]/40"
-                            : "hover:bg-[#CA7AFF]/12 border border-transparent"
-                        }`}
-                      >
-                        <span className="mt-0.5 h-10 w-10 rounded-xl bg-[#1A0935] border border-[#CA7AFF]/30 group-hover:bg-gradient-to-br group-hover:from-[#8B5CF6] group-hover:to-[#CA7AFF] group-hover:border-white/40 flex items-center justify-center shrink-0 transition-all duration-200">
-                          <DropdownIcon icon={d.icon} />
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[15px] font-display font-semibold text-[#FFFCFF] group-hover:text-[#E0B3FF] transition-colors">
-                              {d.label}
-                            </span>
-                            <ArrowUpRight
-                              size={14}
-                              className="text-white/30 group-hover:text-[#E0B3FF] transition-colors shrink-0"
-                            />
-                          </div>
-                          <p className="text-xs mt-1 text-white/55 group-hover:text-white/75 leading-snug">
-                            {d.desc}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
 
         {/* Mobile Floating Drawer — drops cleanly below the pill bar */}
         <AnimatePresence>
@@ -407,10 +315,13 @@ export default function Navbar() {
                                   key={d.href}
                                   href={d.href}
                                   onClick={() => setMobileOpen(false)}
-                                  className="py-2 px-2 text-base text-white/80 hover:text-[#E0B3FF] flex items-center justify-between"
+                                  className={`py-2 px-2 text-base transition-colors ${
+                                    pathname === d.href
+                                      ? "text-[#E0B3FF] font-medium"
+                                      : "text-white/80 hover:text-[#E0B3FF]"
+                                  }`}
                                 >
-                                  <span>{d.label}</span>
-                                  <ArrowUpRight size={14} className="text-[#CA7AFF]" />
+                                  {d.label}
                                 </Link>
                               ))}
                             </motion.div>
