@@ -82,7 +82,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
 
       {/* Bottom CTA */}
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mt-8 sm:mt-10 md:mt-12 flex flex-wrap items-end justify-between gap-4 sm:gap-6">
-        <p className="text-white/65 text-xs sm:text-sm md:text-base max-w-md">
+        <p className="text-white/75 text-sm sm:text-base md:text-lg max-w-lg">
           A complete archive lives in our studio. Below is what fit on a single
           strip of 35mm.
         </p>
@@ -172,10 +172,10 @@ function WorkCardContent({ work }: { work: (typeof works)[number] }) {
         <h3 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none group-hover:text-[#DB84F9] transition-colors duration-300">
           {work.title}
         </h3>
-        <p className="mt-2 font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.18em] uppercase text-white/55">
+        <p className="mt-2 font-mono text-xs tracking-[0.14em] uppercase text-white/65">
           {work.cat}
         </p>
-        <div className="mt-3 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/55 group-hover:text-[#FFE3FF] transition-colors duration-300">
+        <div className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 group-hover:text-[#FFE3FF] transition-colors duration-300">
           <span>View project</span>
           <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
         </div>

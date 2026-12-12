@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
+  Minus,
   ArrowUpRight,
   Sparkles,
   Rocket,
@@ -14,22 +15,28 @@ import {
   Loader2,
   UserCheck,
   ChevronDown,
+  Star,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+
+interface PackageFeature {
+  title: string;
+  detail: string;
+  highlight?: boolean;
+}
 
 interface PackagePlan {
   id: string;
   no: string;
+  eyebrow: string;
   name: string;
-  badge: string;
   price: string;
-  billing: string;
-  tagline: string;
-  targetTitle: string;
-  targetDesc: string;
+  cycle: string;
+  audience: string;
+  scopePills: string[];
   featured?: boolean;
   icon: "rocket" | "growth" | "crown";
-  highlights: string[];
+  features: PackageFeature[];
   ctaLabel: string;
 }
 
@@ -37,76 +44,133 @@ const packages: PackagePlan[] = [
   {
     id: "launch-starter",
     no: "01",
+    eyebrow: "For New Businesses",
     name: "Launch Starter",
-    badge: "SEO + Web Development",
     price: "৳25,000",
-    billing: "One-time setup · Includes 1st month foundational SEO",
-    tagline: "Launch your business online with a conversion-ready website & SEO foundation.",
-    targetTitle: "Built for businesses starting from scratch",
-    targetDesc:
-      "Ideal if you don't have a website yet and want to launch professionally without getting lost on Google.",
+    cycle: "One-time setup · + 1st Month SEO Support",
+    audience: "No website yet? Launch online fast with a conversion-ready website & SEO foundation.",
+    scopePills: ["Website Build", "Foundational SEO", "Launch Care"],
     icon: "rocket",
-    highlights: [
-      "Custom responsive, mobile-first business website (up to 6 pages)",
-      "Modern high-speed architecture optimized for Bangladeshi mobile users",
-      "WhatsApp, Messenger & lead capture form integration",
-      "Foundational On-Page SEO setup (titles, meta tags, heading structure)",
-      "Keyword research for your core local services & products",
-      "Google Search Console, GA4 Analytics & Sitemap submission",
-      "Google Business Profile setup & local search optimization",
-      "30 days post-launch technical & SEO support",
+    features: [
+      {
+        title: "Custom Mobile-First Website",
+        detail: "Fast, modern up to 6 pages engineered for BD mobile users",
+      },
+      {
+        title: "Lead & WhatsApp Integration",
+        detail: "Direct inquiry forms, WhatsApp & Messenger instant chat",
+      },
+      {
+        title: "Foundational On-Page SEO",
+        detail: "Core keywords, clean meta tags & search-ready structure",
+      },
+      {
+        title: "Google Search & Analytics Setup",
+        detail: "Search Console, GA4 tracking & sitemap indexing",
+      },
+      {
+        title: "Google Business Profile",
+        detail: "Local Dhaka / BD search visibility setup from day one",
+      },
+      {
+        title: "30 Days Post-Launch Support",
+        detail: "Initial SEO monitoring & technical guidance after launch",
+      },
     ],
-    ctaLabel: "Select Launch Starter",
+    ctaLabel: "Choose Launch Starter",
   },
   {
     id: "organic-growth",
     no: "02",
+    eyebrow: "Most Popular",
     name: "Organic Growth",
-    badge: "Most Popular · Growth & Maintenance",
     price: "৳45,000",
-    billing: "Per month · Full website care, SEO & organic social",
-    tagline: "Revive an underperforming site and turn organic search & social into steady growth.",
-    targetTitle: "Built for broken, outdated, or low-traffic websites",
-    targetDesc:
-      "Ideal if you already have a website that lacks maintenance, sees no improvement, and brings little to no traffic.",
+    cycle: "Per month · Website + SEO + Organic Social",
+    audience: "Have a broken or low-traffic website? We fix, maintain & grow your business organically.",
+    scopePills: ["Redesign & Care", "Full SEO", "Social Media"],
     featured: true,
     icon: "growth",
-    highlights: [
-      "Complete website audit & full redesign / UI overhaul where needed",
-      "Ongoing website maintenance, speed tuning, backups & security care",
-      "Comprehensive Technical, On-Page & Local SEO execution",
-      "Monthly SEO-optimized blog & landing page content creation",
-      "Organic Social Media management (Facebook, Instagram & LinkedIn)",
-      "Branded visual posts, copywriting & consistent posting calendar",
-      "Conversion tracking, competitor monitoring & UX improvements",
-      "Monthly transparent growth, traffic & keyword ranking report",
+    features: [
+      {
+        title: "Website Redesign & Overhaul",
+        detail: "Fix broken layouts, speed issues & conversion leaks",
+        highlight: true,
+      },
+      {
+        title: "Ongoing Website Maintenance",
+        detail: "Updates, backups, security & speed care every month",
+      },
+      {
+        title: "Full Technical & Local SEO",
+        detail: "Rank higher on Google & capture compounding organic traffic",
+        highlight: true,
+      },
+      {
+        title: "Monthly SEO Content Engine",
+        detail: "Search-optimized landing pages & high-intent articles",
+      },
+      {
+        title: "Organic Social Media Care",
+        detail: "Branded visuals, copywriting & consistent posting schedule",
+      },
+      {
+        title: "Monthly Growth Reporting",
+        detail: "Clear traffic, ranking & lead performance breakdowns",
+      },
     ],
-    ctaLabel: "Select Organic Growth",
+    ctaLabel: "Choose Organic Growth",
   },
   {
     id: "full-scale-dominance",
     no: "03",
+    eyebrow: "Complete 360° Suite",
     name: "Full-Scale Dominance",
-    badge: "All-in-One · Dedicated Manager",
     price: "৳85,000",
-    billing: "Per month (excl. ad spend) · Complete 360° digital team",
-    tagline: "Everything in Organic Growth plus paid media mastery and a dedicated project manager.",
-    targetTitle: "Built for brands ready to dominate their market",
-    targetDesc:
-      "Complete expert-level digital marketing under one roof — organic + paid acquisition + dedicated daily support.",
+    cycle: "Per month (excl. ad spend) · Full Expert Team",
+    audience: "Want everything handled at expert level — organic, paid ads & dedicated daily support.",
+    scopePills: ["Everything in Growth", "Meta & Google Ads", "Dedicated Manager"],
     icon: "crown",
-    highlights: [
-      "Everything included in the Organic Growth package",
-      "Full Meta Ads (Facebook & Instagram) strategy, creatives & scaling",
-      "Google Ads mastery (Search, Display, YouTube & Performance Max)",
-      "Multi-channel social media marketing across every active platform",
-      "Scroll-stopping ad creatives, reels concepts & A/B split testing",
-      "Advanced Meta Pixel, Conversion API (CAPI) & GA4 ROAS tracking",
-      "Dedicated Project Manager connected with you at all times",
-      "Weekly strategy calls & priority same-day campaign optimization",
+    features: [
+      {
+        title: "Dedicated Project Manager",
+        detail: "Direct 1-on-1 point of contact connected with you always",
+        highlight: true,
+      },
+      {
+        title: "Everything in Organic Growth",
+        detail: "Full web care, redesign, SEO & organic social included",
+      },
+      {
+        title: "Meta Ads (Facebook & IG)",
+        detail: "Full campaign strategy, scroll-stopping creatives & scaling",
+        highlight: true,
+      },
+      {
+        title: "Google Ads Mastery",
+        detail: "Search, Display, YouTube & Performance Max campaigns",
+        highlight: true,
+      },
+      {
+        title: "Multi-Platform Paid Social",
+        detail: "Expand across every digital channel your buyers use",
+      },
+      {
+        title: "Pixel, CAPI & Weekly Strategy",
+        detail: "Conversion API tracking, ROAS tuning & weekly review calls",
+      },
     ],
-    ctaLabel: "Select Full-Scale Dominance",
+    ctaLabel: "Choose Full-Scale Dominance",
   },
+];
+
+const comparisonRows = [
+  { label: "New Website Build / Redesign", p1: "New Build", p2: "Revamp Included", p3: "Full Revamp + CRO" },
+  { label: "Ongoing Website Maintenance", p1: "30 Days", p2: true, p3: true },
+  { label: "SEO & Google Visibility", p1: "Foundational", p2: "Full Growth SEO", p3: "Advanced SEO + GEO" },
+  { label: "Organic Social Media Management", p1: false, p2: true, p3: true },
+  { label: "Meta Ads (Facebook & Instagram)", p1: false, p2: false, p3: true },
+  { label: "Google Ads (Search, YouTube, PMax)", p1: false, p2: false, p3: true },
+  { label: "Dedicated Project Manager", p1: false, p2: false, p3: true },
 ];
 
 const inquiryOptions = [
@@ -144,7 +208,9 @@ export default function PackagesPage() {
   useEffect(() => {
     const a = Math.floor(Math.random() * 9) + 1;
     const b = Math.floor(Math.random() * 9) + 1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathQ({ a, b, answer: "" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathVerified(false);
   }, []);
 
@@ -183,7 +249,9 @@ export default function PackagesPage() {
 
     const compiledDetails = [
       `Selected Package: ${selectedOption.label}`,
-      form.website.trim() ? `Current Website / Page: ${form.website.trim()}` : "Current Website: None / Not provided",
+      form.website.trim()
+        ? `Current Website / Page: ${form.website.trim()}`
+        : "Current Website: None / Not provided",
       "",
       `Client Query:`,
       form.details.trim(),
@@ -223,23 +291,52 @@ export default function PackagesPage() {
   };
 
   const inputClass =
-    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:border-[#DB84F9] focus:shadow-[0_0_18px_rgba(202,122,255,0.22)] focus:outline-none transition-all";
+    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3.5 text-white text-base placeholder:text-white/35 focus:border-[#DB84F9] focus:shadow-[0_0_18px_rgba(202,122,255,0.22)] focus:outline-none transition-all";
   const labelClass =
-    "text-[10px] font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/80 mb-1.5 block";
+    "text-xs font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/90 mb-2 block";
 
   const renderIcon = (icon: PackagePlan["icon"], featured?: boolean) => {
     const cls = featured
       ? "text-[#FFFCFF] drop-shadow-[0_0_12px_rgba(255,252,255,0.65)]"
       : "text-[#CA7AFF]";
-    if (icon === "rocket") return <Rocket size={20} className={cls} />;
-    if (icon === "growth") return <TrendingUp size={20} className={cls} />;
-    return <Crown size={20} className={cls} />;
+    if (icon === "rocket") return <Rocket size={22} className={cls} />;
+    if (icon === "growth") return <TrendingUp size={22} className={cls} />;
+    return <Crown size={22} className={cls} />;
+  };
+
+  const renderCompareCell = (val: boolean | string, isFeaturedCol = false) => {
+    if (val === true) {
+      return (
+        <span className="inline-flex h-7 w-7 rounded-full bg-emerald-400/20 border border-emerald-400/55 text-emerald-300 items-center justify-center shadow-[0_0_14px_rgba(52,211,153,0.35)]">
+          <Check size={15} strokeWidth={2.8} />
+        </span>
+      );
+    }
+    if (val === false) {
+      return (
+        <span className="inline-flex h-7 w-7 rounded-full bg-white/5 text-white/25 items-center justify-center">
+          <Minus size={14} />
+        </span>
+      );
+    }
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1 rounded-full ${
+          isFeaturedCol
+            ? "bg-emerald-400/15 border border-emerald-400/40 text-emerald-200"
+            : "bg-[#170034]/80 border border-[#CA7AFF]/25 text-white/85"
+        }`}
+      >
+        <Check size={13} strokeWidth={2.8} className="text-emerald-300 shrink-0" />
+        {val}
+      </span>
+    );
   };
 
   return (
     <PageShell>
       {/* ============ HERO ============ */}
-      <section className="relative min-h-[54vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32">
+      <section className="relative min-h-[50vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32 pb-14 md:pb-20">
         <div className="absolute inset-0 bg-gradient-to-br from-[#04010A] via-[#170034]/90 to-[#7D53C3]/35" />
         <div
           className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full opacity-45 blur-[130px]"
@@ -254,51 +351,41 @@ export default function PackagesPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1400px] w-full px-5 sm:px-6 md:px-10 py-14 md:py-22">
+        <div className="relative z-10 mx-auto max-w-[1480px] w-full px-5 sm:px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#CA7AFF] mb-5 flex items-center gap-3"
+            className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] mb-5 flex items-center gap-3"
           >
             <span className="h-px w-8 bg-[#CA7AFF]" />
-            Growth Packages
+            Growth Packages · Bangladesh Market
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display font-bold tracking-[-0.03em] leading-[0.94] text-[10vw] sm:text-[8vw] md:text-[6vw] lg:text-[4.8rem] break-words max-w-4xl"
+            className="font-display font-bold tracking-[-0.035em] leading-[0.95] text-[9.5vw] sm:text-[7vw] lg:text-[4.6rem] break-words max-w-4xl"
           >
-            Packages engineered for{" "}
+            Simple, clear packages for{" "}
             <span className="italic font-light violet-text-gradient">every stage of growth.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-6 text-base md:text-lg text-white/70 leading-relaxed max-w-2xl"
+            className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-2xl"
           >
-            Whether you are launching your very first website, fixing an underperforming online
-            presence, or scaling nationwide with Meta &amp; Google Ads — pick the plan built for
-            where your business is today.
+            Start fresh with a new website, revive an underperforming site organically, or scale
+            with our complete paid + organic team and a dedicated project manager.
           </motion.p>
         </div>
       </section>
 
-      {/* ============ 3 PACKAGES PRICING GRID ============ */}
+      {/* ============ 3 PACKAGES — CLEAN, SPACIOUS, EYE-CATCHING ============ */}
       <section className="relative violet-section-dark py-16 md:py-28 border-t border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-14">
-            <span className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/85">
-              ✦ 03 Transparent Plans — Bangladesh Market Pricing
-            </span>
-            <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase text-white/45">
-              All plans are customizable to your business goals
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 md:gap-8 items-stretch">
+        <div className="mx-auto max-w-[1480px] px-5 sm:px-6 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-4">
             {packages.map((pkg, i) => (
               <motion.div
                 key={pkg.id}
@@ -306,23 +393,24 @@ export default function PackagesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative flex flex-col rounded-3xl p-7 sm:p-8 overflow-hidden transition-all duration-500 ${
+                className={`group relative flex flex-col rounded-3xl p-7 sm:p-9 transition-all duration-500 ${
                   pkg.featured
-                    ? "border border-[#DB84F9]/65 bg-gradient-to-b from-[#2A0B57]/90 via-[#15042E]/95 to-[#080214]/98 shadow-[0_0_65px_rgba(168,85,247,0.32),inset_0_1px_1px_rgba(255,227,255,0.45)] lg:-translate-y-2"
+                    ? "border-2 border-[#DB84F9]/80 bg-gradient-to-b from-[#2A0B57]/95 via-[#14042C]/96 to-[#070112]/98 shadow-[0_0_75px_rgba(168,85,247,0.36),inset_0_1px_1px_rgba(255,227,255,0.5)] lg:-translate-y-3"
                     : "violet-glass-card"
                 }`}
               >
-                {/* Specular top rim */}
-                <div
-                  className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
-                    pkg.featured ? "via-[#FFE3FF]/90" : "via-[#FFE3FF]/45"
-                  } to-transparent`}
-                />
+                {/* Floating Top Ribbon for Featured Plan */}
+                {pkg.featured && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#DB84F9] text-[#04010A] font-mono text-xs font-bold tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(202,122,255,0.75)] whitespace-nowrap">
+                    <Star size={12} fill="currentColor" />
+                    Most Popular Choice
+                  </div>
+                )}
 
-                {/* Subtle top glow for featured plan */}
+                {/* Subtle top glow */}
                 {pkg.featured && (
                   <div
-                    className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-56 w-72 rounded-full blur-[80px] opacity-45"
+                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-48 w-72 rounded-full blur-[90px] opacity-40"
                     style={{
                       background:
                         "radial-gradient(circle, #DB84F9 0%, #8B3DFF 50%, transparent 75%)",
@@ -330,109 +418,187 @@ export default function PackagesPage() {
                   />
                 )}
 
-                {/* Top row: icon tile + badge */}
-                <div className="relative z-10 flex items-center justify-between gap-3 mb-6">
-                  <div
-                    className={`h-11 w-11 rounded-2xl flex items-center justify-center shrink-0 ${
-                      pkg.featured
-                        ? "violet-luminous-tile"
-                        : "bg-[#170034]/80 border border-[#CA7AFF]/30"
-                    }`}
-                  >
-                    {renderIcon(pkg.icon, pkg.featured)}
-                  </div>
-                  <span
-                    className={`font-mono text-[10px] tracking-[0.18em] uppercase px-3 py-1 rounded-full border ${
-                      pkg.featured
-                        ? "bg-[#CA7AFF]/20 border-[#FFE3FF]/40 text-[#FFE3FF]"
-                        : "bg-[#170034]/70 border-[#CA7AFF]/25 text-[#CA7AFF]"
-                    }`}
-                  >
-                    {pkg.badge}
-                  </span>
-                </div>
-
-                {/* Title & tagline */}
+                {/* ZONE 1: Icon + Plan Label + Title + Audience */}
                 <div className="relative z-10">
-                  <span className="font-mono text-[11px] tracking-[0.22em] text-[#CA7AFF]/70">
-                    PACKAGE {pkg.no}
-                  </span>
-                  <h2 className="mt-1 font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#FFFCFF]">
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div
+                      className={`h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                        pkg.featured
+                          ? "violet-luminous-tile"
+                          : "bg-[#170034]/85 border border-[#CA7AFF]/35"
+                      }`}
+                    >
+                      {renderIcon(pkg.icon, pkg.featured)}
+                    </div>
+                    <span className="font-mono text-xs tracking-[0.16em] uppercase text-[#CA7AFF]">
+                      Plan {pkg.no} · {pkg.eyebrow}
+                    </span>
+                  </div>
+
+                  <h2 className="font-display font-bold text-3xl sm:text-[34px] tracking-tight text-[#FFFCFF] leading-tight">
                     {pkg.name}
                   </h2>
-                  <p className="mt-2.5 text-sm text-white/65 leading-relaxed">{pkg.tagline}</p>
+                  <p className="mt-3 text-base text-white/75 leading-relaxed">
+                    {pkg.audience}
+                  </p>
                 </div>
 
-                {/* Price */}
-                <div className="relative z-10 mt-6 pb-6 border-b border-[#CA7AFF]/20">
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-display font-bold text-4xl sm:text-5xl tracking-tight violet-text-gradient">
+                {/* ZONE 2: Bold Price + Quick Scope Pills */}
+                <div className="relative z-10 mt-7 pb-7 border-b border-[#CA7AFF]/20">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-display font-bold text-5xl sm:text-[54px] tracking-tight text-[#FFFCFF] leading-none">
                       {pkg.price}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-white/45">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#CA7AFF]">
                       BDT
                     </span>
                   </div>
-                  <p className="mt-2 text-xs font-mono tracking-wide text-[#CA7AFF]/85">
-                    {pkg.billing}
-                  </p>
+                  <p className="mt-2.5 text-sm text-white/60">{pkg.cycle}</p>
+
+                  {/* 3 crisp scannable scope pills */}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {pkg.scopePills.map((pill) => (
+                      <span
+                        key={pill}
+                        className={`text-xs font-semibold px-3 py-1 rounded-full border ${
+                          pkg.featured
+                            ? "bg-[#CA7AFF]/22 border-[#FFE3FF]/40 text-[#FFFCFF]"
+                            : "bg-[#170034]/85 border-[#CA7AFF]/30 text-[#FFE3FF]/90"
+                        }`}
+                      >
+                        {pill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Who this is for box */}
-                <div className="relative z-10 mt-5 p-4 rounded-2xl bg-[#04010A]/55 border border-[#CA7AFF]/18">
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#DB84F9] mb-1">
-                    Best For · {pkg.targetTitle}
-                  </p>
-                  <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
-                    {pkg.targetDesc}
-                  </p>
-                </div>
-
-                {/* Dedicated PM callout on Package 3 */}
+                {/* Dedicated PM Highlight for Plan 3 */}
                 {pkg.id === "full-scale-dominance" && (
-                  <div className="relative z-10 mt-4 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#8B3DFF]/25 to-[#CA7AFF]/15 border border-[#DB84F9]/35">
-                    <UserCheck size={16} className="text-[#FFE3FF] shrink-0" />
-                    <span className="text-xs font-medium text-[#FFE3FF]">
-                      Includes a Dedicated Project Manager always connected with you
+                  <div className="relative z-10 mt-6 flex items-center gap-3 px-4 py-3 rounded-2xl bg-emerald-400/12 border border-emerald-400/40 shadow-[0_0_24px_rgba(52,211,153,0.16)]">
+                    <UserCheck size={20} className="text-emerald-300 shrink-0" />
+                    <span className="text-sm font-semibold text-emerald-100">
+                      Dedicated Project Manager Always Connected
                     </span>
                   </div>
                 )}
 
-                {/* Feature checklist */}
-                <ul className="relative z-10 mt-6 space-y-3 flex-1">
-                  {pkg.highlights.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-white/80">
-                      <span
-                        className={`mt-0.5 h-5 w-5 rounded-full flex items-center justify-center shrink-0 ${
-                          pkg.featured
-                            ? "bg-[#CA7AFF]/25 text-[#FFE3FF] border border-[#DB84F9]/45"
-                            : "bg-[#CA7AFF]/15 text-[#CA7AFF] border border-[#CA7AFF]/25"
-                        }`}
-                      >
-                        <Check size={12} strokeWidth={2.5} />
-                      </span>
-                      <span className="leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* ZONE 3: Clean Scannable Checklist with High-Contrast Emerald Glow Checkmarks */}
+                <div className="relative z-10 mt-7 flex-1">
+                  <p className="font-mono text-xs tracking-[0.18em] uppercase text-white/45 mb-5">
+                    What&apos;s Included
+                  </p>
+                  <ul className="space-y-4">
+                    {pkg.features.map((feat, idx) => (
+                      <li key={idx} className="flex items-start gap-3.5">
+                        <span
+                          className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 ${
+                            feat.highlight
+                              ? "bg-emerald-400/25 border border-emerald-300/75 text-emerald-200 shadow-[0_0_16px_rgba(52,211,153,0.5)]"
+                              : "bg-emerald-400/15 border border-emerald-400/45 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.28)]"
+                          }`}
+                        >
+                          <Check size={14} strokeWidth={3} />
+                        </span>
+                        <div className="leading-snug">
+                          <span
+                            className={`block text-base font-semibold ${
+                              feat.highlight ? "text-emerald-200" : "text-[#FFFCFF]"
+                            }`}
+                          >
+                            {feat.title}
+                          </span>
+                          <span className="block text-sm text-white/62 mt-0.5">
+                            {feat.detail}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                {/* Select button */}
-                <div className="relative z-10 mt-8 pt-2">
+                {/* ZONE 4: Prominent CTA Button */}
+                <div className="relative z-10 mt-9 pt-2">
                   <button
                     type="button"
                     onClick={() => handleSelectPackage(pkg.id)}
-                    className={`w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer transition-all duration-300 ${
+                    className={`w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full text-sm sm:text-base font-semibold tracking-wider uppercase cursor-pointer transition-all duration-300 ${
                       pkg.featured
                         ? "violet-btn-primary"
-                        : "border border-[#CA7AFF]/40 bg-[#170034]/60 text-white hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_30px_rgba(168,85,247,0.42)]"
+                        : "border border-[#CA7AFF]/45 bg-[#170034]/75 text-white hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_32px_rgba(168,85,247,0.45)]"
                     }`}
                   >
                     <span>{pkg.ctaLabel}</span>
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={18} />
                   </button>
                 </div>
               </motion.div>
             ))}
+          </div>
+
+          {/* ============ AT-A-GLANCE COMPARISON MATRIX ============ */}
+          <div className="mt-16 md:mt-24">
+            <div className="text-center mb-10">
+              <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
+                Quick Comparison
+              </span>
+              <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-[#FFFCFF]">
+                Compare all 3 plans{" "}
+                <span className="italic font-light violet-text-gradient">at a glance</span>
+              </h2>
+            </div>
+
+            <div className="rounded-3xl overflow-hidden violet-glass-card">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#CA7AFF]/25 bg-[#170034]/60">
+                      <th className="py-5 px-6 font-mono text-xs tracking-[0.18em] uppercase text-white/60">
+                        Capability
+                      </th>
+                      <th className="py-5 px-4 text-center font-display font-bold text-base text-white">
+                        Launch Starter
+                        <span className="block font-mono text-xs font-normal text-[#CA7AFF] mt-0.5">
+                          ৳25,000
+                        </span>
+                      </th>
+                      <th className="py-5 px-4 text-center font-display font-bold text-base text-[#FFE3FF] bg-[#CA7AFF]/10">
+                        Organic Growth ★
+                        <span className="block font-mono text-xs font-normal text-emerald-300 mt-0.5">
+                          ৳45,000 / mo
+                        </span>
+                      </th>
+                      <th className="py-5 px-4 text-center font-display font-bold text-base text-white">
+                        Full-Scale Dominance
+                        <span className="block font-mono text-xs font-normal text-[#CA7AFF] mt-0.5">
+                          ৳85,000 / mo
+                        </span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparisonRows.map((row) => (
+                      <tr
+                        key={row.label}
+                        className="border-b border-[#CA7AFF]/12 last:border-b-0 hover:bg-[#CA7AFF]/5 transition-colors"
+                      >
+                        <td className="py-4 px-6 text-base font-medium text-white/90">
+                          {row.label}
+                        </td>
+                        <td className="py-4 px-4 text-center">
+                          {renderCompareCell(row.p1)}
+                        </td>
+                        <td className="py-4 px-4 text-center bg-[#CA7AFF]/5">
+                          {renderCompareCell(row.p2, true)}
+                        </td>
+                        <td className="py-4 px-4 text-center">
+                          {renderCompareCell(row.p3)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -443,7 +609,6 @@ export default function PackagesPage() {
         ref={inquiryRef}
         className="relative violet-section-deep py-20 md:py-32 border-t border-[#CA7AFF]/20 overflow-hidden scroll-mt-20"
       >
-        {/* Radiant center violet spotlight */}
         <div
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[560px] w-[780px] rounded-full blur-[150px] opacity-30"
           style={{
@@ -458,24 +623,24 @@ export default function PackagesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7 }}
-            className="rounded-3xl p-7 sm:p-10 md:p-12 violet-luminous-tile text-center mb-10"
+            className="rounded-3xl p-8 sm:p-10 md:p-12 violet-luminous-tile text-center mb-10"
           >
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#FFE3FF]/90 mb-4">
+            <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] uppercase text-[#FFE3FF]/90 mb-4">
               <Sparkles size={14} className="text-[#FFE3FF]" />
               Direct Package Inquiry
             </span>
-            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.02] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF] max-w-2xl mx-auto">
-              Ready to get a custom quote for your chosen package?
+            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-3xl sm:text-4xl md:text-5xl text-[#FFFCFF] max-w-2xl mx-auto">
+              Want a custom quote for your package?
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#FFE3FF]/80 max-w-xl mx-auto leading-relaxed">
-              Select your preferred package below and send us a direct query. Our strategy team
-              will review your business and contact you with a tailored proposal &amp; roadmap.
+            <p className="mt-4 text-base sm:text-lg text-[#FFE3FF]/85 max-w-xl mx-auto leading-relaxed">
+              Select your preferred package below and send us a direct query. We&apos;ll review your
+              business and reach out with a tailored proposal.
             </p>
             <div className="mt-7">
               <button
                 type="button"
                 onClick={() => setShowInquiryForm((v) => !v)}
-                className="group inline-flex items-center gap-3 bg-[#04010A]/85 hover:bg-[#FFFCFF] text-[#FFFCFF] hover:text-[#04010A] border border-[#FFE3FF]/50 pl-6 pr-2.5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_0_32px_rgba(4,1,10,0.45)]"
+                className="group inline-flex items-center gap-3 bg-[#04010A]/85 hover:bg-[#FFFCFF] text-[#FFFCFF] hover:text-[#04010A] border border-[#FFE3FF]/50 pl-6 pr-2.5 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_0_32px_rgba(4,1,10,0.45)]"
               >
                 <span>
                   {showInquiryForm ? "Select Package & Send Query Below" : "Get Package Quote Now"}
@@ -512,16 +677,15 @@ export default function PackagesPage() {
                     <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
                       Package Query Received!
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base text-white/70 max-w-md mx-auto leading-relaxed">
+                    <p className="mt-3 text-base text-white/75 max-w-md mx-auto leading-relaxed">
                       Thank you for selecting{" "}
                       <span className="text-[#DB84F9] font-semibold">{selectedOption.label}</span>.
-                      Our team will reach out to you shortly to discuss your goals and finalize
-                      pricing.
+                      Our team will reach out shortly to discuss your goals and finalize pricing.
                     </p>
                     <button
                       type="button"
                       onClick={() => setStatus("idle")}
-                      className="mt-7 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
+                      className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
                     >
                       Send Another Query
                     </button>
@@ -530,10 +694,8 @@ export default function PackagesPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Step 1: Visual Package Selector Pills */}
                     <div>
-                      <label className={labelClass}>
-                        1. Choose Your Package *
-                      </label>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-2">
+                      <label className={labelClass}>1. Choose Your Package *</label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-2">
                         {inquiryOptions.map((opt) => {
                           const active = selectedPkg === opt.id;
                           return (
@@ -549,25 +711,25 @@ export default function PackagesPage() {
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <span
-                                  className={`font-display font-bold text-sm ${
-                                    active ? "text-[#FFFCFF]" : "text-white/80"
+                                  className={`font-display font-bold text-base ${
+                                    active ? "text-[#FFFCFF]" : "text-white/85"
                                   }`}
                                 >
                                   {opt.short}
                                 </span>
                                 <span
-                                  className={`h-4 w-4 rounded-full border flex items-center justify-center ${
+                                  className={`h-5 w-5 rounded-full border flex items-center justify-center ${
                                     active
-                                      ? "bg-[#CA7AFF] border-[#FFE3FF] text-[#04010A]"
+                                      ? "bg-emerald-400 border-emerald-200 text-[#04010A]"
                                       : "border-[#CA7AFF]/35"
                                   }`}
                                 >
-                                  {active && <Check size={10} strokeWidth={3} />}
+                                  {active && <Check size={12} strokeWidth={3} />}
                                 </span>
                               </div>
                               <p
-                                className={`mt-1.5 font-mono text-xs ${
-                                  active ? "text-[#FFE3FF]" : "text-[#CA7AFF]/70"
+                                className={`mt-1.5 font-mono text-sm ${
+                                  active ? "text-emerald-300" : "text-[#CA7AFF]/80"
                                 }`}
                               >
                                 {opt.price}
@@ -619,7 +781,7 @@ export default function PackagesPage() {
                       <div>
                         <label className={labelClass}>
                           Current Website / Facebook Page{" "}
-                          <span className="text-white/30 normal-case">(optional)</span>
+                          <span className="text-white/35 normal-case">(optional)</span>
                         </label>
                         <input
                           type="text"
@@ -648,20 +810,20 @@ export default function PackagesPage() {
                     {/* Math verification + Submit row */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                       <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-2.5">
-                          <span className="text-white text-xs font-mono">
+                        <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3">
+                          <span className="text-white text-sm font-mono">
                             {mathQ.a} + {mathQ.b} =
                           </span>
                           <input
                             type="number"
                             value={mathQ.answer}
                             onChange={(e) => checkMath(e.target.value)}
-                            className="w-14 bg-transparent border-b border-[#CA7AFF]/35 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
+                            className="w-14 bg-transparent border-b border-[#CA7AFF]/35 text-white text-sm text-center focus:border-[#DB84F9] focus:outline-none"
                             placeholder="?"
                           />
-                          {mathVerified && <ShieldCheck size={15} className="text-[#CA7AFF]" />}
+                          {mathVerified && <ShieldCheck size={16} className="text-emerald-300" />}
                         </div>
-                        <span className="text-[11px] font-mono tracking-[0.12em] uppercase text-white/40">
+                        <span className="text-xs font-mono tracking-[0.12em] uppercase text-white/50">
                           Quick verification
                         </span>
                       </div>
@@ -669,10 +831,10 @@ export default function PackagesPage() {
                       <button
                         type="submit"
                         disabled={!canSubmit || status === "submitting"}
-                        className={`inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 ${
+                        className={`inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-sm tracking-wider uppercase transition-all duration-300 ${
                           canSubmit && status !== "submitting"
                             ? "violet-btn-primary cursor-pointer"
-                            : "bg-[#CA7AFF]/15 text-white/30 border border-[#CA7AFF]/15 cursor-not-allowed"
+                            : "bg-[#CA7AFF]/15 text-white/35 border border-[#CA7AFF]/15 cursor-not-allowed"
                         }`}
                       >
                         {status === "submitting" ? (
@@ -681,14 +843,14 @@ export default function PackagesPage() {
                           </>
                         ) : (
                           <>
-                            Request Quote for {selectedOption.short} <Send size={14} />
+                            Request Quote for {selectedOption.short} <Send size={15} />
                           </>
                         )}
                       </button>
                     </div>
 
                     {status === "error" && (
-                      <p className="text-xs text-rose-400">{errorMsg}</p>
+                      <p className="text-sm text-rose-400">{errorMsg}</p>
                     )}
                   </form>
                 )}

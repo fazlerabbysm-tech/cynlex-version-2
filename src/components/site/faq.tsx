@@ -81,7 +81,7 @@ export default function FAQ() {
                       <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#CA7AFF]/70 tabular-nums shrink-0">
                         0{i + 1}
                       </span>
-                      <span className="flex-1 font-display font-semibold text-base sm:text-lg md:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] group-hover:translate-x-1 transition-all duration-300">
+                      <span className="flex-1 font-display font-semibold text-lg sm:text-xl md:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] group-hover:translate-x-1 transition-all duration-300">
                         {f.q}
                       </span>
                       <span
@@ -105,7 +105,7 @@ export default function FAQ() {
                           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-6 sm:pb-7 md:pb-8 pl-8 sm:pl-10 md:pl-12 pr-9 sm:pr-12 md:pr-14 text-sm sm:text-base md:text-lg text-white/70 leading-relaxed max-w-2xl">
+                          <p className="pb-6 sm:pb-7 md:pb-8 pl-8 sm:pl-10 md:pl-12 pr-9 sm:pr-12 md:pr-14 text-base sm:text-lg text-white/78 leading-relaxed max-w-2xl">
                             {f.a}
                           </p>
                         </motion.div>

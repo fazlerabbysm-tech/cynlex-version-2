@@ -115,8 +115,8 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => handleSectionClick(item.href!)}
-                  className={`text-xs lg:text-sm font-medium tracking-wider uppercase flex items-center gap-1 transition-colors duration-300 cursor-pointer ${
-                    onDark ? "text-white/90 hover:text-[#CA7AFF]" : "text-white/80 hover:text-[#CA7AFF]"
+                  className={`text-sm font-medium tracking-wider uppercase flex items-center gap-1.5 transition-colors duration-300 cursor-pointer ${
+                    onDark ? "text-white/90 hover:text-[#CA7AFF]" : "text-white/85 hover:text-[#CA7AFF]"
                   }`}
                 >
                   {item.label}
@@ -125,8 +125,8 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
-                  className={`text-xs lg:text-sm font-medium tracking-wider uppercase flex items-center gap-1 transition-colors duration-300 cursor-pointer ${
-                    onDark ? "text-white/90 hover:text-[#CA7AFF]" : "text-white/80 hover:text-[#CA7AFF]"
+                  className={`text-sm font-medium tracking-wider uppercase flex items-center gap-1.5 transition-colors duration-300 cursor-pointer ${
+                    onDark ? "text-white/90 hover:text-[#CA7AFF]" : "text-white/85 hover:text-[#CA7AFF]"
                   }`}
                 >
                   {item.label}
@@ -158,11 +158,11 @@ export default function Navbar() {
                           onClick={handleDropdownItem}
                           className="block px-4 py-3.5 hover:bg-[#CA7AFF]/12 transition-colors duration-200 group border-b border-[#CA7AFF]/10 last:border-b-0"
                         >
-                          <div className="text-sm font-display font-semibold tracking-tight text-white group-hover:text-[#DB84F9] transition-colors">
+                          <div className="text-[15px] font-display font-semibold tracking-tight text-white group-hover:text-[#DB84F9] transition-colors">
                             {d.label}
                           </div>
                           {d.desc && (
-                            <div className="text-[10px] mt-0.5 text-white/45 font-mono tracking-[0.08em] uppercase">
+                            <div className="text-xs mt-1 text-white/55 leading-snug">
                               {d.desc}
                             </div>
                           )}

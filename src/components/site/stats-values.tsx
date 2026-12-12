@@ -37,7 +37,7 @@ export default function StatsValues() {
                 <div className="font-display font-bold text-5xl md:text-7xl tracking-tight violet-text-gradient">
                   {s.value}
                 </div>
-                <div className="mt-2 text-sm md:text-base text-white/65 leading-relaxed">
+                <div className="mt-2.5 text-base md:text-lg text-white/75 leading-relaxed">
                   {s.label}
                 </div>
               </motion.div>
@@ -60,7 +60,7 @@ export default function StatsValues() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]"
+            className="font-mono text-xs md:text-sm tracking-[0.22em] uppercase text-[#CA7AFF]"
           >
             What we believe
           </motion.span>
@@ -86,7 +86,7 @@ export default function StatsValues() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]"
+            className="font-mono text-xs md:text-sm tracking-[0.22em] uppercase text-[#CA7AFF]"
           >
             Our Values
           </motion.span>
@@ -116,10 +116,10 @@ export default function StatsValues() {
                 <span className="font-mono text-xs tracking-[0.2em] text-[#CA7AFF]/80">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 font-display font-bold text-xl md:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors duration-300">
+                <h3 className="mt-3 font-display font-bold text-2xl md:text-[26px] tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors duration-300">
                   {v.title}
                 </h3>
-                <p className="mt-3 text-sm md:text-base text-white/65 leading-relaxed">
+                <p className="mt-3 text-base text-white/75 leading-relaxed">
                   {v.desc}
                 </p>
               </motion.div>

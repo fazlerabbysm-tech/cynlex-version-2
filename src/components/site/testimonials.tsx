@@ -114,13 +114,13 @@ export default function Testimonials() {
                   <span className="absolute top-3 left-5 font-display font-bold text-5xl leading-none text-[#CA7AFF]/45 select-none">
                     &ldquo;
                   </span>
-                  <p className="mt-4 text-sm md:text-base text-white/75 leading-relaxed italic pl-6">
+                  <p className="mt-4 text-base text-white/80 leading-relaxed italic pl-6">
                     {t.quote}
                   </p>
                 </div>
                 <div className="pt-4 border-t border-[#CA7AFF]/20">
-                  <p className="font-display font-bold text-base text-[#FFFCFF]">{t.name}</p>
-                  <p className="mt-0.5 text-[10px] font-mono tracking-[0.2em] uppercase text-[#CA7AFF]">
+                  <p className="font-display font-bold text-lg text-[#FFFCFF]">{t.name}</p>
+                  <p className="mt-0.5 text-xs font-mono tracking-[0.16em] uppercase text-[#CA7AFF]">
                     {t.role}
                   </p>
                 </div>

@@ -124,11 +124,18 @@
   html {
     scroll-behavior: smooth;
     background-color: #04010A;
+    font-size: 16.5px;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 17.5px;
+    }
   }
   body {
     @apply bg-background text-foreground;
     background-color: #04010A;
     font-feature-settings: "ss01", "ss02", "cv01", "cv03";
+    line-height: 1.65;
     overflow-x: hidden;
   }
 }

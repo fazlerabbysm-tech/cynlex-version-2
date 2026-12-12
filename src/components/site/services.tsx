@@ -162,7 +162,7 @@ function ServiceCardContent({
         <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl tracking-tight leading-[1.05] group-hover:text-[#DB84F9] transition-colors duration-300">
           {service.title}
         </h3>
-        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/55 group-hover:text-[#FFE3FF] transition-colors duration-300">
+        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-white/70 group-hover:text-[#FFE3FF] transition-colors duration-300">
           <span>Explore</span>
           <ArrowRight
             size={12}

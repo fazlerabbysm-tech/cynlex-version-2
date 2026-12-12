@@ -82,7 +82,7 @@ export default function Footer({ className = "" }: { className?: string }) {
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-12 md:gap-8">
             {/* Brand + tagline + contact info */}
             <div className="col-span-2 md:col-span-5">
-              <p className="text-white/65 text-sm md:text-base max-w-sm leading-relaxed">
+              <p className="text-white/72 text-base md:text-[17px] max-w-md leading-relaxed">
                 Bangladesh&apos;s premier digital marketing agency. We help local businesses grow
                 online with Website Development, Meta Ads, Google Ads, and SEO. Free business
                 growth consultation available.
@@ -90,19 +90,19 @@ export default function Footer({ className = "" }: { className?: string }) {
               <div className="mt-8 md:mt-10 space-y-3">
                 <a
                   href="mailto:info@cynlex.com"
-                  className="flex items-center gap-3 text-white/75 hover:text-[#DB84F9] transition-colors font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase"
+                  className="flex items-center gap-3 text-white/80 hover:text-[#DB84F9] transition-colors font-mono text-xs sm:text-sm tracking-[0.12em] uppercase"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF] shrink-0" />
                   info@cynlex.com
                 </a>
                 <a
                   href="tel:+8801792112950"
-                  className="flex items-center gap-3 text-white/75 hover:text-[#DB84F9] transition-colors font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase"
+                  className="flex items-center gap-3 text-white/80 hover:text-[#DB84F9] transition-colors font-mono text-xs sm:text-sm tracking-[0.12em] uppercase"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF] shrink-0" />
                   +880 1792112950
                 </a>
-                <div className="flex items-start gap-3 text-white/70 font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase">
+                <div className="flex items-start gap-3 text-white/75 font-mono text-xs sm:text-sm tracking-[0.1em] uppercase">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF] shrink-0 mt-1" />
                   <span>
                     House 3, Road No. 5, F-Block,
@@ -120,15 +120,15 @@ export default function Footer({ className = "" }: { className?: string }) {
             {/* Link columns */}
             {footerLinks.map((col) => (
               <div key={col.title} className="md:col-span-2">
-                <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#CA7AFF]/70 mb-4 sm:mb-5">
+                <p className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]/85 mb-4 sm:mb-5">
                   {col.title}
                 </p>
-                <ul className="space-y-2 sm:space-y-3">
+                <ul className="space-y-2.5 sm:space-y-3">
                   {col.items.map((item) => (
                     <li key={item.label}>
                       <a
                         href={item.href}
-                        className="text-sm md:text-base text-white/80 hover:text-[#DB84F9] relative inline-block group transition-colors"
+                        className="text-base text-white/85 hover:text-[#DB84F9] relative inline-block group transition-colors"
                       >
                         {item.label}
                         <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gradient-to-r from-[#A855F7] to-[#DB84F9] transition-all duration-300 group-hover:w-full" />
