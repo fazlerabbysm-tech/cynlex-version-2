@@ -257,7 +257,7 @@ export default function Testimonials() {
           </div>
 
           <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/50">
-            Tap any reel to watch · 9:16 Portrait
+            Tap any reel to watch
           </span>
         </div>
 
