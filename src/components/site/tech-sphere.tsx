@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Move } from "lucide-react";
 
 interface PlatformItem {
   id: string;
@@ -316,25 +315,29 @@ export default function TechSphere() {
 
   useEffect(() => {
     let rafId = 0;
+    let lastTime = performance.now();
 
-    const animate = () => {
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastTime) / 16.667, 2.5); // normalize to 60fps step
+      lastTime = now;
+
       const s = stateRef.current;
       const stage = stageRef.current;
 
-      if (!s.isDragging) {
-        // Apply momentum & ease smoothly back to gentle cruise speed
-        const targetVelY = s.isHovering ? 0.0018 : 0.0052;
-        const targetVelX = s.isHovering ? 0.0004 : 0.001;
-        s.velY += (targetVelY - s.velY) * 0.035;
-        s.velX += (targetVelX - s.velX) * 0.035;
-        s.rotY += s.velY;
-        s.rotX += s.velX;
-      }
+      if (stage && stage.clientWidth > 0) {
+        if (!s.isDragging) {
+          const targetVelY = s.isHovering ? 0.0022 : 0.0048;
+          const targetVelX = s.isHovering ? 0.0005 : 0.001;
+          const ease = 1 - Math.pow(0.965, dt);
+          s.velY += (targetVelY - s.velY) * ease;
+          s.velX += (targetVelX - s.velX) * ease;
+          s.rotY += s.velY * dt;
+          s.rotX += s.velX * dt;
+        }
 
-      if (stage) {
         const size = Math.min(stage.clientWidth, stage.clientHeight);
         const radius = size * 0.42;
-        const perspective = size * 1.6;
+        const perspective = size * 1.65;
 
         const cosY = Math.cos(s.rotY);
         const sinY = Math.sin(s.rotY);
@@ -360,16 +363,15 @@ export default function TechSphere() {
           const x2d = x1 * radius * depth;
           const y2d = y2 * radius * depth;
 
-          // Normalized depth [0 = far back, 1 = front]
+          // Normalized depth [0 = far back, 1 = front] — GPU-only transform + opacity (zero blur jank)
           const norm = (z2 + 1) / 2;
           const scale = 0.56 + norm * 0.62;
-          const opacity = 0.24 + norm * 0.76;
+          const opacity = 0.25 + norm * 0.75;
           const zIndex = Math.round(norm * 100);
 
           el.style.transform = `translate3d(${x2d.toFixed(2)}px, ${y2d.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
           el.style.opacity = opacity.toFixed(3);
           el.style.zIndex = String(zIndex);
-          el.style.filter = norm < 0.35 ? `blur(${((0.35 - norm) * 2.4).toFixed(2)}px)` : "none";
         }
       }
 
@@ -472,27 +474,6 @@ export default function TechSphere() {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Live Hover Pill / Drag-to-Spin Hint */}
-      <div className="mt-2 min-h-[34px] flex items-center justify-center">
-        {hovered ? (
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/45 backdrop-blur-md shadow-[0_0_22px_rgba(168,85,247,0.3)]">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span className="font-display font-semibold text-sm text-[#FFFCFF]">
-              {hovered.name}
-            </span>
-            <span className="text-white/35">·</span>
-            <span className="font-mono text-xs uppercase tracking-wider text-[#CA7AFF]">
-              {hovered.category}
-            </span>
-          </div>
-        ) : (
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#100521]/75 border border-[#CA7AFF]/22 text-xs font-mono tracking-[0.16em] uppercase text-white/60">
-            <Move size={13} className="text-[#CA7AFF]" />
-            <span>Drag to spin 360° · 18+ Growth Platforms</span>
-          </div>
-        )}
       </div>
     </div>
   );

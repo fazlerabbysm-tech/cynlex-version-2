@@ -107,12 +107,12 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: Larger Interactive 3D Spinning Icon Globe */}
+          {/* RIGHT COLUMN: Larger Interactive 3D Spinning Icon Globe (Desktop only) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 xl:col-span-7 flex items-center justify-center lg:justify-end"
+            className="hidden lg:flex lg:col-span-7 xl:col-span-7 items-center justify-end"
           >
             <TechSphere />
           </motion.div>
