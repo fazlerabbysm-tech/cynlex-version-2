@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import {
@@ -32,6 +33,15 @@ const storyChapters = [
 
 export default function CaseStudyDetailPage({ caseStudy }: Props) {
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightboxImg) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxImg(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxImg]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -610,44 +620,48 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
       </section>
 
       {/* ============ LIGHTBOX MODAL FOR FULL-SIZE VISUAL INSPECTION ============ */}
-      <AnimatePresence>
-        {lightboxImg && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxImg(null)}
-            className="fixed inset-0 z-[210] bg-[#04010A]/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full rounded-3xl overflow-hidden violet-glass-card"
-            >
-              <button
-                type="button"
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxImg && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setLightboxImg(null)}
-                aria-label="Close preview"
-                className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-[#04010A]/80 border border-[#CA7AFF]/40 text-white hover:bg-[#CA7AFF] hover:text-[#04010A] flex items-center justify-center transition-colors cursor-pointer"
+                className="fixed inset-0 z-[220] bg-[#04010A]/92 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8"
               >
-                <X size={18} />
-              </button>
-              <img
-                src={lightboxImg.src}
-                alt={lightboxImg.caption}
-                className="w-full max-h-[78vh] object-contain bg-[#04010A]"
-              />
-              <div className="px-6 py-4 bg-[#0D031E] border-t border-[#CA7AFF]/20">
-                <p className="font-display text-sm sm:text-base text-[#FFE3FF]">
-                  {lightboxImg.caption}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.94, opacity: 0 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-w-5xl w-full rounded-3xl overflow-hidden violet-glass-card"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxImg(null)}
+                    aria-label="Close preview"
+                    className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-[#04010A]/85 border border-[#CA7AFF]/45 text-white hover:bg-[#CA7AFF] hover:text-[#04010A] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                  <img
+                    src={lightboxImg.src}
+                    alt={lightboxImg.caption}
+                    className="w-full max-h-[78vh] object-contain bg-[#04010A]"
+                  />
+                  <div className="px-6 py-4 bg-[#0D031E] border-t border-[#CA7AFF]/20">
+                    <p className="font-display text-sm sm:text-base text-[#FFE3FF]">
+                      {lightboxImg.caption}
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

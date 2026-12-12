@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, Star, X, Maximize2 } from "lucide-react";
 
@@ -216,6 +217,20 @@ export default function Testimonials() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [modalReview, setModalReview] = useState<VideoReview | null>(null);
 
+  useEffect(() => {
+    if (!modalReview) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalReview(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modalReview]);
+
   return (
     <section
       id="testimonials"
@@ -263,81 +278,82 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Interactive Full-Height 9:16 Portrait Video Modal */}
-      <AnimatePresence>
-        {modalReview && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setModalReview(null)}
-            className="fixed inset-0 z-[210] bg-[#04010A]/90 backdrop-blur-xl flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative aspect-[9/16] h-[82vh] max-h-[760px] max-w-full rounded-[30px] overflow-hidden violet-glass-card"
-            >
-              <button
-                type="button"
+      {/* Interactive Full-Height 9:16 Portrait Video Modal — portaled to document.body above Navbar */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {modalReview && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setModalReview(null)}
-                aria-label="Close video modal"
-                className="absolute top-4 right-4 z-30 h-10 w-10 rounded-full bg-[#04010A]/80 border border-[#CA7AFF]/45 text-white hover:bg-[#CA7AFF] hover:text-[#04010A] flex items-center justify-center transition-colors cursor-pointer"
+                className="fixed inset-0 z-[220] bg-[#04010A]/92 backdrop-blur-2xl flex items-center justify-center p-5 sm:p-8"
               >
-                <X size={18} />
-              </button>
+                <motion.div
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.92, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative aspect-[9/16] h-[86vh] max-h-[820px] max-w-full rounded-[30px] overflow-hidden violet-glass-card shadow-[0_24px_80px_rgba(0,0,0,0.9),0_0_60px_rgba(168,85,247,0.3)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setModalReview(null)}
+                    aria-label="Close video modal"
+                    className="absolute top-4 right-4 z-30 h-10 w-10 rounded-full bg-[#04010A]/85 border border-[#CA7AFF]/45 text-white hover:bg-[#CA7AFF] hover:text-[#04010A] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
 
-              {modalReview.videoUrl ? (
-                <video
-                  src={modalReview.videoUrl}
-                  poster={modalReview.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full object-cover bg-[#04010A]"
-                />
-              ) : (
-                <div className="relative h-full w-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#170034] to-[#04010A]">
-                  <img
-                    src={modalReview.poster}
-                    alt={modalReview.brand}
-                    className="absolute inset-0 h-full w-full object-cover opacity-30"
-                  />
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div className="h-20 w-20 rounded-full violet-luminous-tile flex items-center justify-center mb-5">
-                      <Play size={28} className="text-[#FFFCFF] ml-1" fill="currentColor" />
+                  {modalReview.videoUrl ? (
+                    <video
+                      src={modalReview.videoUrl}
+                      poster={modalReview.poster}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="h-full w-full object-cover bg-[#04010A]"
+                    />
+                  ) : (
+                    <div className="relative h-full w-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#170034] to-[#04010A]">
+                      <img
+                        src={modalReview.poster}
+                        alt={modalReview.brand}
+                        className="absolute inset-0 h-full w-full object-cover opacity-35"
+                      />
+                      <div className="relative z-10 flex flex-col items-center">
+                        <div className="h-20 w-20 rounded-full violet-luminous-tile flex items-center justify-center mb-5">
+                          <Play size={28} className="text-[#FFFCFF] ml-1" fill="currentColor" />
+                        </div>
+                        <h3 className="font-display font-bold text-2xl text-[#FFFCFF]">
+                          {modalReview.brand}
+                        </h3>
+                        <p className="mt-1 font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
+                          {modalReview.designation}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="font-display font-bold text-2xl text-[#FFFCFF]">
-                      {modalReview.brand}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
-                      {modalReview.designation}
-                    </p>
-                    <p className="mt-4 text-sm text-white/60 max-w-xs">
-                      Client 9:16 portrait video slot ready
-                    </p>
-                  </div>
-                </div>
-              )}
+                  )}
 
-              {/* Bottom Brand & Designation Bar */}
-              {modalReview.videoUrl && (
-                <div className="pointer-events-none absolute bottom-14 left-4 right-4 z-20 p-3.5 rounded-2xl bg-[#090216]/75 backdrop-blur-md border border-[#CA7AFF]/25">
-                  <p className="font-display font-bold text-base text-white">
-                    {modalReview.brand}
-                  </p>
-                  <p className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#CA7AFF]">
-                    {modalReview.designation}
-                  </p>
-                </div>
-              )}
-            </motion.div>
-          </motion.div>
+                  {/* Bottom Brand & Designation Bar */}
+                  {modalReview.videoUrl && (
+                    <div className="pointer-events-none absolute bottom-14 left-4 right-4 z-20 p-3.5 rounded-2xl bg-[#090216]/75 backdrop-blur-md border border-[#CA7AFF]/25">
+                      <p className="font-display font-bold text-base text-white">
+                        {modalReview.brand}
+                      </p>
+                      <p className="text-[11px] font-mono tracking-[0.16em] uppercase text-[#CA7AFF]">
+                        {modalReview.designation}
+                      </p>
+                    </div>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
