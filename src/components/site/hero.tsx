@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Sparkles } from "lucide-react";
 import TechSphere from "@/components/site/tech-sphere";
 
 export default function Hero() {
@@ -23,7 +23,7 @@ export default function Hero() {
           }}
         />
         <div
-          className="absolute top-1/2 right-[-8%] -translate-y-1/2 h-[640px] w-[640px] rounded-full blur-[150px] opacity-45"
+          className="absolute top-1/2 right-[-6%] -translate-y-1/2 h-[680px] w-[680px] rounded-full blur-[150px] opacity-45"
           style={{
             background: "radial-gradient(circle, #A855F7 0%, #572F88 45%, transparent 72%)",
           }}
@@ -38,11 +38,11 @@ export default function Hero() {
         />
       </div>
 
-      {/* Main Split Container */}
+      {/* Main Balanced Split Container */}
       <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* LEFT COLUMN: Editorial Headline + Pitch + Dual CTAs */}
-          <div className="lg:col-span-6 text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          {/* LEFT COLUMN: Clean Headline + Pitch + Dual CTAs */}
+          <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-bold tracking-[-0.035em] leading-[1.0] text-[10vw] sm:text-[7vw] md:text-[5.5vw] lg:text-[4.1rem] xl:text-[4.7rem] text-[#FFFCFF]"
+              className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.8rem] xl:text-[4.4rem] text-[#FFFCFF]"
             >
               Scale across every platform,{" "}
               <span className="violet-text-gradient">not just one.</span>
@@ -67,7 +67,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-xl"
+              className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
             >
               Website Development, Meta Ads, Google Ads, SEO, WordPress, Shopify, and AI Search —
               Cynlex Digital connects every digital touchpoint to turn traffic into measurable
@@ -105,35 +105,14 @@ export default function Hero() {
                 />
               </Link>
             </motion.div>
-
-            {/* Clean Trust Signals */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.38 }}
-              className="mt-10 pt-7 border-t border-[#CA7AFF]/18 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/65"
-            >
-              <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
-                50+ Projects Delivered
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
-                32,000+ Organic Customers Driven
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
-                Mirpur-1, Dhaka Studio
-              </span>
-            </motion.div>
           </div>
 
-          {/* RIGHT COLUMN: Interactive 3D Spinning Icon Globe */}
+          {/* RIGHT COLUMN: Larger Interactive 3D Spinning Icon Globe */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 flex items-center justify-center"
+            className="lg:col-span-7 xl:col-span-7 flex items-center justify-center lg:justify-end"
           >
             <TechSphere />
           </motion.div>

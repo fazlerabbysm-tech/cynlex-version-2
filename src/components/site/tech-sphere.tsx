@@ -333,8 +333,8 @@ export default function TechSphere() {
 
       if (stage) {
         const size = Math.min(stage.clientWidth, stage.clientHeight);
-        const radius = size * 0.39;
-        const perspective = size * 1.65;
+        const radius = size * 0.42;
+        const perspective = size * 1.6;
 
         const cosY = Math.cos(s.rotY);
         const sinY = Math.sin(s.rotY);
@@ -431,7 +431,7 @@ export default function TechSphere() {
           stateRef.current.isHovering = false;
           setHovered(null);
         }}
-        className={`relative w-full max-w-[520px] aspect-square touch-none flex items-center justify-center ${
+        className={`relative w-full max-w-[640px] aspect-square touch-none flex items-center justify-center ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         aria-label="Interactive 3D platform ecosystem globe — drag to spin"
@@ -461,14 +461,14 @@ export default function TechSphere() {
             className="absolute top-1/2 left-1/2 will-change-transform"
           >
             <div
-              className={`h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#FFFCFF] flex items-center justify-center transition-shadow duration-200 border ${
+              className={`h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-shadow duration-200 border ${
                 hovered?.id === platform.id
-                  ? "border-[#CA7AFF] shadow-[0_0_32px_rgba(202,122,255,0.85),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/50"
-                  : "border-white/80 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.25)]"
+                  ? "border-[#CA7AFF] shadow-[0_0_36px_rgba(202,122,255,0.9),0_14px_34px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/55"
+                  : "border-white/85 shadow-[0_12px_32px_rgba(4,1,10,0.6),0_0_24px_rgba(168,85,247,0.28)]"
               }`}
               title={`${platform.name} — ${platform.category}`}
             >
-              {platform.renderIcon()}
+              <div className="scale-110">{platform.renderIcon()}</div>
             </div>
           </div>
         ))}
