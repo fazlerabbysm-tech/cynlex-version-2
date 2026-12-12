@@ -20,7 +20,6 @@ export interface BlogPost {
   coverImage: string;
   author: {
     name: string;
-    role: string;
     initials: string;
   };
   keyTakeaways: string[];
@@ -43,9 +42,8 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 min read",
     coverImage: "/images/service-web-dev.jpg",
     author: {
-      name: "Najmul Hossain",
-      role: "Co-Founder & CEO",
-      initials: "NH",
+      name: "Cynlex Digital",
+      initials: "CD",
     },
     keyTakeaways: [
       "Over 80% of Bangladeshi e-commerce sessions happen on mid-range mobile devices over 4G/mobile data.",
@@ -89,7 +87,7 @@ export const blogPosts: BlogPost[] = [
     ],
     quote: {
       text: "Traffic is rented; conversion architecture is owned. Fix your mobile checkout before scaling your ad budget.",
-      attribution: "Najmul Hossain — Co-Founder & CEO, Cynlex Digital",
+      attribution: "Cynlex Digital",
     },
   },
   {
@@ -103,9 +101,8 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 min read",
     coverImage: "/images/service-seo.jpg",
     author: {
-      name: "Fazle Rabby",
-      role: "Founder",
-      initials: "FR",
+      name: "Cynlex Digital",
+      initials: "CD",
     },
     keyTakeaways: [
       "Paid ads stop the second you pause spend; structured SEO compounds month over month into owned customer acquisition.",
@@ -149,7 +146,7 @@ export const blogPosts: BlogPost[] = [
     ],
     quote: {
       text: "The best time to build your organic search engine was a year ago. The second best time is before your competitors lock in the top spots.",
-      attribution: "Fazle Rabby — Founder, Cynlex Digital",
+      attribution: "Cynlex Digital",
     },
   },
   {
@@ -163,9 +160,8 @@ export const blogPosts: BlogPost[] = [
     readTime: "5 min read",
     coverImage: "/images/service-meta-ads.jpg",
     author: {
-      name: "Fazle Rabby",
-      role: "Founder",
-      initials: "FR",
+      name: "Cynlex Digital",
+      initials: "CD",
     },
     keyTakeaways: [
       "Creative fatigue is the #1 reason profitable Meta campaigns suddenly see rising Cost Per Purchase.",
@@ -209,7 +205,7 @@ export const blogPosts: BlogPost[] = [
     ],
     quote: {
       text: "Great media buying cannot save tired creatives — and great creatives cannot scale without clean conversion tracking.",
-      attribution: "Fazle Rabby — Founder, Cynlex Digital",
+      attribution: "Cynlex Digital",
     },
   },
 ];

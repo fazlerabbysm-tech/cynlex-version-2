@@ -106,18 +106,15 @@ export default function BlogDetailPage({ post }: Props) {
 
           {/* Author & Share Strip */}
           <div className="mt-8 pt-6 border-t border-[#CA7AFF]/18 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="h-11 w-11 rounded-full violet-luminous-tile flex items-center justify-center font-display font-bold text-sm text-[#FFFCFF]">
-                {post.author.initials}
-              </div>
-              <div>
-                <p className="font-display font-bold text-base text-[#FFFCFF]">
-                  {post.author.name}
-                </p>
-                <p className="font-mono text-xs tracking-[0.14em] uppercase text-[#CA7AFF]">
-                  {post.author.role}
-                </p>
-              </div>
+            <div className="flex items-center gap-3">
+              <img
+                src="/favicon.png"
+                alt="Cynlex Digital"
+                className="h-9 w-9 rounded-xl object-contain bg-[#120426] p-1.5 border border-[#CA7AFF]/35"
+              />
+              <p className="font-display font-bold text-base text-[#FFFCFF]">
+                {post.author.name}
+              </p>
             </div>
 
             <button

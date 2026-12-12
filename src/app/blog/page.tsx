@@ -156,15 +156,15 @@ export default function BlogArchivePage() {
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/75 to-transparent z-20" />
 
-                {/* Left Cover Visual */}
-                <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#060110]">
+                {/* Left Cover Visual — compact height so zero empty gap appears */}
+                <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-[#060110]">
                   <img
                     src={featuredPost.coverImage}
                     alt={featuredPost.title}
-                    className="h-full w-full object-cover opacity-85 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                    className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060110]/85 via-transparent to-transparent" />
-                  <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2 z-10">
+                  <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 z-10">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full violet-luminous-tile text-[#FFFCFF]">
                       <Sparkles size={12} />
                       Featured Blog
@@ -176,7 +176,7 @@ export default function BlogArchivePage() {
                 </div>
 
                 {/* Right Editorial Content */}
-                <div className="lg:col-span-6 p-7 sm:p-9 md:p-11 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-7 p-6 sm:p-8 md:p-9 flex flex-col justify-between gap-5">
                   <div>
                     <div className="flex flex-wrap items-center gap-4 text-xs font-mono tracking-[0.14em] uppercase text-white/60">
                       <span className="inline-flex items-center gap-1.5">
@@ -189,15 +189,15 @@ export default function BlogArchivePage() {
                       </span>
                     </div>
 
-                    <h2 className="mt-4 font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors leading-[1.12]">
+                    <h2 className="mt-3 font-display font-bold text-2xl sm:text-3xl md:text-[34px] tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors leading-[1.14]">
                       {featuredPost.title}
                     </h2>
 
-                    <p className="mt-4 text-base sm:text-[17px] text-white/75 leading-relaxed">
+                    <p className="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">
                       {featuredPost.excerpt}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {featuredPost.tags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
@@ -209,19 +209,16 @@ export default function BlogArchivePage() {
                     </div>
                   </div>
 
-                  <div className="pt-5 border-t border-[#CA7AFF]/20 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full violet-luminous-tile flex items-center justify-center font-display font-bold text-xs text-[#FFFCFF]">
-                        {featuredPost.author.initials}
-                      </div>
-                      <div>
-                        <p className="font-display font-semibold text-sm text-[#FFFCFF]">
-                          {featuredPost.author.name}
-                        </p>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#CA7AFF]/85">
-                          {featuredPost.author.role}
-                        </p>
-                      </div>
+                  <div className="pt-4 border-t border-[#CA7AFF]/20 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src="/favicon.png"
+                        alt="Cynlex Digital"
+                        className="h-7 w-7 rounded-lg object-contain bg-[#120426] p-1 border border-[#CA7AFF]/35"
+                      />
+                      <span className="font-display font-semibold text-sm text-[#FFFCFF]">
+                        {featuredPost.author.name}
+                      </span>
                     </div>
 
                     <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-[#FFE3FF] group-hover:text-[#DB84F9] transition-colors">
@@ -340,10 +337,12 @@ export default function BlogArchivePage() {
 
                           <div className="pt-4 border-t border-[#CA7AFF]/18 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="h-8 w-8 rounded-full bg-[#1B0738] border border-[#CA7AFF]/35 flex items-center justify-center font-display font-bold text-[11px] text-[#FFE3FF] shrink-0">
-                                {post.author.initials}
-                              </div>
-                              <span className="text-xs font-mono text-white/75 truncate">
+                              <img
+                                src="/favicon.png"
+                                alt="Cynlex Digital"
+                                className="h-7 w-7 rounded-lg object-contain bg-[#120426] p-1 border border-[#CA7AFF]/35 shrink-0"
+                              />
+                              <span className="text-xs font-mono text-white/80 truncate">
                                 {post.author.name}
                               </span>
                             </div>
