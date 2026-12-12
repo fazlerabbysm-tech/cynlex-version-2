@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { getCaseStudyUrlByPortfolioSlug } from "@/data/portfolio";
 
 type CardVariant = "photo" | "dark" | "violet" | "pearl";
 
@@ -343,6 +344,8 @@ function BentoWorkCard({
     </div>
   );
 
+  const caseStudyUrl = getCaseStudyUrlByPortfolioSlug(card.slug);
+
   if (onClick) {
     return (
       <button
@@ -355,8 +358,16 @@ function BentoWorkCard({
     );
   }
 
+  if (caseStudyUrl) {
+    return (
+      <Link href={caseStudyUrl} className="w-full block">
+        {content}
+      </Link>
+    );
+  }
+
   return (
-    <Link href={`/portfolio/${card.slug}`} className="w-full block">
+    <Link href="/portfolio" className="w-full block">
       {content}
     </Link>
   );

@@ -8,9 +8,10 @@ import {
   ArrowUpRight,
   Layers,
   Sparkles,
+  Lock,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
-import { portfolioDetails } from "@/data/portfolio";
+import { portfolioDetails, getProjectCaseStudyUrl } from "@/data/portfolio";
 
 const filterCategories = [
   { id: "all", label: "All Work" },
@@ -23,15 +24,23 @@ const filterCategories = [
 function matchesCategory(services: string[], catId: string) {
   if (catId === "all") return true;
   const joined = services.join(" ").toLowerCase();
-  if (catId === "web") return joined.includes("web") || joined.includes("wordpress") || joined.includes("e-commerce");
+  if (catId === "web")
+    return joined.includes("web") || joined.includes("wordpress") || joined.includes("e-commerce");
   if (catId === "seo") return joined.includes("seo") || joined.includes("content");
-  if (catId === "meta") return joined.includes("meta") || joined.includes("facebook") || joined.includes("marketing");
-  if (catId === "creative") return joined.includes("graphics") || joined.includes("video") || joined.includes("creative") || joined.includes("social");
+  if (catId === "meta")
+    return joined.includes("meta") || joined.includes("facebook") || joined.includes("marketing");
+  if (catId === "creative")
+    return (
+      joined.includes("graphics") ||
+      joined.includes("video") ||
+      joined.includes("creative") ||
+      joined.includes("social")
+    );
   return true;
 }
 
 const agencyImpact = [
-  { value: "10+", label: "Featured Case Deliveries" },
+  { value: "10+", label: "Featured Deliveries" },
   { value: "8+", label: "Active Client Brands" },
   { value: "32K+", label: "Organic Customers Driven" },
   { value: "40%+", label: "Sales Lift Delivered" },
@@ -46,12 +55,15 @@ export default function PortfolioIndexPage() {
   );
 
   const featuredProject = activeCategory === "all" ? filtered[0] : null;
+  const featuredCaseStudyUrl = featuredProject
+    ? getProjectCaseStudyUrl(featuredProject)
+    : null;
   const gridProjects = activeCategory === "all" ? filtered.slice(1) : filtered;
 
   return (
     <PageShell>
       {/* ============ HERO ============ */}
-      <section className="relative min-h-[58vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32 pb-14 md:pb-20">
+      <section className="relative min-h-[54vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-28 md:pt-32 pb-14 md:pb-20">
         <div className="absolute inset-0 bg-gradient-to-br from-[#04010A] via-[#170034]/90 to-[#7D53C3]/35" />
         <div
           className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full opacity-45 blur-[130px]"
@@ -66,7 +78,7 @@ export default function PortfolioIndexPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1500px] w-full px-5 sm:px-6 md:px-10">
+        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <motion.p
@@ -82,7 +94,7 @@ export default function PortfolioIndexPage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1 }}
-                className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5.2rem] break-words"
+                className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5rem] break-words"
               >
                 Real clients.{" "}
                 <span className="italic font-light violet-text-gradient">
@@ -93,7 +105,7 @@ export default function PortfolioIndexPage() {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="mt-6 text-base md:text-lg text-white/70 leading-relaxed max-w-2xl"
+                className="mt-6 text-base md:text-lg text-white/75 leading-relaxed max-w-2xl"
               >
                 Explore the Bangladeshi brands we actively partner with — from high-converting
                 e-commerce websites and compounding SEO engines to profitable Meta Ads and brand
@@ -116,7 +128,7 @@ export default function PortfolioIndexPage() {
                   <div className="font-display font-bold text-2xl sm:text-3xl violet-text-gradient">
                     {stat.value}
                   </div>
-                  <div className="mt-1 font-mono text-[10px] tracking-[0.15em] uppercase text-white/55">
+                  <div className="mt-1 font-mono text-[11px] tracking-[0.14em] uppercase text-white/60">
                     {stat.label}
                   </div>
                 </div>
@@ -128,13 +140,13 @@ export default function PortfolioIndexPage() {
 
       {/* ============ VISUAL WORK SHOWCASE + INTERACTIVE FILTERS ============ */}
       <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1500px] px-5 sm:px-6 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           {/* Section Header + Category Filter Pills */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-14">
             <div>
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#CA7AFF] flex items-center gap-2">
-                <Layers size={13} />
-                Visual Showcase
+              <span className="font-mono text-xs tracking-[0.25em] uppercase text-[#CA7AFF] flex items-center gap-2">
+                <Layers size={14} />
+                Project Portfolio
               </span>
               <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#FFFCFF]">
                 Selected{" "}
@@ -153,7 +165,7 @@ export default function PortfolioIndexPage() {
                     className={`px-4 py-2 rounded-full text-xs font-mono tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer ${
                       isActive
                         ? "violet-btn-primary"
-                        : "bg-[#0D031E]/80 border border-[#CA7AFF]/25 text-white/65 hover:border-[#CA7AFF] hover:text-white"
+                        : "bg-[#0D031E]/80 border border-[#CA7AFF]/25 text-white/70 hover:border-[#CA7AFF] hover:text-white"
                     }`}
                   >
                     {cat.label}
@@ -163,7 +175,7 @@ export default function PortfolioIndexPage() {
             </div>
           </div>
 
-          {/* Featured Flagship Spotlight Card (when All Work active) */}
+          {/* Featured Flagship Spotlight Card */}
           {featuredProject && (
             <motion.div
               initial={{ opacity: 0, y: 28 }}
@@ -172,10 +184,7 @@ export default function PortfolioIndexPage() {
               transition={{ duration: 0.7 }}
               className="mb-10"
             >
-              <Link
-                href={`/portfolio/${featuredProject.slug}`}
-                className="group relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden violet-glass-card"
-              >
+              <div className="group relative grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden violet-glass-card">
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-20" />
 
                 {/* Left visual */}
@@ -183,31 +192,31 @@ export default function PortfolioIndexPage() {
                   <img
                     src={featuredProject.heroImage}
                     alt={featuredProject.title}
-                    className="h-full w-full object-cover opacity-80 transition-transform duration-1000 ease-out group-hover:scale-105 group-hover:opacity-95"
+                    className="h-full w-full object-cover opacity-85 transition-transform duration-1000 ease-out group-hover:scale-105 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/35 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#0D031E]/30 lg:to-[#0D031E]" />
                   <div className="absolute top-5 left-5 flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] uppercase px-3 py-1.5 rounded-full violet-luminous-tile text-[#FFFCFF]">
-                      <Sparkles size={11} />
-                      Featured Case
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full violet-luminous-tile text-[#FFFCFF]">
+                      <Sparkles size={12} />
+                      Featured Project
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase px-3 py-1.5 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]">
+                    <span className="font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 rounded-full bg-[#04010A]/75 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]">
                       {featuredProject.year}
                     </span>
                   </div>
                 </div>
 
-                {/* Right editorial details */}
+                {/* Right editorial project details */}
                 <div className="lg:col-span-5 p-7 sm:p-9 md:p-10 flex flex-col justify-between bg-gradient-to-b from-[#170034]/40 to-[#06010F]/90">
                   <div>
-                    <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#CA7AFF]">
+                    <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#CA7AFF]">
                       {featuredProject.no} · {featuredProject.industry}
                     </span>
-                    <h3 className="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors">
+                    <h3 className="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#FFFCFF]">
                       {featuredProject.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">
-                      {featuredProject.overviewTitle}. {featuredProject.subtitle}.
+                    <p className="mt-3 text-base text-white/75 leading-relaxed">
+                      {featuredProject.overviewText[0]}
                     </p>
 
                     {/* Services Delivered */}
@@ -215,7 +224,7 @@ export default function PortfolioIndexPage() {
                       {featuredProject.services.map((s) => (
                         <span
                           key={s}
-                          className="text-[11px] font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 text-[#FFE3FF]"
+                          className="text-xs font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 text-[#FFE3FF]"
                         >
                           {s}
                         </span>
@@ -223,7 +232,7 @@ export default function PortfolioIndexPage() {
                     </div>
 
                     {/* Key Metrics */}
-                    <div className="mt-7 grid grid-cols-2 gap-3">
+                    <div className="mt-6 grid grid-cols-2 gap-3">
                       {featuredProject.results.slice(0, 4).map((r) => (
                         <div
                           key={r.label}
@@ -232,7 +241,7 @@ export default function PortfolioIndexPage() {
                           <div className="font-display font-bold text-xl sm:text-2xl violet-text-gradient">
                             {r.value}
                           </div>
-                          <div className="text-[10px] font-mono tracking-[0.15em] uppercase text-white/50 mt-0.5">
+                          <div className="text-[11px] font-mono tracking-[0.14em] uppercase text-white/55 mt-0.5">
                             {r.label}
                           </div>
                         </div>
@@ -240,116 +249,162 @@ export default function PortfolioIndexPage() {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-[#CA7AFF]/20 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono tracking-[0.18em] uppercase text-[#FFE3FF] group-hover:text-[#DB84F9] transition-colors">
-                      Explore Full Project
-                      <ArrowRight size={15} className="transition-transform group-hover:translate-x-1.5" />
-                    </span>
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-                      3 Gallery Views
-                    </span>
+                  {/* Single Action Button — Enabled ONLY when this brand has a Case Study */}
+                  <div className="mt-8 pt-5 border-t border-[#CA7AFF]/20 flex items-center justify-between gap-4">
+                    {featuredCaseStudyUrl ? (
+                      <Link
+                        href={featuredCaseStudyUrl}
+                        className="group/btn inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase violet-btn-primary"
+                      >
+                        <span>Explore Full Project</span>
+                        <ArrowRight
+                          size={15}
+                          className="transition-transform group-hover/btn:translate-x-1"
+                        />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/5 border border-white/15 text-white/35 cursor-not-allowed"
+                      >
+                        <Lock size={14} />
+                        <span>Explore Full Project</span>
+                      </button>
+                    )}
                   </div>
                 </div>
-              </Link>
+              </div>
             </motion.div>
           )}
 
           {/* Main Visual Portfolio Grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          >
             <AnimatePresence mode="popLayout">
-              {gridProjects.map((p, i) => (
-                <motion.div
-                  key={p.slug}
-                  layout
-                  initial={{ opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.45, delay: i * 0.04 }}
-                  className="group flex flex-col rounded-3xl overflow-hidden violet-glass-card"
-                >
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/50 to-transparent z-20" />
+              {gridProjects.map((p, i) => {
+                const caseStudyUrl = getProjectCaseStudyUrl(p);
+                const hasCaseStudy = Boolean(caseStudyUrl);
 
-                  {/* Visual Header */}
-                  <Link
-                    href={`/portfolio/${p.slug}`}
-                    className="relative aspect-[16/11] overflow-hidden bg-[#0A0216] block"
+                return (
+                  <motion.article
+                    key={p.slug}
+                    layout
+                    initial={{ opacity: 0, y: 28 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.45, delay: i * 0.04 }}
+                    className="group flex flex-col rounded-3xl overflow-hidden violet-glass-card"
                   >
-                    <img
-                      src={p.heroImage}
-                      alt={p.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover opacity-75 transition-all duration-700 group-hover:scale-110 group-hover:opacity-95"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#06010F] via-[#170034]/35 to-transparent" />
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/50 to-transparent z-20" />
 
-                    {/* Top Pills */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#FFE3FF] bg-[#170034]/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#CA7AFF]/35">
-                        {p.no} / {String(portfolioDetails.length).padStart(2, "0")}
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.16em] text-white/80 bg-[#04010A]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/25">
-                        {p.year}
-                      </span>
-                    </div>
+                    {/* Visual Header */}
+                    <div className="relative aspect-[16/11] overflow-hidden bg-[#0A0216]">
+                      <img
+                        src={p.heroImage}
+                        alt={p.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-108 group-hover:opacity-95"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#06010F] via-[#170034]/35 to-transparent" />
 
-                    {/* Top Highlight Result Pill */}
-                    {p.results[0] && (
-                      <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-[#CA7AFF]/25 backdrop-blur-md border border-[#FFE3FF]/40 text-[#FFFCFF]">
-                          <Sparkles size={11} className="text-[#FFE3FF]" />
-                          {p.results[0].value} · {p.results[0].label}
+                      {/* Top Pills */}
+                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs tracking-[0.16em] text-[#FFE3FF] bg-[#170034]/85 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
+                          {p.no} / {String(portfolioDetails.length).padStart(2, "0")}
+                        </span>
+                        <span className="font-mono text-xs tracking-[0.14em] text-white/80 bg-[#04010A]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/25">
+                          {p.year}
                         </span>
                       </div>
-                    )}
-                  </Link>
 
-                  {/* Body */}
-                  <div className="p-6 flex flex-col flex-1 justify-between">
-                    <div>
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]/85">
-                        {p.industry}
-                      </span>
-                      <Link href={`/portfolio/${p.slug}`}>
-                        <h3 className="mt-1.5 font-display font-bold text-xl sm:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors">
+                      {/* Top Highlight Result Pill */}
+                      {p.results[0] && (
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#CA7AFF]/25 backdrop-blur-md border border-[#FFE3FF]/40 text-[#FFFCFF]">
+                            <Sparkles size={12} className="text-[#FFE3FF]" />
+                            {p.results[0].value} · {p.results[0].label}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Inline Project Details Body */}
+                    <div className="p-6 flex flex-col flex-1 justify-between">
+                      <div>
+                        <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]/90">
+                          {p.industry}
+                        </span>
+                        <h3 className="mt-1.5 font-display font-bold text-2xl tracking-tight text-[#FFFCFF]">
                           {p.title}
                         </h3>
-                      </Link>
-                      <p className="mt-2 text-sm text-white/65 leading-relaxed">
-                        {p.subtitle}
-                      </p>
+                        <p className="mt-2.5 text-sm sm:text-base text-white/70 leading-relaxed">
+                          {p.overviewTitle}. {p.subtitle}.
+                        </p>
 
-                      {/* Work Scope Chips */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {p.services.map((s) => (
-                          <span
-                            key={s}
-                            className="text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#170034]/75 border border-[#CA7AFF]/20 text-white/80"
+                        {/* Work Scope Chips */}
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {p.services.map((s) => (
+                            <span
+                              key={s}
+                              className="text-[11px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#170034]/75 border border-[#CA7AFF]/20 text-white/85"
+                            >
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Compact 2-Metric Row right on the card */}
+                        {p.results.length > 1 && (
+                          <div className="mt-5 grid grid-cols-2 gap-2.5">
+                            {p.results.slice(0, 2).map((r) => (
+                              <div
+                                key={r.label}
+                                className="p-3 rounded-xl bg-[#04010A]/60 border border-[#CA7AFF]/18"
+                              >
+                                <div className="font-display font-bold text-base text-[#FFE3FF] truncate">
+                                  {r.value}
+                                </div>
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50 truncate mt-0.5">
+                                  {r.label}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Single View Project Button — Links directly to Case Study if available, disabled otherwise */}
+                      <div className="mt-6 pt-4 border-t border-[#CA7AFF]/18 flex items-center justify-between gap-3">
+                        {hasCaseStudy && caseStudyUrl ? (
+                          <Link
+                            href={caseStudyUrl}
+                            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-[#CA7AFF]/18 border border-[#CA7AFF]/45 text-[#FFFCFF] hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_24px_rgba(168,85,247,0.45)] transition-all duration-300"
                           >
-                            {s}
-                          </span>
-                        ))}
+                            <span>View Project</span>
+                            <ArrowRight
+                              size={15}
+                              className="transition-transform group-hover:translate-x-1"
+                            />
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            title="Case study not published yet for this brand"
+                            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase bg-white/5 border border-white/12 text-white/35 cursor-not-allowed"
+                          >
+                            <span>View Project</span>
+                            <Lock size={14} className="opacity-70" />
+                          </button>
+                        )}
                       </div>
                     </div>
-
-                    {/* Action Row */}
-                    <div className="mt-6 pt-4 border-t border-[#CA7AFF]/15 flex items-center justify-between gap-3">
-                      <Link
-                        href={`/portfolio/${p.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.18em] uppercase text-[#CA7AFF] hover:text-[#FFE3FF] transition-colors"
-                      >
-                        <span>View Project</span>
-                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                      </Link>
-                      <Link
-                        href={`/case-studies/${p.caseStudySlug}`}
-                        className="text-[11px] font-mono tracking-[0.14em] uppercase text-white/45 hover:text-[#DB84F9] transition-colors"
-                      >
-                        Case Study ↗
-                      </Link>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.article>
+                );
+              })}
             </AnimatePresence>
           </motion.div>
         </div>
@@ -362,7 +417,7 @@ export default function PortfolioIndexPage() {
           style={{ background: "radial-gradient(ellipse, #CA7AFF 0%, transparent 70%)" }}
         />
         <div className="relative z-10 mx-auto max-w-[850px] px-5 sm:px-6 md:px-10 text-center">
-          <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[#CA7AFF]">
+          <span className="font-mono text-xs tracking-[0.28em] uppercase text-[#CA7AFF]">
             ✦ Next Could Be Your Brand
           </span>
           <motion.h2
@@ -375,7 +430,7 @@ export default function PortfolioIndexPage() {
             Want to be our{" "}
             <span className="italic font-light violet-text-gradient">next success story?</span>
           </motion.h2>
-          <p className="mt-5 text-sm sm:text-base text-white/65 max-w-xl mx-auto">
+          <p className="mt-5 text-base text-white/70 max-w-xl mx-auto">
             Choose one of our transparent growth packages or book a free strategy session to see
             how we&apos;d scale your business.
           </p>
@@ -394,7 +449,7 @@ export default function PortfolioIndexPage() {
             </button>
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase border border-[#CA7AFF]/40 bg-[#170034]/60 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase border border-[#CA7AFF]/40 bg-[#170034]/60 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all"
             >
               Explore Packages
               <ArrowRight size={15} />

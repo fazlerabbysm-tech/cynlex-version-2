@@ -1,3 +1,5 @@
+import { getCaseStudyBySlug } from "@/data/caseStudies";
+
 export interface GalleryImage {
   src: string;
   alt: string;
@@ -24,7 +26,8 @@ export interface PortfolioDetail {
   overviewText: string[];
   gallery: GalleryImage[];
   credits: Credit[];
-  caseStudySlug: string;
+  /** Only set when this exact brand/project has a published Case Study in caseStudies.ts */
+  caseStudySlug?: string;
   results: { label: string; value: string }[];
   ctaTitle: string;
 }
@@ -209,7 +212,6 @@ export const portfolioDetails: PortfolioDetail[] = [
       { role: "Creative Producer", name: "Cynlex Team" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    caseStudySlug: "zyro-fashion",
     results: [
       { label: "ROAS", value: "Profitable" },
       { label: "Channel", value: "Facebook + Instagram" },
@@ -246,7 +248,6 @@ export const portfolioDetails: PortfolioDetail[] = [
       { role: "Creative Lead", name: "Cynlex Team" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    caseStudySlug: "zyro-fashion",
     results: [
       { label: "Target audience", value: "Health-conscious BD women" },
       { label: "Languages", value: "Bengali + English" },
@@ -283,7 +284,6 @@ export const portfolioDetails: PortfolioDetail[] = [
       { role: "Marketing Lead", name: "Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
-    caseStudySlug: "bd71shop",
     results: [
       { label: "Engagement", value: "Monthly retainer" },
       { label: "Services", value: "Maintenance + Marketing" },
@@ -321,7 +321,6 @@ export const portfolioDetails: PortfolioDetail[] = [
       { role: "Designer", name: "Cynlex Team" },
       { role: "SEO Strategist", name: "Cynlex Team" },
     ],
-    caseStudySlug: "bd71-pet-shop",
     results: [
       { label: "Online bookings", value: "Live" },
       { label: "Membership signup", value: "Active" },
@@ -395,7 +394,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       { role: "WordPress Developer", name: "Najmul Hossain" },
       { role: "Designer", name: "Cynlex Team" },
     ],
-    caseStudySlug: "bd71shop",
+    caseStudySlug: "bd71shop-web",
     results: [
       { label: "Built from", value: "100% scratch" },
       { label: "Platform", value: "WordPress + Custom Theme" },
@@ -408,4 +407,21 @@ export const portfolioDetails: PortfolioDetail[] = [
 
 export function getPortfolioBySlug(slug: string): PortfolioDetail | undefined {
   return portfolioDetails.find((p) => p.slug === slug);
+}
+
+/**
+ * Single source of truth connecting Portfolio projects -> Case Study routes.
+ * Returns "/case-studies/<slug>" ONLY if this brand/project has its own
+ * published Case Study in caseStudies.ts; otherwise returns null.
+ */
+export function getProjectCaseStudyUrl(project: PortfolioDetail): string | null {
+  if (!project.caseStudySlug) return null;
+  const cs = getCaseStudyBySlug(project.caseStudySlug);
+  return cs ? `/case-studies/${cs.slug}` : null;
+}
+
+export function getCaseStudyUrlByPortfolioSlug(slug: string): string | null {
+  const project = getPortfolioBySlug(slug);
+  if (!project) return null;
+  return getProjectCaseStudyUrl(project);
 }
