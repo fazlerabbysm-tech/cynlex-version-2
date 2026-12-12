@@ -14,8 +14,7 @@ interface ServiceItem {
   badge: string;
   highlights: string[];
   stagePills: { label: string; dotColor: string }[];
-  visualType: "image" | "meta-logo" | "google-ads-logo";
-  image?: string;
+  visualType: "nextjs-logo" | "meta-logo" | "google-ads-logo" | "gsc-logo";
 }
 
 const services: ServiceItem[] = [
@@ -28,12 +27,11 @@ const services: ServiceItem[] = [
     badge: "Conversion-First · Under 2s Load",
     highlights: ["Next.js & WordPress", "bKash / Nagad Ready", "Mobile-First UI"],
     stagePills: [
-      { label: "Next.js", dotColor: "#CA7AFF" },
+      { label: "Next.js", dotColor: "#FFFFFF" },
       { label: "WordPress", dotColor: "#38BDF8" },
       { label: "bKash / Nagad", dotColor: "#34D399" },
     ],
-    visualType: "image",
-    image: "/images/service-web-dev.jpg",
+    visualType: "nextjs-logo",
   },
   {
     no: "02",
@@ -73,12 +71,11 @@ const services: ServiceItem[] = [
     badge: "53% Organic Traffic · AI Search (GEO)",
     highlights: ["Technical & Local SEO", "Content Clusters", "ChatGPT & AI Citations"],
     stagePills: [
-      { label: "Google SEO", dotColor: "#34D399" },
-      { label: "Local Dhaka", dotColor: "#CA7AFF" },
-      { label: "AI Search (GEO)", dotColor: "#DB84F9" },
+      { label: "Search Console", dotColor: "#4285F4" },
+      { label: "Local Dhaka", dotColor: "#34A853" },
+      { label: "AI Search (GEO)", dotColor: "#CA7AFF" },
     ],
-    visualType: "image",
-    image: "/images/service-seo.jpg",
+    visualType: "gsc-logo",
   },
 ];
 
@@ -92,7 +89,9 @@ function UnifiedServiceStage({ service }: { service: ServiceItem }) {
       ? "radial-gradient(circle, rgba(0, 129, 251, 0.55) 0%, rgba(168, 85, 247, 0.45) 48%, transparent 74%)"
       : service.visualType === "google-ads-logo"
       ? "radial-gradient(circle, rgba(66, 133, 244, 0.5) 0%, rgba(168, 85, 247, 0.45) 50%, transparent 75%)"
-      : "radial-gradient(circle, rgba(202, 122, 255, 0.52) 0%, rgba(125, 83, 195, 0.35) 50%, transparent 75%)";
+      : service.visualType === "gsc-logo"
+      ? "radial-gradient(circle, rgba(52, 168, 83, 0.45) 0%, rgba(66, 133, 244, 0.4) 42%, rgba(168, 85, 247, 0.35) 65%, transparent 80%)"
+      : "radial-gradient(circle, rgba(255, 255, 255, 0.32) 0%, rgba(168, 85, 247, 0.48) 48%, transparent 75%)";
 
   return (
     <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8 pb-24">
@@ -112,7 +111,27 @@ function UnifiedServiceStage({ service }: { service: ServiceItem }) {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 h-40 w-40 sm:h-44 sm:w-44 rounded-[32px] violet-luminous-tile flex items-center justify-center overflow-hidden"
       >
-        {service.visualType === "meta-logo" ? (
+        {service.visualType === "nextjs-logo" ? (
+          /* Official Next.js Icon Mark */
+          <svg viewBox="0 0 180 180" className="w-24 h-24 drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]" fill="none">
+            <defs>
+              <linearGradient id="nextLine1" x1="109" y1="116.5" x2="144.5" y2="160.5" gradientUnits="userSpaceOnUse">
+                <stop stopColor="white" />
+                <stop offset="1" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="nextLine2" x1="121" y1="54" x2="120.8" y2="106.9" gradientUnits="userSpaceOnUse">
+                <stop stopColor="white" />
+                <stop offset="1" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="90" r="84" fill="#090414" stroke="rgba(255,255,255,0.22)" strokeWidth="4" />
+            <path
+              d="M149.5 157.5L69.1 54H54V125.97H66.1V69.4L140 164.85C143.3 162.6 146.5 160.15 149.5 157.5Z"
+              fill="url(#nextLine1)"
+            />
+            <rect x="115" y="54" width="12" height="72" fill="url(#nextLine2)" />
+          </svg>
+        ) : service.visualType === "meta-logo" ? (
           <svg viewBox="0 0 64 42" className="w-24 h-16 drop-shadow-[0_0_20px_rgba(0,129,251,0.55)]" fill="none">
             <defs>
               <linearGradient id="metaStageGrad" x1="2" y1="21" x2="62" y2="21" gradientUnits="userSpaceOnUse">
@@ -142,11 +161,23 @@ function UnifiedServiceStage({ service }: { service: ServiceItem }) {
             <circle cx="15.2" cy="46.4" r="6.8" fill="#34A853" />
           </svg>
         ) : (
-          <img
-            src={service.image}
-            alt={service.title}
-            className="h-full w-full object-cover"
-          />
+          /* Official Google Search Console Icon */
+          <svg viewBox="0 0 64 64" className="w-24 h-24 drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]" fill="none">
+            {/* Search Console analytics card base */}
+            <rect x="6" y="10" width="44" height="36" rx="6" fill="#FFFFFF" fillOpacity="0.95" />
+            <rect x="6" y="10" width="44" height="9" rx="4" fill="#4285F4" />
+            <circle cx="12" cy="14.5" r="1.5" fill="#FFFFFF" />
+            <circle cx="17" cy="14.5" r="1.5" fill="#FFFFFF" />
+            <circle cx="22" cy="14.5" r="1.5" fill="#FFFFFF" />
+            {/* Ascending performance bars */}
+            <rect x="13" y="33" width="5" height="8" rx="1.5" fill="#EA4335" />
+            <rect x="21" y="28" width="5" height="13" rx="1.5" fill="#FBBC04" />
+            <rect x="29" y="24" width="5" height="17" rx="1.5" fill="#34A853" />
+            {/* Iconic Search Console magnifying glass */}
+            <circle cx="43" cy="41" r="10" fill="#170034" stroke="#4285F4" strokeWidth="4" />
+            <path d="M50.5 48.5L58 56" stroke="#34A853" strokeWidth="5" strokeLinecap="round" />
+            <path d="M39 41H47M43 37V45" stroke="#FBBC04" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
         )}
       </motion.div>
 
