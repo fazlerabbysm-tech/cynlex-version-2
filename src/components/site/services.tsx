@@ -13,6 +13,7 @@ interface ServiceItem {
   desc: string;
   badge: string;
   highlights: string[];
+  stagePills: { label: string; dotColor: string }[];
   visualType: "image" | "meta-logo" | "google-ads-logo";
   image?: string;
 }
@@ -26,6 +27,11 @@ const services: ServiceItem[] = [
     desc: "Fast, mobile-first websites engineered for conversion. Built with Next.js & WordPress, optimized for Bangladesh's mobile-first buyers with bKash, Nagad & SSL Commerz.",
     badge: "Conversion-First · Under 2s Load",
     highlights: ["Next.js & WordPress", "bKash / Nagad Ready", "Mobile-First UI"],
+    stagePills: [
+      { label: "Next.js", dotColor: "#CA7AFF" },
+      { label: "WordPress", dotColor: "#38BDF8" },
+      { label: "bKash / Nagad", dotColor: "#34D399" },
+    ],
     visualType: "image",
     image: "/images/service-web-dev.jpg",
   },
@@ -37,6 +43,10 @@ const services: ServiceItem[] = [
     desc: "Facebook & Instagram ad campaigns powered by precision audience targeting, scroll-stopping weekly creatives, and Conversion API (CAPI) tracking that turn ad spend into orders.",
     badge: "Facebook · Instagram · CAPI",
     highlights: ["Weekly Ad Creatives", "Audience & Retargeting", "ROAS Optimization"],
+    stagePills: [
+      { label: "Facebook Ads", dotColor: "#1877F2" },
+      { label: "Instagram Ads", dotColor: "#E1306C" },
+    ],
     visualType: "meta-logo",
   },
   {
@@ -47,6 +57,11 @@ const services: ServiceItem[] = [
     desc: "Search, Display, YouTube, and Performance Max campaigns engineered strictly for revenue — capturing high-intent Bangladeshi buyers at the exact moment they search.",
     badge: "Search · YouTube · Performance Max",
     highlights: ["High-Intent Search", "YouTube & Display", "Conversion Tracking"],
+    stagePills: [
+      { label: "Search", dotColor: "#4285F4" },
+      { label: "Display", dotColor: "#FBBC04" },
+      { label: "Performance Max", dotColor: "#34A853" },
+    ],
     visualType: "google-ads-logo",
   },
   {
@@ -57,6 +72,11 @@ const services: ServiceItem[] = [
     desc: "Technical SEO, high-intent content clusters, local Dhaka SEO, and AI Search Optimization (GEO) that put your brand #1 on Google, ChatGPT, and Perplexity.",
     badge: "53% Organic Traffic · AI Search (GEO)",
     highlights: ["Technical & Local SEO", "Content Clusters", "ChatGPT & AI Citations"],
+    stagePills: [
+      { label: "Google SEO", dotColor: "#34D399" },
+      { label: "Local Dhaka", dotColor: "#CA7AFF" },
+      { label: "AI Search (GEO)", dotColor: "#DB84F9" },
+    ],
     visualType: "image",
     image: "/images/service-seo.jpg",
   },
@@ -66,110 +86,87 @@ interface Props {
   onServiceClick?: (slug: string) => void;
 }
 
-function MetaAdsLogoStage() {
+function UnifiedServiceStage({ service }: { service: ServiceItem }) {
+  const glowBg =
+    service.visualType === "meta-logo"
+      ? "radial-gradient(circle, rgba(0, 129, 251, 0.55) 0%, rgba(168, 85, 247, 0.45) 48%, transparent 74%)"
+      : service.visualType === "google-ads-logo"
+      ? "radial-gradient(circle, rgba(66, 133, 244, 0.5) 0%, rgba(168, 85, 247, 0.45) 50%, transparent 75%)"
+      : "radial-gradient(circle, rgba(202, 122, 255, 0.52) 0%, rgba(125, 83, 195, 0.35) 50%, transparent 75%)";
+
   return (
-    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8">
-      {/* Radiant violet & Meta-blue ambient aura */}
+    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8 pb-24">
+      {/* Radiant ambient aura */}
       <div
         className="pointer-events-none absolute h-72 w-72 rounded-full blur-[90px] opacity-60"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(0, 129, 251, 0.55) 0%, rgba(168, 85, 247, 0.45) 48%, transparent 74%)",
-        }}
+        style={{ background: glowBg }}
       />
       {/* Subtle orbital rings */}
       <div className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#CA7AFF]/20" />
       <div className="pointer-events-none absolute h-88 w-88 rounded-full border border-dashed border-[#CA7AFF]/15" />
 
-      {/* Luminous Frosted Glass Tile housing Official Meta Logo */}
+      {/* Unified Centered Luminous Rounded-Square Glass Tile (identical size for all 4 services) */}
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 h-36 w-36 sm:h-40 sm:w-40 rounded-[32px] violet-luminous-tile flex items-center justify-center"
+        className="relative z-10 h-40 w-40 sm:h-44 sm:w-44 rounded-[32px] violet-luminous-tile flex items-center justify-center overflow-hidden"
       >
-        <svg viewBox="0 0 64 42" className="w-24 h-16 drop-shadow-[0_0_20px_rgba(0,129,251,0.55)]" fill="none">
-          <defs>
-            <linearGradient id="metaStageGrad" x1="2" y1="21" x2="62" y2="21" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0081FB" />
-              <stop offset="48%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#C084FC" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M10.5 34.5C6.2 34.5 3.5 30.8 3.5 25.4C3.5 15.8 9.9 6.5 17.5 6.5C22.4 6.5 26 9.8 30.8 17.4L32 19.3L33.2 17.4C38 9.8 41.6 6.5 46.5 6.5C54.1 6.5 60.5 15.8 60.5 25.4C60.5 30.8 57.8 34.5 53.5 34.5C48.7 34.5 45.6 31.1 41.2 23.8L36.1 15.4C34.2 12.2 33 11 32 11C31 11 29.8 12.2 27.9 15.4L22.8 23.8C18.4 31.1 15.3 34.5 10.5 34.5Z"
-            stroke="url(#metaStageGrad)"
-            strokeWidth="5.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        {service.visualType === "meta-logo" ? (
+          <svg viewBox="0 0 64 42" className="w-24 h-16 drop-shadow-[0_0_20px_rgba(0,129,251,0.55)]" fill="none">
+            <defs>
+              <linearGradient id="metaStageGrad" x1="2" y1="21" x2="62" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#0081FB" />
+                <stop offset="48%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#C084FC" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M10.5 34.5C6.2 34.5 3.5 30.8 3.5 25.4C3.5 15.8 9.9 6.5 17.5 6.5C22.4 6.5 26 9.8 30.8 17.4L32 19.3L33.2 17.4C38 9.8 41.6 6.5 46.5 6.5C54.1 6.5 60.5 15.8 60.5 25.4C60.5 30.8 57.8 34.5 53.5 34.5C48.7 34.5 45.6 31.1 41.2 23.8L36.1 15.4C34.2 12.2 33 11 32 11C31 11 29.8 12.2 27.9 15.4L22.8 23.8C18.4 31.1 15.3 34.5 10.5 34.5Z"
+              stroke="url(#metaStageGrad)"
+              strokeWidth="5.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ) : service.visualType === "google-ads-logo" ? (
+          <svg viewBox="0 0 64 64" className="w-24 h-24 drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]" fill="none">
+            <path
+              d="M24.2 10.6L8.8 43.4C7.2 46.8 8.6 50.8 12 52.4C15.4 54 19.4 52.6 21 49.2L36.4 16.4C38 13 36.6 9 33.2 7.4C29.8 5.8 25.8 7.2 24.2 10.6Z"
+              fill="#FBBC04"
+            />
+            <path
+              d="M39.8 10.6L55.2 43.4C56.8 46.8 55.4 50.8 52 52.4C48.6 54 44.6 52.6 43 49.2L27.6 16.4C26 13 27.4 9 30.8 7.4C34.2 5.8 38.2 7.2 39.8 10.6Z"
+              fill="#4285F4"
+            />
+            <circle cx="15.2" cy="46.4" r="6.8" fill="#34A853" />
+          </svg>
+        ) : (
+          <img
+            src={service.image}
+            alt={service.title}
+            className="h-full w-full object-cover"
           />
-        </svg>
+        )}
       </motion.div>
 
-      {/* Sub-label + Facebook & Instagram channel pills */}
-      <div className="relative z-10 mt-6 flex items-center gap-3">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
-          <span className="h-2 w-2 rounded-full bg-[#1877F2] shadow-[0_0_8px_#1877F2]" />
-          Facebook Ads
-        </span>
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
-          <span className="h-2 w-2 rounded-full bg-[#E1306C] shadow-[0_0_8px_#E1306C]" />
-          Instagram Ads
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function GoogleAdsLogoStage() {
-  return (
-    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8">
-      {/* Radiant violet & Google Ads ambient glow */}
-      <div
-        className="pointer-events-none absolute h-72 w-72 rounded-full blur-[90px] opacity-55"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(66, 133, 244, 0.5) 0%, rgba(168, 85, 247, 0.45) 50%, transparent 75%)",
-        }}
-      />
-      {/* Subtle orbital rings */}
-      <div className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#CA7AFF]/20" />
-      <div className="pointer-events-none absolute h-88 w-88 rounded-full border border-dashed border-[#CA7AFF]/15" />
-
-      {/* Luminous Frosted Glass Tile housing Official Google Ads Logo */}
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 h-36 w-36 sm:h-40 sm:w-40 rounded-[32px] violet-luminous-tile flex items-center justify-center"
-      >
-        <svg viewBox="0 0 64 64" className="w-24 h-24 drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]" fill="none">
-          <path
-            d="M24.2 10.6L8.8 43.4C7.2 46.8 8.6 50.8 12 52.4C15.4 54 19.4 52.6 21 49.2L36.4 16.4C38 13 36.6 9 33.2 7.4C29.8 5.8 25.8 7.2 24.2 10.6Z"
-            fill="#FBBC04"
-          />
-          <path
-            d="M39.8 10.6L55.2 43.4C56.8 46.8 55.4 50.8 52 52.4C48.6 54 44.6 52.6 43 49.2L27.6 16.4C26 13 27.4 9 30.8 7.4C34.2 5.8 38.2 7.2 39.8 10.6Z"
-            fill="#4285F4"
-          />
-          <circle cx="15.2" cy="46.4" r="6.8" fill="#34A853" />
-        </svg>
-      </motion.div>
-
-      {/* Channel pills */}
+      {/* Channel / Feature Pills */}
       <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
-          <span className="h-2 w-2 rounded-full bg-[#4285F4]" />
-          Search
-        </span>
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
-          <span className="h-2 w-2 rounded-full bg-[#FBBC04]" />
-          Display
-        </span>
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white">
-          <span className="h-2 w-2 rounded-full bg-[#34A853]" />
-          Performance Max
-        </span>
+        {service.stagePills.map((pill) => (
+          <span
+            key={pill.label}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white"
+          >
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{
+                backgroundColor: pill.dotColor,
+                boxShadow: `0 0 8px ${pill.dotColor}`,
+              }}
+            />
+            {pill.label}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -337,20 +334,7 @@ export default function Services({ onServiceClick }: Props) {
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="relative h-full w-full"
                 >
-                  {activeService.visualType === "meta-logo" ? (
-                    <MetaAdsLogoStage />
-                  ) : activeService.visualType === "google-ads-logo" ? (
-                    <GoogleAdsLogoStage />
-                  ) : (
-                    <div className="relative h-full w-full bg-[#06010F]">
-                      <img
-                        src={activeService.image}
-                        alt={activeService.title}
-                        className="h-full w-full object-cover opacity-90"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#04010A]/30 to-transparent" />
-                    </div>
-                  )}
+                  <UnifiedServiceStage service={activeService} />
 
                   {/* Top-left Index + Top-right Status Badge */}
                   <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2 z-20">
