@@ -36,30 +36,24 @@ const services = [
 ];
 
 interface Props {
-  /**
-   * If provided, clicking a card calls this with the slug
-   * (legacy modal flow). If omitted, cards link to /services/<slug>
-   * (static URL flow).
-   */
   onServiceClick?: (slug: string) => void;
 }
 
 export default function Services({ onServiceClick }: Props) {
-  // Duplicate the list so the marquee loops seamlessly
   const loop = [...services, ...services];
 
   return (
     <section
       id="services"
-      className="relative bg-[#0A1424] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden border-t border-[rgba(46, 196, 182, 0.15)]"
+      className="relative violet-section-dark text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
     >
       {/* Header */}
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mb-8 sm:mb-10 md:mb-12">
         <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50">
+          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/80">
             ( 04 ) — Capabilities
           </span>
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50 hidden sm:block">
+          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/45 hidden sm:block">
             Click a service to explore · Auto-rotating
           </span>
         </div>
@@ -69,11 +63,11 @@ export default function Services({ onServiceClick }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-bold tracking-[-0.02em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
+          className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
         >
           What can we
           <br />
-          <span className="font-light italic">help you with?</span>
+          <span className="font-light italic violet-text-gradient">help you with?</span>
         </motion.h2>
       </div>
 
@@ -105,7 +99,6 @@ function ServiceCard({
 }) {
   const padTotal = String(total).padStart(2, "0");
 
-  // If no callback, render as a Next.js Link to the static page
   if (!onClick) {
     return (
       <Link
@@ -117,7 +110,6 @@ function ServiceCard({
     );
   }
 
-  // Legacy modal flow
   return (
     <article
       className="group relative shrink-0 w-[78vw] sm:w-[360px] md:w-[400px] mx-2 sm:mx-3 md:mx-4 cursor-pointer"
@@ -136,41 +128,41 @@ function ServiceCardContent({
   padTotal: string;
 }) {
   return (
-    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A1424] rounded-2xl border border-[rgba(46, 196, 182, 0.15)] backdrop-blur-sm transition-all duration-500 group-hover:border-[#2EC4B6]/50 group-hover:shadow-[0_0_40px_rgba(199,31,66,0.15)]">
-      {/* Top-edge glass highlight */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2EC4B6]/30 to-transparent z-20" />
+    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A0216] rounded-2xl border border-[#CA7AFF]/25 backdrop-blur-md transition-all duration-500 group-hover:border-[#DB84F9]/65 group-hover:shadow-[0_0_50px_rgba(168,85,247,0.32)]">
+      {/* Top-edge specular rim highlight */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent z-20" />
 
       {/* Image */}
       <img
         src={service.image}
         alt={service.title}
         loading="eager"
-        className="h-full w-full object-cover opacity-70 transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:opacity-90"
+        className="h-full w-full object-cover opacity-65 transition-all duration-[1.2s] ease-out group-hover:scale-110 group-hover:opacity-85"
         onError={(e) => {
           (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
         }}
       />
 
-      {/* Glass overlay — semi-transparent dark with blur */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1424] via-[#0A1424]/60 to-[#0A1424]/20 backdrop-blur-[2px]" />
+      {/* Deep obsidian-violet glass overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/65 to-[#04010A]/25 backdrop-blur-[1.5px]" />
 
-      {/* Teal glow on hover (radial) */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#2EC4B6]/10 to-transparent" />
+      {/* Luminous lavender hover bloom */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#A855F7]/25 via-[#CA7AFF]/10 to-transparent" />
 
       {/* Number badge */}
       <div className="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex items-center justify-between z-10">
-        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#2EC4B6] bg-[#0A1424]/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-[rgba(46, 196, 182, 0.15)]">
+        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#FFE3FF] bg-[#170034]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
           {service.no} / {padTotal}
         </span>
-        <span className="h-2 w-2 rounded-full bg-[#2EC4B6] group-hover:scale-150 transition-transform duration-300 shadow-[0_0_10px_rgba(199,31,66,0.6)]" />
+        <span className="h-2 w-2 rounded-full bg-[#DB84F9] group-hover:scale-150 transition-transform duration-300 shadow-[0_0_12px_rgba(219,132,249,0.9)]" />
       </div>
 
       {/* Title + Explore */}
       <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7 text-white z-10">
-        <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl tracking-tight leading-[1.05] group-hover:text-[#2EC4B6] transition-colors duration-300">
+        <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl tracking-tight leading-[1.05] group-hover:text-[#DB84F9] transition-colors duration-300">
           {service.title}
         </h3>
-        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/50 group-hover:text-[#2EC4B6] transition-colors duration-300">
+        <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/55 group-hover:text-[#FFE3FF] transition-colors duration-300">
           <span>Explore</span>
           <ArrowRight
             size={12}

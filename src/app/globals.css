@@ -6,9 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-sans);
-  --font-mono: 'Courier New', monospace;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,72 +45,76 @@
 }
 
 :root {
-  /* Cynlex Digital — dark navy + teal accent (cynlex.com brand) */
-  --radius: 0.25rem;
-  /* Main gradient: deep navy → lighter navy */
-  --kd-bg-start: #0A1424;
-  --kd-bg-mid1: #152238;
-  --kd-bg-mid2: #1F3047;
-  --kd-bg-end: #0F0E47;
-  --kd-gradient: linear-gradient(135deg, #0A1424 0%, #152238 35%, #1F3047 70%, #0F0E47 100%);
-  --kd-accent: #2EC4B6;
-  --kd-accent-light: #5DD8CB;
-  --kd-accent-dark: #1A8C81;
-  --kd-card: #152238;
-  --kd-card-2: #1F3047;
-  --kd-border: rgba(46, 196, 182, 0.15);
-  --background: #0A1424;
-  --foreground: #E8E0D0;
-  --card: #152238;
-  --card-foreground: #E8E0D0;
-  --popover: #152238;
-  --popover-foreground: #E8E0D0;
-  --primary: #2EC4B6;
-  --primary-foreground: #0A1424;
-  --secondary: #1F3047;
-  --secondary-foreground: #E8E0D0;
-  --muted: #1F3047;
-  --muted-foreground: #8686AC;
-  --accent: #2EC4B6;
-  --accent-foreground: #0A1424;
-  --destructive: #ff4444;
-  --border: rgba(46, 196, 182, 0.15);
-  --input: rgba(46, 196, 182, 0.2);
-  --ring: #2EC4B6;
-  --chart-1: #2EC4B6;
-  --chart-2: #505081;
-  --chart-3: #8686AC;
-  --chart-4: #152238;
-  --chart-5: #272757;
-  --sidebar: #0A1424;
-  --sidebar-foreground: #E8E0D0;
-  --sidebar-primary: #2EC4B6;
-  --sidebar-primary-foreground: #0A1424;
-  --sidebar-accent: #152238;
-  --sidebar-accent-foreground: #E8E0D0;
-  --sidebar-border: rgba(46, 196, 182, 0.15);
-  --sidebar-ring: #2EC4B6;
+  /* Cynlex Digital — Obsidian Void + Luminous Ultraviolet & Lavender Bloom */
+  --radius: 0.75rem;
+  --kd-bg-start: #04010A;
+  --kd-bg-mid1: #0D031E;
+  --kd-bg-mid2: #170034;
+  --kd-bg-end: #05010C;
+  --kd-gradient: radial-gradient(ellipse 65% 45% at 8% 0%, rgba(202, 122, 255, 0.24) 0%, rgba(125, 83, 195, 0.12) 38%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 92% 100%, rgba(219, 132, 249, 0.22) 0%, rgba(87, 47, 136, 0.14) 40%, transparent 72%),
+    linear-gradient(160deg, #04010A 0%, #0B021A 48%, #170034 82%, #04010A 100%);
+  --kd-accent: #A855F7;
+  --kd-accent-light: #CA7AFF;
+  --kd-accent-orchid: #DB84F9;
+  --kd-accent-dark: #7D53C3;
+  --kd-rim: #FFE3FF;
+  --kd-card: #0D031E;
+  --kd-card-2: #170034;
+  --kd-border: rgba(202, 122, 255, 0.18);
+
+  --background: #04010A;
+  --foreground: #FFFCFF;
+  --card: #0D031E;
+  --card-foreground: #FFFCFF;
+  --popover: #0D031E;
+  --popover-foreground: #FFFCFF;
+  --primary: #A855F7;
+  --primary-foreground: #FFFCFF;
+  --secondary: #170034;
+  --secondary-foreground: #F3EBFF;
+  --muted: #170034;
+  --muted-foreground: #A695C4;
+  --accent: #CA7AFF;
+  --accent-foreground: #04010A;
+  --destructive: #ff4d6d;
+  --border: rgba(202, 122, 255, 0.18);
+  --input: rgba(202, 122, 255, 0.24);
+  --ring: #CA7AFF;
+  --chart-1: #CA7AFF;
+  --chart-2: #A855F7;
+  --chart-3: #7D53C3;
+  --chart-4: #572F88;
+  --chart-5: #DB84F9;
+  --sidebar: #04010A;
+  --sidebar-foreground: #FFFCFF;
+  --sidebar-primary: #A855F7;
+  --sidebar-primary-foreground: #FFFCFF;
+  --sidebar-accent: #170034;
+  --sidebar-accent-foreground: #FFFCFF;
+  --sidebar-border: rgba(202, 122, 255, 0.18);
+  --sidebar-ring: #CA7AFF;
 }
 
 .dark {
-  --background: #0A1424;
-  --foreground: #E8E0D0;
-  --card: #152238;
-  --card-foreground: #E8E0D0;
-  --popover: #152238;
-  --popover-foreground: #E8E0D0;
-  --primary: #2EC4B6;
-  --primary-foreground: #0A1424;
-  --secondary: #1F3047;
-  --secondary-foreground: #E8E0D0;
-  --muted: #1F3047;
-  --muted-foreground: #8686AC;
-  --accent: #2EC4B6;
-  --accent-foreground: #0A1424;
-  --destructive: #ff4444;
-  --border: rgba(46, 196, 182, 0.15);
-  --input: rgba(46, 196, 182, 0.2);
-  --ring: #2EC4B6;
+  --background: #04010A;
+  --foreground: #FFFCFF;
+  --card: #0D031E;
+  --card-foreground: #FFFCFF;
+  --popover: #0D031E;
+  --popover-foreground: #FFFCFF;
+  --primary: #A855F7;
+  --primary-foreground: #FFFCFF;
+  --secondary: #170034;
+  --secondary-foreground: #F3EBFF;
+  --muted: #170034;
+  --muted-foreground: #A695C4;
+  --accent: #CA7AFF;
+  --accent-foreground: #04010A;
+  --destructive: #ff4d6d;
+  --border: rgba(202, 122, 255, 0.18);
+  --input: rgba(202, 122, 255, 0.24);
+  --ring: #CA7AFF;
 }
 
 @layer base {
@@ -119,11 +123,112 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: #04010A;
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #04010A;
     font-feature-settings: "ss01", "ss02", "cv01", "cv03";
+    overflow-x: hidden;
   }
+}
+
+/* ============== AMBIENT VIOLET AURORA & LUMINOUS GLASS ============== */
+.violet-canvas {
+  background-color: #04010A;
+  background-image:
+    radial-gradient(ellipse 58% 42% at 6% 4%, rgba(202, 122, 255, 0.22) 0%, rgba(125, 83, 195, 0.11) 36%, transparent 70%),
+    radial-gradient(ellipse 52% 40% at 94% 96%, rgba(219, 132, 249, 0.20) 0%, rgba(87, 47, 136, 0.12) 38%, transparent 72%),
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(23, 0, 52, 0.52) 0%, #04010A 78%);
+  background-attachment: fixed;
+}
+
+.violet-section-dark {
+  background:
+    radial-gradient(ellipse 55% 60% at 8% 0%, rgba(168, 85, 247, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 55% at 92% 100%, rgba(219, 132, 249, 0.12) 0%, transparent 65%),
+    #04010A;
+}
+
+.violet-section-deep {
+  background:
+    radial-gradient(ellipse 65% 65% at 50% 50%, rgba(125, 83, 195, 0.24) 0%, rgba(23, 0, 52, 0.72) 52%, #06010F 100%);
+}
+
+.violet-glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(125, 83, 195, 0.14) 0%,
+    rgba(23, 0, 52, 0.56) 52%,
+    rgba(6, 1, 15, 0.86) 100%
+  );
+  border: 1px solid rgba(202, 122, 255, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 227, 255, 0.18),
+    0 12px 40px rgba(4, 1, 10, 0.65);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s ease, background 0.45s ease;
+}
+
+.violet-glass-card:hover {
+  border-color: rgba(219, 132, 249, 0.52);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 227, 255, 0.36),
+    0 0 42px rgba(168, 85, 247, 0.26),
+    0 18px 48px rgba(4, 1, 10, 0.75);
+}
+
+.violet-luminous-tile {
+  background: linear-gradient(
+    135deg,
+    rgba(219, 132, 249, 0.26) 0%,
+    rgba(168, 85, 247, 0.18) 50%,
+    rgba(87, 47, 136, 0.28) 100%
+  );
+  border: 1.5px solid rgba(255, 227, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 36px rgba(168, 85, 247, 0.52),
+    0 0 72px rgba(125, 83, 195, 0.32),
+    inset 0 1px 2px rgba(255, 252, 255, 0.55);
+}
+
+.violet-text-gradient {
+  background: linear-gradient(110deg, #FFFCFF 0%, #E7B8FF 45%, #CA7AFF 78%, #A855F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.violet-btn-primary {
+  background: linear-gradient(135deg, #8B3DFF 0%, #A855F7 52%, #CA7AFF 100%);
+  color: #FFFCFF;
+  border: 1px solid rgba(255, 227, 255, 0.38);
+  box-shadow:
+    0 0 28px rgba(168, 85, 247, 0.42),
+    inset 0 1px 0 rgba(255, 252, 255, 0.35);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.violet-btn-primary:hover {
+  background: rgba(168, 85, 247, 0.18);
+  color: #FFE3FF;
+  border-color: rgba(219, 132, 249, 0.72);
+  box-shadow:
+    0 0 42px rgba(202, 122, 255, 0.48),
+    inset 0 1px 1px rgba(255, 227, 255, 0.45);
+}
+
+@keyframes violet-pulse-slow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+.animate-violet-bloom {
+  animation: violet-pulse-slow 9s ease-in-out infinite;
 }
 
 /* ============== MARQUEE ANIMATIONS ============== */
@@ -201,7 +306,7 @@
   scrollbar-width: none;
 }
 
-/* Subtle film grain texture for monochrome aesthetic */
+/* Subtle film grain texture */
 .grain {
   position: relative;
 }
@@ -211,8 +316,8 @@
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
+  opacity: 0.45;
+  mix-blend-mode: soft-light;
 }
 
 /* Hide native details marker */
@@ -223,53 +328,51 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* ============== KATELLA DIGITAL — CENTRAL DESIGN SYSTEM ============== */
+/* ============== CYNLEX DIGITAL — CENTRAL DESIGN SYSTEM ============== */
 
-/* Base backgrounds */
-.kd-bg { background-color: #0a0a0a; }
-.kd-bg-card { background-color: #111111; }
-.kd-bg-card2 { background-color: #161616; }
+.kd-bg { background-color: #04010A; }
+.kd-bg-card { background-color: #0D031E; }
+.kd-bg-card2 { background-color: #170034; }
 
-/* Borders */
-.kd-border { border-color: #2a2a2a; }
-.kd-border-teal { border-color: #2EC4B6; }
+.kd-border { border-color: rgba(202, 122, 255, 0.18); }
+.kd-border-teal { border-color: #CA7AFF; }
 
-/* Teal accent text */
-.kd-teal { color: #2EC4B6; }
-.kd-teal-bg { background-color: #2EC4B6; }
+.kd-teal { color: #CA7AFF; }
+.kd-teal-bg { background-color: #A855F7; }
 
-/* Glassy card — dark glassmorphism with teal hover glow */
+/* Glassy card — dark obsidian violet glassmorphism with luminous hover glow */
 .kd-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(145deg, rgba(125, 83, 195, 0.12), rgba(13, 3, 30, 0.72));
+  border: 1px solid rgba(202, 122, 255, 0.2);
   border-radius: 16px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s ease;
   position: relative;
   overflow: hidden;
 }
 .kd-card::before {
   content: "";
   position: absolute;
-  inset-x: 0;
+  left: 0;
+  right: 0;
   top: 0;
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(199,31,66,0.3), transparent);
+  background: linear-gradient(to right, transparent, rgba(255, 227, 255, 0.45), transparent);
   z-index: 1;
 }
 .kd-card:hover {
-  border-color: rgba(199,31,66,0.5);
-  box-shadow: 0 0 40px rgba(199,31,66,0.12);
+  border-color: rgba(219, 132, 249, 0.55);
+  box-shadow: 0 0 42px rgba(168, 85, 247, 0.28);
   transform: translateY(-4px);
 }
 
-/* Eyebrow label — • SECTION NAME */
+/* Eyebrow label */
 .kd-eyebrow {
   font-size: 11px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: #2EC4B6;
+  color: #CA7AFF;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -280,64 +383,69 @@ details > summary::-webkit-details-marker {
   font-size: 14px;
 }
 
-/* Two-tone heading — white + teal accent word */
+/* Two-tone heading */
 .kd-heading {
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: #FFFCFF;
 }
 .kd-heading-accent {
-  color: #2EC4B6;
+  color: #CA7AFF;
 }
 .kd-heading-light {
   font-weight: 300;
   font-style: italic;
-  color: #2EC4B6;
+  color: #CA7AFF;
 }
 
-/* Primary CTA button — teal pill */
+/* Primary CTA button */
 .kd-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #2EC4B6;
-  color: #0a0a0a;
+  background: linear-gradient(135deg, #8B3DFF 0%, #A855F7 55%, #CA7AFF 100%);
+  color: #FFFCFF;
   padding: 10px 24px;
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  border: 1px solid #2EC4B6;
+  border: 1px solid rgba(255, 227, 255, 0.35);
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.4);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 .kd-btn-primary:hover {
-  background: transparent;
-  color: #2EC4B6;
+  background: rgba(168, 85, 247, 0.16);
+  color: #FFE3FF;
+  border-color: #DB84F9;
+  box-shadow: 0 0 38px rgba(202, 122, 255, 0.5);
 }
 
-/* Secondary CTA button — dark outlined */
+/* Secondary CTA button */
 .kd-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  color: #ffffff;
+  background: rgba(23, 0, 52, 0.45);
+  color: #FFFCFF;
   padding: 10px 24px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  border: 1px solid #2a2a2a;
+  border: 1px solid rgba(202, 122, 255, 0.25);
+  backdrop-filter: blur(12px);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 .kd-btn-secondary:hover {
-  border-color: #2EC4B6;
-  color: #2EC4B6;
+  border-color: #CA7AFF;
+  color: #FFE3FF;
+  box-shadow: 0 0 26px rgba(168, 85, 247, 0.28);
 }
 
 /* Section spacing */
@@ -361,17 +469,16 @@ details > summary::-webkit-details-marker {
 
 /* Body text */
 .kd-body {
-  color: rgba(255,255,255,0.6);
+  color: rgba(240, 232, 255, 0.68);
   line-height: 1.7;
   font-size: 15px;
 }
 @media (min-width: 768px) { .kd-body { font-size: 16px; } }
 
-/* Muted text */
-.kd-muted { color: rgba(255,255,255,0.4); }
-.kd-muted2 { color: rgba(255,255,255,0.6); }
+.kd-muted { color: rgba(210, 194, 240, 0.45); }
+.kd-muted2 { color: rgba(240, 232, 255, 0.68); }
 
-/* Staircase offset for process steps */
+/* Staircase offset */
 .kd-stair-1 { margin-left: 0; }
 .kd-stair-2 { margin-left: 0; }
 .kd-stair-3 { margin-left: 0; }
@@ -402,27 +509,27 @@ details > summary::-webkit-details-marker {
 .kd-particle {
   position: absolute;
   width: 2px;
-  background: #2EC4B6;
+  background: #CA7AFF;
   border-radius: 999px;
   animation: kd-particle-fall linear infinite;
-  box-shadow: 0 0 6px rgba(199,31,66,0.6);
+  box-shadow: 0 0 8px rgba(202, 122, 255, 0.7);
 }
 
 /* Glow effect */
 .kd-glow {
-  box-shadow: 0 0 40px rgba(199,31,66,0.12);
+  box-shadow: 0 0 42px rgba(168, 85, 247, 0.25);
 }
 
-/* Radial teal glow */
+/* Radial violet glow */
 .kd-radial-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(199,31,66,0.08), transparent 60%);
+  background: radial-gradient(circle at 50% 50%, rgba(202, 122, 255, 0.16), rgba(87, 47, 136, 0.08) 38%, transparent 65%);
   pointer-events: none;
 }
 
-/* Scrollbar styling for dark theme */
+/* Scrollbar styling for obsidian violet theme */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #2EC4B6; }
+::-webkit-scrollbar-track { background: #04010A; }
+::-webkit-scrollbar-thumb { background: #2D1252; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #CA7AFF; }

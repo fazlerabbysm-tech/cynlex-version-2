@@ -48,7 +48,8 @@ export default function CursorGlow() {
       el.style.cssText = `
         position: fixed; top: 0; left: 0;
         width: 4px; height: 4px; border-radius: 50%;
-        background: #2EC4B6; pointer-events: none;
+        background: #CA7AFF; pointer-events: none;
+        box-shadow: 0 0 6px rgba(202,122,255,0.75);
         opacity: 0; will-change: transform, opacity;
         z-index: 54;
       `;
@@ -142,9 +143,10 @@ export default function CursorGlow() {
       {/* Soft glow — lags behind cursor */}
       <div
         ref={glowRef}
-        className="fixed top-0 left-0 w-[100px] h-[100px] rounded-full pointer-events-none z-[55]"
+        className="fixed top-0 left-0 w-[120px] h-[120px] rounded-full pointer-events-none z-[55]"
         style={{
-          background: "radial-gradient(circle, rgba(199,31,66,0.5) 0%, rgba(199,31,66,0) 70%)",
+          background:
+            "radial-gradient(circle, rgba(202,122,255,0.55) 0%, rgba(125,83,195,0.25) 45%, rgba(168,85,247,0) 72%)",
           willChange: "transform, filter, opacity",
         }}
         aria-hidden="true"
@@ -154,7 +156,8 @@ export default function CursorGlow() {
         ref={ringRef}
         className="fixed top-0 left-0 w-9 h-9 rounded-full pointer-events-none z-[56]"
         style={{
-          border: "1.5px solid #2EC4B6",
+          border: "1.5px solid rgba(219,132,249,0.75)",
+          boxShadow: "0 0 12px rgba(168,85,247,0.35)",
           willChange: "transform, opacity",
         }}
         aria-hidden="true"
@@ -164,8 +167,8 @@ export default function CursorGlow() {
         ref={dotRef}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[57]"
         style={{
-          background: "#2EC4B6",
-          boxShadow: "0 0 6px rgba(199,31,66,0.8)",
+          background: "#FFE3FF",
+          boxShadow: "0 0 10px rgba(202,122,255,0.95)",
           willChange: "transform",
         }}
         aria-hidden="true"

@@ -80,9 +80,9 @@ export default function ParticleRain() {
       if (!particles.length) initParticles();
     };
 
-    // Color palette — teal/cyan
+    // Color palette — electric violet to luminous lavender
     const palette = Array.from({ length: 12 }, (_, i) =>
-      `hsla(${345 + i * 3}, ${85 - i * 2}%, ${50 + i * 4}%, ${0.3 + i * 0.058})`
+      `hsla(${268 + i * 2.5}, ${88 - i * 1.5}%, ${56 + i * 3}%, ${0.32 + i * 0.055})`
     );
 
     const frame = () => {
@@ -90,7 +90,7 @@ export default function ParticleRain() {
 
       // Motion trail
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(6,0,0,0.18)";
+      ctx.fillStyle = "rgba(4,1,10,0.2)";
       ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
 
@@ -159,7 +159,7 @@ export default function ParticleRain() {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(199, 31, 66, ${opacity})`;
+            ctx.strokeStyle = `rgba(202, 122, 255, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

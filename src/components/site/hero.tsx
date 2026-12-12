@@ -26,7 +26,6 @@ export default function Hero() {
 
   const next = useCallback(() => setIndex((i) => (i + 1) % slides.length), []);
 
-  // Preload all slide images on mount
   useEffect(() => {
     slides.forEach((s, i) => {
       const img = new Image();
@@ -45,7 +44,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative h-[100svh] min-h-[600px] sm:min-h-[640px] w-full overflow-hidden bg-black text-white"
+      className="relative h-[100svh] min-h-[600px] sm:min-h-[640px] w-full overflow-hidden bg-[#04010A] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -63,10 +62,10 @@ export default function Hero() {
           className="absolute inset-0"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
             style={{
               backgroundImage: `url(${slides[index].image})`,
-              backgroundColor: "#0A1424",
+              backgroundColor: "#04010A",
             }}
           />
         </motion.div>
@@ -74,11 +73,23 @@ export default function Hero() {
 
       {/* Loading skeleton while first image loads */}
       {!loaded[0] && (
-        <div className="absolute inset-0 bg-neutral-900 animate-pulse" />
+        <div className="absolute inset-0 bg-[#0B021A] animate-pulse" />
       )}
 
-      {/* Subtle dark gradient — keeps text readable without overpowering the image */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1424] via-[#0A1424]/40 to-transparent" />
+      {/* Atmospheric obsidian + violet/lavender light bloom overlays */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/55 to-[#04010A]/45" />
+      <div
+        className="pointer-events-none absolute -top-28 -left-24 h-[520px] w-[520px] rounded-full blur-[130px] opacity-55"
+        style={{
+          background: "radial-gradient(circle, #CA7CF4 0%, #7D53C3 42%, transparent 72%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-24 -right-24 h-[520px] w-[520px] rounded-full blur-[130px] opacity-45"
+        style={{
+          background: "radial-gradient(circle, #DB84F9 0%, #572F88 45%, transparent 72%)",
+        }}
+      />
 
       {/* ===== Slide indicators (right side, vertical) ===== */}
       <div className="absolute right-4 sm:right-6 md:right-10 top-1/2 -translate-y-1/2 z-20 hidden sm:flex flex-col gap-4">
@@ -87,23 +98,23 @@ export default function Hero() {
             key={i}
             onClick={() => setIndex(i)}
             aria-label={`Slide ${i + 1}`}
-            className="group flex items-center gap-3"
+            className="group flex items-center gap-3 cursor-pointer"
           >
             <span
               className={`text-xs font-mono tabular-nums transition-opacity ${
-                i === index ? "opacity-100" : "opacity-40 group-hover:opacity-80"
+                i === index ? "opacity-100 text-[#FFE3FF]" : "opacity-40 group-hover:opacity-80"
               }`}
             >
               0{i + 1}
             </span>
-            <span className="relative h-px w-10 bg-white/30 overflow-hidden">
+            <span className="relative h-px w-10 bg-white/25 overflow-hidden">
               {i === index && (
                 <motion.span
                   key={index + "-bar"}
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: SLIDE_DURATION / 1000, ease: "linear" }}
-                  className="absolute inset-0 bg-[#2EC4B6] origin-left"
+                  className="absolute inset-0 bg-gradient-to-r from-[#A855F7] to-[#DB84F9] origin-left shadow-[0_0_12px_#CA7AFF]"
                 />
               )}
             </span>
@@ -111,7 +122,7 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* ===== Minimal text — bottom aligned, image gets the focus ===== */}
+      {/* ===== Minimal text — bottom aligned ===== */}
       <div className="relative z-10 h-full mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 flex flex-col justify-end pb-20 sm:pb-24 md:pb-28 pt-28 sm:pt-32 md:pt-36">
         <AnimatePresence mode="wait">
           <motion.div
@@ -123,14 +134,18 @@ export default function Hero() {
             className="max-w-3xl"
           >
             {/* Minimal kicker */}
-            <p className="font-mono text-[10px] sm:text-xs md:text-sm tracking-[0.25em] uppercase text-[#2EC4B6] mb-3 sm:mb-4">
+            <p className="font-mono text-[10px] sm:text-xs md:text-sm tracking-[0.25em] uppercase text-[#CA7AFF] mb-3 sm:mb-4 flex items-center gap-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DB84F9] shadow-[0_0_12px_#DB84F9]" />
               {slides[index].kicker}
             </p>
 
             {/* Minimal title — 2 lines */}
-            <h1 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-[11vw] sm:text-[9vw] md:text-[6vw] lg:text-[5.5rem] xl:text-[6.5rem] break-words">
+            <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.94] text-[11vw] sm:text-[9vw] md:text-[6vw] lg:text-[5.5rem] xl:text-[6.5rem] break-words drop-shadow-[0_4px_30px_rgba(4,1,10,0.65)]">
               {slides[index].title.split("\n").map((line, i) => (
-                <span key={i} className="block">
+                <span
+                  key={i}
+                  className={i === 1 ? "block violet-text-gradient" : "block text-[#FFFCFF]"}
+                >
                   {line}
                 </span>
               ))}
@@ -147,20 +162,20 @@ export default function Hero() {
         >
           <a
             href="#services"
-            className="group inline-flex items-center gap-2 sm:gap-3 bg-[#2EC4B6] text-white pl-5 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
+            className="group inline-flex items-center gap-2 sm:gap-3 pl-5 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full violet-btn-primary"
           >
-            <span className="text-xs sm:text-sm font-medium tracking-wide uppercase">
+            <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase">
               Get Started
             </span>
-            <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-white transition-colors duration-300">
-              <ArrowUpRight size={16} strokeWidth={2} className="sm:hidden" />
-              <ArrowUpRight size={18} strokeWidth={2} className="hidden sm:block" />
+            <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors duration-300 shadow-[0_0_18px_rgba(255,227,255,0.4)]">
+              <ArrowUpRight size={16} strokeWidth={2.2} className="sm:hidden" />
+              <ArrowUpRight size={18} strokeWidth={2.2} className="hidden sm:block" />
             </span>
           </a>
 
           {/* Slide counter */}
           <div className="flex items-baseline gap-2 font-mono text-sm tabular-nums text-white/80">
-            <span className="text-2xl md:text-4xl font-display font-light">
+            <span className="text-2xl md:text-4xl font-display font-light text-[#FFE3FF]">
               0{index + 1}
             </span>
             <span className="text-white/40">/ 0{slides.length}</span>
@@ -176,7 +191,7 @@ export default function Hero() {
         <motion.span
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="h-6 sm:h-8 w-px bg-white/40"
+          className="h-6 sm:h-8 w-px bg-gradient-to-b from-[#CA7AFF] to-transparent"
         />
       </div>
     </section>

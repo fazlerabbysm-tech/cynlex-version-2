@@ -39,18 +39,18 @@ export default function ServiceDetailPage({ service }: Props) {
   return (
     <div className="clear-both">
       {/* ============ HERO ============ */}
-      <section className="relative min-h-[70vh] flex items-end overflow-hidden bg-[#0A1424] text-white pt-24 md:pt-28">
+      <section className="relative min-h-[70vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-24 md:pt-28">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: `url(${service.problemImage})`,
-            backgroundColor: "#0A1424",
+            backgroundColor: "#04010A",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1424] via-black/30 to-[#0A1424]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-black/30 to-[#04010A]/60" />
 
         <div className="relative z-10 mx-auto max-w-[1200px] w-full px-6 md:px-10 py-16 md:py-24">
-          <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[#2EC4B6] mb-6">
+          <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[#CA7AFF] mb-6">
             {service.no} — {service.name}
           </p>
           <h1 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-[10vw] md:text-[6vw] lg:text-[5vw] break-words max-w-4xl">
@@ -68,7 +68,7 @@ export default function ServiceDetailPage({ service }: Props) {
             {service.bestFor.map((b) => (
               <span
                 key={b}
-                className="text-xs md:text-sm px-3 py-1 rounded-full border border-[#2EC4B6]/40 text-white/80"
+                className="text-xs md:text-sm px-3 py-1 rounded-full border border-[#CA7AFF]/40 text-white/80"
               >
                 {b}
               </span>
@@ -79,16 +79,16 @@ export default function ServiceDetailPage({ service }: Props) {
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
+              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary"
             >
               <span className="text-sm font-medium tracking-wide uppercase">Get a quote</span>
-              <span className="h-10 w-10 rounded-full bg-black text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors duration-300">
+              <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors duration-300">
                 <ArrowUpRight size={18} strokeWidth={2} />
               </span>
             </Link>
             <Link
               href="#work-modal"
-              className="group inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-white/80 hover:text-[#2EC4B6] border-b border-[#2EC4B6]/40 hover:border-[#2EC4B6] pb-1 transition-all"
+              className="group inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-white/80 hover:text-[#CA7AFF] border-b border-[#CA7AFF]/40 hover:border-[#CA7AFF] pb-1 transition-all"
             >
               See examples
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -97,7 +97,7 @@ export default function ServiceDetailPage({ service }: Props) {
 
           <p className="mt-8 text-sm text-white/60">
             {service.notSureText} —{" "}
-            <Link href="/#contact" className="underline underline-offset-4 hover:text-[#2EC4B6]">
+            <Link href="/#contact" className="underline underline-offset-4 hover:text-[#CA7AFF]">
               talk to us
             </Link>
           </p>
@@ -105,11 +105,11 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ PROBLEM ============ */}
-      <section className="bg-[#152238] py-16 md:py-24 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section className="bg-[#0D031E] py-16 md:py-24 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
                 The problem
               </span>
               <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl text-white">
@@ -118,29 +118,29 @@ export default function ServiceDetailPage({ service }: Props) {
               <ul className="mt-8 space-y-4">
                 {service.problemPoints.map((p, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2EC4B6]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#CA7AFF]" />
                     <span className="text-base md:text-lg text-white/70 leading-relaxed">{p}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#1F3047]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#170034]">
               <img
                 src={service.problemImage}
                 alt={service.problemTitle}
                 className="h-full w-full object-cover"
                 loading="eager"
               />
-              <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(46, 196, 182, 0.15)]" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(202, 122, 255, 0.22)]" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ============ WHAT'S INCLUDED ============ */}
-      <section className="bg-[#0A1424] text-white py-16 md:py-24">
+      <section className="bg-[#04010A] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             {service.includedTitle}
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-12">
@@ -149,7 +149,7 @@ export default function ServiceDetailPage({ service }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
             {service.subServices.map((s, i) => (
               <div key={i} className="group cursor-pointer">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#1F3047] mb-5">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#170034] mb-5">
                   <img
                     src={s.image}
                     alt={s.title}
@@ -157,7 +157,7 @@ export default function ServiceDetailPage({ service }: Props) {
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <span className="absolute top-4 left-4 font-mono text-xs tracking-[0.2em] text-[#2EC4B6]">
+                  <span className="absolute top-4 left-4 font-mono text-xs tracking-[0.2em] text-[#CA7AFF]">
                     0{i + 1}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export default function ServiceDetailPage({ service }: Props) {
                 <p className="mt-2 text-sm md:text-base text-white/60 leading-relaxed">{s.desc}</p>
                 <Link
                   href="/#contact"
-                  className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 hover:text-[#2EC4B6] transition-colors"
+                  className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 hover:text-[#CA7AFF] transition-colors"
                 >
                   Learn more
                   <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
@@ -177,11 +177,11 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ PROCESS ============ */}
-      <section className="bg-[#152238] py-16 md:py-24 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section className="bg-[#0D031E] py-16 md:py-24 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             <div>
-              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
                 {service.processTitle}
               </span>
               <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10 text-white">
@@ -191,7 +191,7 @@ export default function ServiceDetailPage({ service }: Props) {
                 {service.processSteps.map((p, i) => (
                   <div
                     key={i}
-                    className={`flex gap-5 p-5 md:p-6 border border-[rgba(46, 196, 182, 0.15)] rounded-lg bg-[#0A1424] hover:border-[#2EC4B6] transition-colors ${
+                    className={`flex gap-5 p-5 md:p-6 border border-[#CA7AFF]/20 rounded-lg bg-[#04010A] hover:border-[#CA7AFF] transition-colors ${
                       i === 0
                         ? "md:ml-0"
                         : i === 1
@@ -201,7 +201,7 @@ export default function ServiceDetailPage({ service }: Props) {
                         : "md:ml-36"
                     }`}
                   >
-                    <span className="font-display font-light text-4xl md:text-5xl leading-none tracking-tighter text-[#2EC4B6]/50 shrink-0">
+                    <span className="font-display font-light text-4xl md:text-5xl leading-none tracking-tighter text-[#CA7AFF]/50 shrink-0">
                       {p.step}
                     </span>
                     <div className="flex-1">
@@ -220,29 +220,29 @@ export default function ServiceDetailPage({ service }: Props) {
               </div>
               <Link
                 href="/#contact"
-                className="mt-8 inline-flex items-center gap-3 bg-[#2EC4B6] text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
+                className="mt-8 inline-flex items-center gap-3 bg-[#CA7AFF] text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase hover:bg-transparent hover:text-[#CA7AFF] border border-[#CA7AFF] transition-colors duration-300"
               >
                 <Calendar size={16} />
                 Book a discovery call
               </Link>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#1F3047]">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#170034]">
               <img
                 src={service.processImage}
                 alt="Process"
                 className="h-full w-full object-cover"
                 loading="eager"
               />
-              <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(46, 196, 182, 0.15)]" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(202, 122, 255, 0.22)]" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ============ RELATED WORK ============ */}
-      <section id="work-modal" className="bg-[#0A1424] text-white py-16 md:py-24 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section id="work-modal" className="bg-[#04010A] text-white py-16 md:py-24 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             Related work
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-12">
@@ -255,18 +255,18 @@ export default function ServiceDetailPage({ service }: Props) {
                 href={`/portfolio/${caseStudySlug}`}
                 className="group cursor-pointer block"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#1F3047] mb-4">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#170034] mb-4">
                   <img
                     src={w.image}
                     alt={w.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="eager"
                   />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(46, 196, 182, 0.15)]" />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-[rgba(202, 122, 255, 0.22)]" />
                 </div>
                 <h3 className="font-display font-bold text-lg md:text-xl tracking-tight">{w.title}</h3>
                 <p className="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">{w.cat}</p>
-                <span className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 hover:text-[#2EC4B6] border-b border-[#2EC4B6]/40 hover:border-[#2EC4B6] pb-0.5 transition-all">
+                <span className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 hover:text-[#CA7AFF] border-b border-[#CA7AFF]/40 hover:border-[#CA7AFF] pb-0.5 transition-all">
                   View project
                   <ArrowRight size={12} />
                 </span>
@@ -275,7 +275,7 @@ export default function ServiceDetailPage({ service }: Props) {
           </div>
           <p className="mt-8 text-sm text-white/50">
             See all {service.name.toLowerCase()} work —{" "}
-            <Link href="/#work" className="underline underline-offset-4 hover:text-[#2EC4B6]">
+            <Link href="/#work" className="underline underline-offset-4 hover:text-[#CA7AFF]">
               view full archive
             </Link>
           </p>
@@ -283,10 +283,10 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ CASE STUDY + TESTIMONIAL ============ */}
-      <section className="bg-[#152238] text-white py-16 md:py-24">
+      <section className="bg-[#0D031E] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <Link href={`/case-studies/${caseStudySlug}`} className="block relative aspect-[4/3] overflow-hidden bg-[#1F3047] group">
+            <Link href={`/case-studies/${caseStudySlug}`} className="block relative aspect-[4/3] overflow-hidden bg-[#170034] group">
               <img
                 src={service.caseStudyImage}
                 alt="Case study"
@@ -295,10 +295,10 @@ export default function ServiceDetailPage({ service }: Props) {
               />
             </Link>
             <div>
-              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+              <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
                 Case study
               </span>
-              <div className="mt-4 font-display font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight leading-none text-[#2EC4B6]">
+              <div className="mt-4 font-display font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight leading-none text-[#CA7AFF]">
                 {service.caseStudyMetric}
               </div>
               <blockquote className="mt-8 text-lg md:text-xl lg:text-2xl text-white/80 leading-relaxed font-display font-light italic">
@@ -309,7 +309,7 @@ export default function ServiceDetailPage({ service }: Props) {
               </p>
               <Link
                 href={`/case-studies/${caseStudySlug}`}
-                className="mt-8 inline-flex items-center gap-3 border border-[#2EC4B6]/40 hover:bg-[#2EC4B6] hover:text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase transition-colors duration-300"
+                className="mt-8 inline-flex items-center gap-3 border border-[#CA7AFF]/40 hover:bg-[#CA7AFF] hover:text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase transition-colors duration-300"
               >
                 Read the full case study
                 <ArrowRight size={16} />
@@ -320,19 +320,19 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ FAQ ============ */}
-      <section className="bg-[#0A1424] py-16 md:py-24 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section className="bg-[#04010A] py-16 md:py-24 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1000px] px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             {service.faqTitle}
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10 text-white">
             Questions, answered
           </h2>
-          <div className="border-t border-[rgba(46, 196, 182, 0.15)]">
+          <div className="border-t border-[#CA7AFF]/20">
             {service.faqs.map((f, i) => {
               const isOpen = openFaq === i;
               return (
-                <div key={i} className="border-b border-[rgba(46, 196, 182, 0.15)]">
+                <div key={i} className="border-b border-[#CA7AFF]/20">
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
                     className="w-full py-5 md:py-6 flex items-center gap-5 text-left group"
@@ -343,8 +343,8 @@ export default function ServiceDetailPage({ service }: Props) {
                       {f.q}
                     </span>
                     <span
-                      className={`shrink-0 h-8 w-8 md:h-9 md:w-9 rounded-full border border-[#2EC4B6]/40 flex items-center justify-center transition-all duration-300 ${
-                        isOpen ? "bg-[#2EC4B6] text-black rotate-45" : ""
+                      className={`shrink-0 h-8 w-8 md:h-9 md:w-9 rounded-full border border-[#CA7AFF]/40 flex items-center justify-center transition-all duration-300 ${
+                        isOpen ? "bg-[#CA7AFF] text-black rotate-45" : ""
                       }`}
                     >
                       <Plus size={14} strokeWidth={2} />
@@ -371,7 +371,7 @@ export default function ServiceDetailPage({ service }: Props) {
           </div>
           <p className="mt-8 text-sm text-white/60">
             Still have questions?{" "}
-            <Link href="/#contact" className="underline underline-offset-4 hover:text-[#2EC4B6] font-medium">
+            <Link href="/#contact" className="underline underline-offset-4 hover:text-[#CA7AFF] font-medium">
               Ask us directly
             </Link>
           </p>
@@ -379,9 +379,9 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ RELATED SERVICES ============ */}
-      <section className="bg-[#152238] text-white py-16 md:py-24">
+      <section className="bg-[#0D031E] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             Related services
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10">
@@ -392,12 +392,12 @@ export default function ServiceDetailPage({ service }: Props) {
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className="group text-left p-6 md:p-8 border border-[rgba(46, 196, 182, 0.15)] hover:border-[#2EC4B6] hover:bg-[#2EC4B6]/5 transition-all duration-300 rounded-lg"
+                className="group text-left p-6 md:p-8 border border-[#CA7AFF]/20 hover:border-[#CA7AFF] hover:bg-[#CA7AFF]/5 transition-all duration-300 rounded-lg"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6]">{s.no}</span>
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">{s.no}</span>
                 <h3 className="mt-3 font-display font-bold text-xl md:text-2xl tracking-tight">{s.name}</h3>
                 <p className="mt-2 text-sm text-white/60">Explore {s.name}</p>
-                <ArrowRight size={20} className="mt-4 transition-transform group-hover:translate-x-2 text-[#2EC4B6]" />
+                <ArrowRight size={20} className="mt-4 transition-transform group-hover:translate-x-2 text-[#CA7AFF]" />
               </Link>
             ))}
           </div>
@@ -405,7 +405,7 @@ export default function ServiceDetailPage({ service }: Props) {
       </section>
 
       {/* ============ FINAL CTA ============ */}
-      <section id="contact-page" className="bg-[#0A1424] py-16 md:py-24 border-t border-[rgba(46, 196, 182, 0.15)]">
+      <section id="contact-page" className="bg-[#04010A] py-16 md:py-24 border-t border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[800px] px-6 md:px-10 text-center">
           <h2 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl text-white">
             Ready to start?
@@ -416,16 +416,16 @@ export default function ServiceDetailPage({ service }: Props) {
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
+              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary"
             >
               <span className="text-sm font-medium tracking-wide uppercase">Book a call</span>
-              <span className="h-10 w-10 rounded-full bg-black text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors">
+              <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
                 <Calendar size={16} />
               </span>
             </Link>
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 border border-[#2EC4B6]/40 px-6 py-2.5 rounded-full text-sm font-medium tracking-wide uppercase hover:bg-[#2EC4B6] hover:text-black transition-colors duration-300"
+              className="group inline-flex items-center gap-3 border border-[#CA7AFF]/40 px-6 py-2.5 rounded-full text-sm font-medium tracking-wide uppercase hover:bg-[#CA7AFF] hover:text-black transition-colors duration-300"
             >
               Send your brief
               <ArrowUpRight size={16} />

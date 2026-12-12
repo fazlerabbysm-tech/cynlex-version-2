@@ -37,15 +37,15 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative bg-[#0A1424] text-white py-20 sm:py-24 md:py-36 border-t border-[rgba(46, 196, 182, 0.15)]"
+      className="relative violet-section-dark text-white py-20 sm:py-24 md:py-36 border-t border-[#CA7AFF]/20"
     >
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10">
         {/* Header */}
         <div className="flex items-center justify-between mb-10 sm:mb-12 md:mb-20">
-          <span className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50">
-            ( 06 ) — Questions
+          <span className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/80">
+            ( 07 ) — Questions
           </span>
-          <span className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50 hidden sm:block">
+          <span className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/45 hidden sm:block">
             Still curious? Write to us.
           </span>
         </div>
@@ -58,35 +58,37 @@ export default function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-bold tracking-[-0.02em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[5.5vw] lg:sticky lg:top-28 break-words"
+              className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[5.5vw] lg:sticky lg:top-28 break-words"
             >
               Frequent
               <br />
-              <span className="font-light italic">questions.</span>
+              <span className="font-light italic violet-text-gradient">questions.</span>
             </motion.h2>
           </div>
 
           {/* Right: accordion */}
           <div className="lg:col-span-7">
-            <div className="border-t border-[rgba(46, 196, 182, 0.15)]">
+            <div className="border-t border-[#CA7AFF]/20">
               {faqs.map((f, i) => {
                 const isOpen = open === i;
                 return (
-                  <div key={i} className="border-b border-[rgba(46, 196, 182, 0.15)]">
+                  <div key={i} className="border-b border-[#CA7AFF]/20">
                     <button
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="w-full py-5 sm:py-6 md:py-7 flex items-center gap-3 sm:gap-5 md:gap-6 text-left group"
+                      className="w-full py-5 sm:py-6 md:py-7 flex items-center gap-3 sm:gap-5 md:gap-6 text-left group cursor-pointer"
                       aria-expanded={isOpen}
                     >
-                      <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-white/40 tabular-nums shrink-0">
+                      <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#CA7AFF]/70 tabular-nums shrink-0">
                         0{i + 1}
                       </span>
-                      <span className="flex-1 font-display font-medium text-base sm:text-lg md:text-2xl tracking-tight group-hover:translate-x-1 transition-transform duration-300">
+                      <span className="flex-1 font-display font-semibold text-base sm:text-lg md:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] group-hover:translate-x-1 transition-all duration-300">
                         {f.q}
                       </span>
                       <span
-                        className={`shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full border border-[rgba(46, 196, 182, 0.15)] flex items-center justify-center transition-all duration-300 ${
-                          isOpen ? "bg-[#2EC4B6] text-white rotate-45" : ""
+                        className={`shrink-0 h-8 w-8 sm:h-9 sm:w-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                          isOpen
+                            ? "bg-gradient-to-br from-[#8B3DFF] to-[#CA7AFF] border-[#FFE3FF]/50 text-white rotate-45 shadow-[0_0_22px_rgba(168,85,247,0.65)]"
+                            : "border-[#CA7AFF]/30 text-white/75 group-hover:border-[#CA7AFF]"
                         }`}
                       >
                         <Plus size={14} strokeWidth={2} className="sm:hidden" />
@@ -114,21 +116,21 @@ export default function FAQ() {
               })}
             </div>
 
-            {/* Contact nudge — inverted (teal accent on dark section) */}
-            <div className="mt-10 sm:mt-12 md:mt-16 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6 md:p-8 bg-[#2EC4B6] text-white">
+            {/* Contact nudge — luminous violet glass highlight banner */}
+            <div className="mt-10 sm:mt-12 md:mt-16 flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6 md:p-8 rounded-2xl violet-luminous-tile text-white">
               <div>
-                <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-white/70">
+                <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#FFE3FF]/80">
                   Didn&apos;t find it?
                 </p>
-                <p className="mt-2 font-display text-lg sm:text-xl md:text-2xl tracking-tight">
+                <p className="mt-2 font-display font-bold text-lg sm:text-xl md:text-2xl tracking-tight text-[#FFFCFF]">
                   Write to us directly.
                 </p>
               </div>
               <a
-                href="mailto:info@katella.digital"
-                className="inline-flex items-center gap-2 border border-black/40 hover:bg-black hover:text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide uppercase transition-colors duration-300"
+                href="mailto:info@cynlex.com"
+                className="inline-flex items-center gap-2 bg-[#04010A]/70 border border-[#FFE3FF]/40 hover:bg-[#FFFCFF] hover:text-[#04010A] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 backdrop-blur-md"
               >
-                info@katella.digital →
+                info@cynlex.com →
               </a>
             </div>
           </div>

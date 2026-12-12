@@ -24,18 +24,18 @@ export default function PortfolioDetailPage({ project }: Props) {
   return (
     <div>
       {/* ============ HERO ============ */}
-      <section className="relative min-h-[80vh] flex items-end overflow-hidden bg-[#0A1424] text-white pt-20 md:pt-24">
+      <section className="relative min-h-[80vh] flex items-end overflow-hidden bg-[#04010A] text-white pt-20 md:pt-24">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: `url(${project.heroImage})`,
-            backgroundColor: "#0A1424",
+            backgroundColor: "#04010A",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1424] via-black/30 to-[#0A1424]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-black/30 to-[#04010A]/60" />
 
         <div className="relative z-10 mx-auto max-w-[1200px] w-full px-5 sm:px-6 md:px-10 py-16 md:py-24">
-          <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[#2EC4B6] mb-6">
+          <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-[#CA7AFF] mb-6">
             {project.no} — Portfolio
           </p>
           <h1 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-[10vw] md:text-[6vw] lg:text-[5vw] break-words">
@@ -48,10 +48,10 @@ export default function PortfolioDetailPage({ project }: Props) {
           <div className="mt-8 sticky bottom-4 z-20 md:relative md:bottom-auto md:z-auto">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300 shadow-lg md:shadow-none"
+              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary shadow-lg md:shadow-none"
             >
               <span className="text-sm font-medium tracking-wide uppercase">Start a similar project</span>
-              <span className="h-10 w-10 rounded-full bg-black text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors duration-300">
+              <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors duration-300">
                 <ArrowUpRight size={18} strokeWidth={2} />
               </span>
             </Link>
@@ -60,29 +60,29 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ PROJECT SNAPSHOT ============ */}
-      <section className="bg-[#152238] py-12 md:py-16 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section className="bg-[#0D031E] py-12 md:py-16 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#2EC4B6] mb-2">Client</p>
+              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#CA7AFF] mb-2">Client</p>
               <p className="font-display font-bold text-lg md:text-xl text-white">{project.client}</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#2EC4B6] mb-2">Industry</p>
+              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#CA7AFF] mb-2">Industry</p>
               <p className="font-display font-bold text-lg md:text-xl text-white">{project.industry}</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#2EC4B6] mb-2">Year</p>
+              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#CA7AFF] mb-2">Year</p>
               <p className="font-display font-bold text-lg md:text-xl text-white">{project.year}</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#2EC4B6] mb-2">Services</p>
+              <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#CA7AFF] mb-2">Services</p>
               <div className="flex flex-col gap-1">
                 {project.services.map((s) => (
                   <Link
                     key={s}
                     href={`/services/${project.serviceSlug}`}
-                    className="text-left text-sm md:text-base text-white/70 hover:text-[#2EC4B6] underline underline-offset-2 decoration-[#2EC4B6]/30 hover:decoration-[#2EC4B6] transition-colors"
+                    className="text-left text-sm md:text-base text-white/70 hover:text-[#CA7AFF] underline underline-offset-2 decoration-[#CA7AFF]/30 hover:decoration-[#CA7AFF] transition-colors"
                   >
                     {s}
                   </Link>
@@ -94,7 +94,7 @@ export default function PortfolioDetailPage({ project }: Props) {
             {" "}
             <Link
               href={`/services/${project.serviceSlug}`}
-              className="underline underline-offset-4 hover:text-[#2EC4B6] font-medium"
+              className="underline underline-offset-4 hover:text-[#CA7AFF] font-medium"
             >
               Explore {project.services[0]} →
             </Link>
@@ -103,9 +103,9 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ OVERVIEW ============ */}
-      <section className="bg-[#0A1424] text-white py-16 md:py-24">
+      <section className="bg-[#04010A] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[800px] px-5 sm:px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">Overview</span>
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">Overview</span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[1.05] text-3xl md:text-5xl lg:text-6xl mb-8">
             {project.overviewTitle}
           </h2>
@@ -118,9 +118,9 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ VISUAL GALLERY ============ */}
-      <section className="bg-[#152238] py-16 md:py-24">
+      <section className="bg-[#0D031E] py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             Visual gallery
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10 text-white">
@@ -130,7 +130,7 @@ export default function PortfolioDetailPage({ project }: Props) {
           <div className="space-y-6 md:space-y-8">
             {project.gallery.slice(0, 3).map((img, i) => (
               <figure key={i}>
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#1F3047] ring-1 ring-inset ring-[rgba(46, 196, 182, 0.15)]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#170034] ring-1 ring-inset ring-[rgba(202, 122, 255, 0.22)]">
                   <img
                     src={img.src}
                     alt={img.alt}
@@ -147,14 +147,14 @@ export default function PortfolioDetailPage({ project }: Props) {
             ))}
           </div>
 
-          <div className="my-10 md:my-12 bg-[#2EC4B6] text-black py-8 md:py-10 px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="my-10 md:my-12 bg-[#CA7AFF] text-black py-8 md:py-10 px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-display font-bold text-xl md:text-2xl tracking-tight">Like this? Let&apos;s talk.</p>
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 bg-black text-[#2EC4B6] pl-5 pr-1.5 py-1.5 rounded-full hover:bg-transparent hover:text-black border border-black transition-colors duration-300"
+              className="group inline-flex items-center gap-3 bg-black text-[#CA7AFF] pl-5 pr-1.5 py-1.5 rounded-full hover:bg-transparent hover:text-black border border-black transition-colors duration-300"
             >
               <span className="text-xs sm:text-sm font-medium tracking-wide uppercase">Start a project</span>
-              <span className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#2EC4B6] text-black flex items-center justify-center group-hover:bg-black group-hover:text-[#2EC4B6] transition-colors">
+              <span className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-[#CA7AFF] text-black flex items-center justify-center group-hover:bg-black group-hover:text-[#CA7AFF] transition-colors">
                 <ArrowUpRight size={14} />
               </span>
             </Link>
@@ -163,23 +163,23 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ CREDITS ============ */}
-      <section className="bg-[#0A1424] text-white py-16 md:py-24">
+      <section className="bg-[#04010A] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">Credits</span>
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">Credits</span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10">
             The team behind it
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {project.credits.map((c, i) => (
-              <div key={i} className="border-t border-[rgba(46, 196, 182, 0.15)] pt-4">
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#2EC4B6] mb-1">{c.role}</p>
+              <div key={i} className="border-t border-[#CA7AFF]/20 pt-4">
+                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF] mb-1">{c.role}</p>
                 <p className="font-display font-bold text-lg md:text-xl tracking-tight">{c.name}</p>
               </div>
             ))}
           </div>
           <Link
             href={`/case-studies/${project.slug}`}
-            className="mt-10 inline-flex items-center gap-3 border border-[#2EC4B6]/40 hover:bg-[#2EC4B6] hover:text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase transition-colors duration-300"
+            className="mt-10 inline-flex items-center gap-3 border border-[#CA7AFF]/40 hover:bg-[#CA7AFF] hover:text-black px-6 py-3 rounded-full text-sm font-medium tracking-wide uppercase transition-colors duration-300"
           >
             Read the full case study
             <ArrowRight size={16} />
@@ -188,9 +188,9 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ RELATED PROJECTS ============ */}
-      <section className="bg-[#152238] py-16 md:py-24 border-b border-[rgba(46, 196, 182, 0.15)]">
+      <section className="bg-[#0D031E] py-16 md:py-24 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 md:px-10">
-          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]">
+          <span className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]">
             {project.relatedTitle}
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl mb-10 text-white">
@@ -199,7 +199,7 @@ export default function PortfolioDetailPage({ project }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {otherProjects.map((p) => (
               <Link key={p.slug} href={`/portfolio/${p.slug}`} className="group text-left">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#1F3047] mb-4 ring-1 ring-inset ring-[rgba(46, 196, 182, 0.15)] group-hover:ring-[#2EC4B6] transition-colors">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#170034] mb-4 ring-1 ring-inset ring-[rgba(202, 122, 255, 0.22)] group-hover:ring-[#CA7AFF] transition-colors">
                   <img
                     src={p.heroImage}
                     alt={p.title}
@@ -211,7 +211,7 @@ export default function PortfolioDetailPage({ project }: Props) {
                 <p className="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">
                   {p.industry} · {p.year}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 group-hover:text-[#2EC4B6] border-b border-[#2EC4B6]/40 group-hover:border-[#2EC4B6] pb-0.5 transition-all">
+                <span className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-white/60 group-hover:text-[#CA7AFF] border-b border-[#CA7AFF]/40 group-hover:border-[#CA7AFF] pb-0.5 transition-all">
                   View project
                   <ArrowRight size={12} />
                 </span>
@@ -220,9 +220,9 @@ export default function PortfolioDetailPage({ project }: Props) {
           </div>
 
           {/* Next / Previous */}
-          <div className="mt-12 flex items-center justify-between gap-4 border-t border-[rgba(46, 196, 182, 0.15)] pt-8">
+          <div className="mt-12 flex items-center justify-between gap-4 border-t border-[#CA7AFF]/20 pt-8">
             <Link href={`/portfolio/${prevProject.slug}`} className="group flex items-center gap-3 text-left">
-              <span className="h-10 w-10 rounded-full border border-[#2EC4B6]/40 flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors">
+              <span className="h-10 w-10 rounded-full border border-[#CA7AFF]/40 flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-black transition-colors">
                 <ArrowLeft size={16} />
               </span>
               <div>
@@ -235,14 +235,14 @@ export default function PortfolioDetailPage({ project }: Props) {
                 <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">Next</p>
                 <p className="font-display font-bold text-sm md:text-base text-white">{nextProject.title}</p>
               </div>
-              <span className="h-10 w-10 rounded-full border border-[#2EC4B6]/40 flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors">
+              <span className="h-10 w-10 rounded-full border border-[#CA7AFF]/40 flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-black transition-colors">
                 <ArrowRight size={16} />
               </span>
             </Link>
           </div>
 
           <p className="mt-8 text-sm text-white/50">
-            <Link href="/#work" className="underline underline-offset-4 hover:text-[#2EC4B6] font-medium">
+            <Link href="/#work" className="underline underline-offset-4 hover:text-[#CA7AFF] font-medium">
               View all work
             </Link>
           </p>
@@ -250,7 +250,7 @@ export default function PortfolioDetailPage({ project }: Props) {
       </section>
 
       {/* ============ CTA ============ */}
-      <section id="contact-portfolio" className="bg-[#0A1424] text-white py-16 md:py-24">
+      <section id="contact-portfolio" className="bg-[#04010A] text-white py-16 md:py-24">
         <div className="mx-auto max-w-[800px] px-5 sm:px-6 md:px-10 text-center">
           <h2 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-3xl md:text-5xl lg:text-6xl">
             {project.ctaTitle}
@@ -261,10 +261,10 @@ export default function PortfolioDetailPage({ project }: Props) {
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-3 bg-[#2EC4B6] text-black pl-6 pr-2 py-2 rounded-full hover:bg-transparent hover:text-[#2EC4B6] border border-[#2EC4B6] transition-colors duration-300"
+              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary"
             >
               <span className="text-sm font-medium tracking-wide uppercase">Start a similar project</span>
-              <span className="h-10 w-10 rounded-full bg-black text-[#2EC4B6] flex items-center justify-center group-hover:bg-[#2EC4B6] group-hover:text-black transition-colors">
+              <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
                 <ArrowUpRight size={16} />
               </span>
             </Link>

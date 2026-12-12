@@ -22,7 +22,7 @@ export default function StatsValues() {
   return (
     <>
       {/* ============ STATS ============ */}
-      <section className="relative bg-[#0A1424] py-16 md:py-24 border-t border-[rgba(46, 196, 182, 0.15)]">
+      <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
             {stats.map((s, i) => (
@@ -32,12 +32,12 @@ export default function StatsValues() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="text-center md:text-left border-l-2 border-[#2EC4B6] pl-4 md:pl-6"
+                className="text-center md:text-left border-l-2 border-[#CA7AFF] pl-4 md:pl-6"
               >
-                <div className="font-display font-bold text-5xl md:text-7xl tracking-tight text-[#2EC4B6]">
+                <div className="font-display font-bold text-5xl md:text-7xl tracking-tight violet-text-gradient">
                   {s.value}
                 </div>
-                <div className="mt-2 text-sm md:text-base text-white/60 leading-relaxed">
+                <div className="mt-2 text-sm md:text-base text-white/65 leading-relaxed">
                   {s.label}
                 </div>
               </motion.div>
@@ -47,14 +47,20 @@ export default function StatsValues() {
       </section>
 
       {/* ============ WHAT WE BELIEVE ============ */}
-      <section className="relative bg-[#152238] py-20 md:py-32 border-t border-[rgba(46, 196, 182, 0.15)] overflow-hidden">
-        <div className="mx-auto max-w-[1000px] px-5 sm:px-6 md:px-10 text-center">
+      <section className="relative violet-section-deep py-20 md:py-32 border-t border-[#CA7AFF]/20 overflow-hidden">
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[620px] rounded-full blur-[120px] opacity-30"
+          style={{
+            background: "radial-gradient(circle, #CA7AFF 0%, #572F88 48%, transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-[1000px] px-5 sm:px-6 md:px-10 text-center">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]"
+            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]"
           >
             What we believe
           </motion.span>
@@ -63,24 +69,24 @@ export default function StatsValues() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-display font-bold tracking-[-0.02em] leading-[1.1] text-2xl md:text-4xl lg:text-5xl text-white/90"
+            className="mt-6 font-display font-bold tracking-[-0.025em] leading-[1.1] text-2xl md:text-4xl lg:text-5xl text-[#FFFCFF]"
           >
             We don&apos;t just launch campaigns. We build the gravity that
             pulls customers toward your brand — and{" "}
-            <span className="text-[#2EC4B6]">keeps them in orbit.</span>
+            <span className="violet-text-gradient">keeps them in orbit.</span>
           </motion.h2>
         </div>
       </section>
 
       {/* ============ OUR VALUES ============ */}
-      <section className="relative bg-[#0A1424] py-16 md:py-24 border-t border-[rgba(46, 196, 182, 0.15)]">
+      <section className="relative violet-section-dark py-16 md:py-24 border-t border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-10">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#2EC4B6]"
+            className="font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]"
           >
             Our Values
           </motion.span>
@@ -89,11 +95,11 @@ export default function StatsValues() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl text-white mb-12 md:mb-16"
+            className="mt-4 font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl text-[#FFFCFF] mb-12 md:mb-16"
           >
             What drives
             <br />
-            <span className="font-light italic text-[#2EC4B6]">us forward.</span>
+            <span className="font-light italic violet-text-gradient">us forward.</span>
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -104,15 +110,16 @@ export default function StatsValues() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group p-6 md:p-8 rounded-2xl border border-[rgba(46, 196, 182, 0.15)] bg-[#152238] backdrop-blur-sm transition-all duration-500 hover:border-[#2EC4B6]/50 hover:shadow-[0_0_40px_rgba(199,31,66,0.12)]"
+                className="group p-6 md:p-8 rounded-2xl violet-glass-card overflow-hidden"
               >
-                <span className="font-mono text-xs tracking-[0.2em] text-[#2EC4B6]/60">
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/45 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
+                <span className="font-mono text-xs tracking-[0.2em] text-[#CA7AFF]/80">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 font-display font-bold text-xl md:text-2xl tracking-tight text-white group-hover:text-[#2EC4B6] transition-colors duration-300">
+                <h3 className="mt-3 font-display font-bold text-xl md:text-2xl tracking-tight text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors duration-300">
                   {v.title}
                 </h3>
-                <p className="mt-3 text-sm md:text-base text-white/60 leading-relaxed">
+                <p className="mt-3 text-sm md:text-base text-white/65 leading-relaxed">
                   {v.desc}
                 </p>
               </motion.div>

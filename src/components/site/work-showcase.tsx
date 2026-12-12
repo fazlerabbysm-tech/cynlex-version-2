@@ -36,30 +36,24 @@ const works = [
 ];
 
 interface Props {
-  /**
-   * If provided, clicking a card calls this with the slug
-   * (legacy modal flow). If omitted, cards link to /portfolio/<slug>
-   * (static URL flow).
-   */
   onWorkClick?: (slug: string) => void;
 }
 
 export default function WorkShowcase({ onWorkClick }: Props) {
-  // Triple for a longer seamless loop
   const loop = [...works, ...works, ...works];
 
   return (
     <section
       id="work"
-      className="relative bg-[#152238] text-white py-8 sm:py-12 md:py-14 lg:py-16 overflow-hidden border-t border-[rgba(46, 196, 182, 0.15)]"
+      className="relative violet-section-deep text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
     >
       {/* Header */}
       <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mb-6 sm:mb-8 md:mb-10">
         <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50">
+          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-[#CA7AFF]/80">
             ( 05 ) — Selected Work
           </span>
-          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50 hidden sm:block">
+          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/45 hidden sm:block">
             Click a project to explore · Auto-rotating
           </span>
         </div>
@@ -69,15 +63,15 @@ export default function WorkShowcase({ onWorkClick }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-bold tracking-[-0.02em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
+          className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[11vw] sm:text-[9vw] lg:text-[4.5vw] break-words"
         >
           Recent
           <br />
-          <span className="font-light italic">work.</span>
+          <span className="font-light italic violet-text-gradient">work.</span>
         </motion.h2>
       </div>
 
-      {/* Auto-rotating carousel — moves RIGHT (opposite direction to services) */}
+      {/* Auto-rotating carousel — moves RIGHT */}
       <div className="marquee-pause relative">
         <div className="flex w-max marquee-track-right-slow items-center gap-3 sm:gap-4 md:gap-6 px-2 sm:px-3 md:px-5">
           {loop.map((w, i) => (
@@ -87,15 +81,15 @@ export default function WorkShowcase({ onWorkClick }: Props) {
       </div>
 
       {/* Bottom CTA */}
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mt-6 sm:mt-8 md:mt-10 flex flex-wrap items-end justify-between gap-4 sm:gap-6">
-        <p className="text-white/60 text-xs sm:text-sm md:text-base max-w-md">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-6 md:px-10 mt-8 sm:mt-10 md:mt-12 flex flex-wrap items-end justify-between gap-4 sm:gap-6">
+        <p className="text-white/65 text-xs sm:text-sm md:text-base max-w-md">
           A complete archive lives in our studio. Below is what fit on a single
           strip of 35mm.
         </p>
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-          className="group inline-flex items-center gap-3 border border-[#2EC4B6]/40 hover:bg-[#2EC4B6] hover:text-white px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full text-[11px] sm:text-xs md:text-sm font-medium tracking-wide uppercase transition-colors duration-300 cursor-pointer"
+          className="group inline-flex items-center gap-3 border border-[#CA7AFF]/40 bg-[#170034]/60 hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_32px_rgba(168,85,247,0.45)] text-white px-5 md:px-6 py-2.5 md:py-3 rounded-full text-[11px] sm:text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 cursor-pointer backdrop-blur-md"
         >
           View full archive
           <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -114,7 +108,6 @@ function WorkCard({
   work: (typeof works)[number];
   onClick?: (slug: string) => void;
 }) {
-  // If no callback, render as a Next.js Link to the static page
   if (!onClick) {
     return (
       <Link
@@ -126,7 +119,6 @@ function WorkCard({
     );
   }
 
-  // Legacy modal flow
   return (
     <article
       className="group relative shrink-0 w-[78vw] sm:w-[330px] md:w-[380px] cursor-pointer"
@@ -139,33 +131,33 @@ function WorkCard({
 
 function WorkCardContent({ work }: { work: (typeof works)[number] }) {
   return (
-    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A1424] rounded-2xl border border-[rgba(46, 196, 182, 0.15)] backdrop-blur-sm transition-all duration-500 group-hover:border-[#2EC4B6]/50 group-hover:shadow-[0_0_40px_rgba(199,31,66,0.15)]">
-      {/* Top-edge glass highlight */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2EC4B6]/30 to-transparent z-20" />
+    <div className="relative aspect-[5/6] overflow-hidden bg-[#0A0216] rounded-2xl border border-[#CA7AFF]/25 backdrop-blur-md transition-all duration-500 group-hover:border-[#DB84F9]/65 group-hover:shadow-[0_0_50px_rgba(168,85,247,0.32)]">
+      {/* Top-edge specular rim */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent z-20" />
 
       {/* Image */}
       <img
         src={work.image}
         alt={`${work.title} — ${work.cat}`}
         loading="eager"
-        className="h-full w-full object-cover opacity-70 transition-all duration-[1.4s] ease-out group-hover:scale-110 group-hover:opacity-90"
+        className="h-full w-full object-cover opacity-65 transition-all duration-[1.4s] ease-out group-hover:scale-110 group-hover:opacity-85"
         onError={(e) => {
           (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
         }}
       />
 
-      {/* Glass overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1424] via-[#0A1424]/60 to-[#0A1424]/20 backdrop-blur-[2px]" />
+      {/* Obsidian-violet glass overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04010A] via-[#170034]/65 to-[#04010A]/25 backdrop-blur-[1.5px]" />
 
-      {/* Teal glow on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#2EC4B6]/10 to-transparent" />
+      {/* Lavender bloom on hover */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-[#A855F7]/25 via-[#CA7AFF]/10 to-transparent" />
 
       {/* Top row: index + play hint */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#2EC4B6] bg-[#0A1424]/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-[rgba(46, 196, 182, 0.15)]">
+        <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#FFE3FF] bg-[#170034]/75 backdrop-blur-md px-3 py-1 rounded-full border border-[#CA7AFF]/35">
           {work.no} / 04
         </span>
-        <span className="h-8 w-8 md:h-9 md:w-9 rounded-full border border-[#2EC4B6]/40 flex items-center justify-center text-white/80 group-hover:bg-[#2EC4B6] group-hover:text-white transition-colors duration-300 backdrop-blur-md">
+        <span className="h-8 w-8 md:h-9 md:w-9 rounded-full border border-[#CA7AFF]/45 bg-[#170034]/65 flex items-center justify-center text-[#FFE3FF] group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] group-hover:shadow-[0_0_20px_rgba(202,122,255,0.7)] transition-all duration-300 backdrop-blur-md">
           <svg width="8" height="10" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true" className="sm:hidden">
             <path d="M0 0 L10 6 L0 12 Z" />
           </svg>
@@ -177,13 +169,13 @@ function WorkCardContent({ work }: { work: (typeof works)[number] }) {
 
       {/* Bottom: title */}
       <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-7 text-white z-10">
-        <h3 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none group-hover:text-[#2EC4B6] transition-colors duration-300">
+        <h3 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none group-hover:text-[#DB84F9] transition-colors duration-300">
           {work.title}
         </h3>
-        <p className="mt-2 font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.2em] uppercase text-white/50">
+        <p className="mt-2 font-mono text-[10px] sm:text-[11px] md:text-xs tracking-[0.18em] uppercase text-white/55">
           {work.cat}
         </p>
-        <div className="mt-3 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/50 group-hover:text-[#2EC4B6] transition-colors duration-300">
+        <div className="mt-3 inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase text-white/55 group-hover:text-[#FFE3FF] transition-colors duration-300">
           <span>View project</span>
           <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
         </div>
