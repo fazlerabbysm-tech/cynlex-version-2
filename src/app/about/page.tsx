@@ -61,13 +61,13 @@ const teamMembers: TeamMember[] = [
     id: "najmul",
     name: "Najmul Hossain",
     role: "Co-Founder & CEO",
-    photo: "/images/team-najmul.png",
+    photo: "/images/team-najmul.jpg",
   },
   {
     id: "parvez",
     name: "MD. Parvez Mosharof",
     role: "Managing Director",
-    photo: "/images/team-parvez.webp",
+    photo: "/images/team-parvez.jpg",
   },
   {
     id: "hr",
@@ -117,13 +117,29 @@ function TeamPortraitCard({ member, index }: { member: TeamMember; index: number
         />
 
         {!imgFailed ? (
-          <img
-            src={member.photo}
-            alt={`${member.name} — ${member.role}`}
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="relative z-10 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-          />
+          <>
+            <img
+              src={member.photo}
+              alt={`${member.name} — ${member.role}`}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="relative z-10 h-full w-full object-cover object-center grayscale contrast-[1.08] brightness-[0.86] transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105"
+            />
+            {/* Brand obsidian-violet dark monochrome wash — melts away on hover to reveal full color */}
+            <div
+              className="pointer-events-none absolute inset-0 z-10 opacity-100 group-hover:opacity-0 transition-opacity duration-700 mix-blend-color"
+              style={{
+                background: "linear-gradient(160deg, #572F88 0%, #170034 55%, #04010A 100%)",
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-0 z-10 opacity-45 group-hover:opacity-0 transition-opacity duration-700"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 25%, rgba(125, 83, 195, 0.24) 0%, rgba(4, 1, 10, 0.62) 82%)",
+              }}
+            />
+          </>
         ) : (
           <div className="relative z-10 h-full w-full flex flex-col items-center justify-center p-8 text-center">
             <div className="h-28 w-28 rounded-3xl violet-luminous-tile flex items-center justify-center mb-4">
