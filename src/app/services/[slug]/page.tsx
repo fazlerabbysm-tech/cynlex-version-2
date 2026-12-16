@@ -17,24 +17,24 @@ export function generateStaticParams() {
 
 const serviceMetaMap: Record<string, { title: string; description: string }> = {
   "web-development": {
-    title: "Website Development Service in Bangladesh — Cynlex Digital",
+    title: "Best Website Development Service in Bangladesh — Cynlex Digital",
     description:
-      "Leading website development service in Bangladesh. Custom WordPress, Shopify, Wix, Next.js, React, Node.js & Laravel websites engineered to bring real business.",
+      "Top-rated website development service in Bangladesh with proven conversion results. Custom WordPress, Shopify, Wix, Next.js & Laravel sites built to grow your business.",
   },
   "meta-ads": {
-    title: "Meta Ads Service in Bangladesh — Cynlex Digital",
+    title: "Best Meta Ads Service in Bangladesh — Cynlex Digital",
     description:
-      "Result-driven Meta Ads service in Bangladesh. Message & Sales campaigns, Meta Pixel + CAPI setup, and Page Auto-Reply Bot automation with flexible dollar rate.",
+      "Proven Meta Ads service in Bangladesh for real sales. Top Facebook & Instagram campaigns, Pixel + CAPI setup, and Auto-Reply Bot automation at a flexible dollar rate.",
   },
   "google-ads": {
-    title: "Google Ads Service in Bangladesh — Cynlex Digital",
+    title: "Top Google Ads Service in Bangladesh — Cynlex Digital",
     description:
-      "High-intent Google Ads service in Bangladesh. Search, Performance Max & YouTube campaigns with GA4 conversion tracking and a flexible dollar rate.",
+      "Best Google Ads service in Bangladesh with proven ROI. High-intent Search, Performance Max & YouTube campaigns with GA4 tracking and a flexible dollar rate.",
   },
   seo: {
-    title: "SEO & GEO Service in Bangladesh — Cynlex Digital",
+    title: "Best SEO & GEO Service in Bangladesh — Cynlex Digital",
     description:
-      "Data-driven SEO & GEO service in Bangladesh. On-page SEO, technical SEO, Local SEO (Google Maps), authority building & AI Search optimization.",
+      "Proven SEO & GEO service in Bangladesh. Top on-page, technical, Local Maps SEO, authority building & AI Search optimization for Google, ChatGPT & Perplexity.",
   },
 };
 
