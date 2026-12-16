@@ -29,7 +29,7 @@ const websiteTypes = [
   {
     no: "02",
     icon: ShoppingBag,
-    title: "E-Commerce Stores (Local & Global)",
+    title: "E-Commerce Stores",
     badge: "bKash · Nagad · Stripe",
     desc: "High-speed online stores with bKash, Nagad, SSL Commerz, COD, Stripe, and PayPal — engineered for mobile checkout.",
   },
