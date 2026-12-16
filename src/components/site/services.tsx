@@ -227,13 +227,22 @@ export default function Services({ onServiceClick }: Props) {
     mass: 0.35,
   });
 
-  const trackX = useTransform(smoothProgress, [0, 1], [0, -maxTranslate]);
+  const HOLD_START = 0.18;
+  const HOLD_END = 0.92;
+
+  const trackX = useTransform(
+    smoothProgress,
+    [0, HOLD_START, HOLD_END, 1],
+    [0, 0, -maxTranslate, -maxTranslate]
+  );
+
+  const barProgress = useTransform(smoothProgress, [HOLD_START, HOLD_END], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const clamped = Math.max(0, Math.min(1, latest));
+    const travel = Math.max(0, Math.min(1, (latest - HOLD_START) / (HOLD_END - HOLD_START)));
     const idx = Math.min(
       services.length - 1,
-      Math.round(clamped * (services.length - 1))
+      Math.round(travel * (services.length - 1))
     );
     setActiveIndex(idx);
   });
@@ -244,7 +253,10 @@ export default function Services({ onServiceClick }: Props) {
     const rect = runwayRef.current.getBoundingClientRect();
     const runwayTop = rect.top + window.scrollY;
     const scrollableDistance = Math.max(1, runwayRef.current.offsetHeight - window.innerHeight);
-    const targetProgress = bounded / (services.length - 1);
+    const targetProgress =
+      bounded === 0
+        ? 0
+        : HOLD_START + (bounded / (services.length - 1)) * (HOLD_END - HOLD_START);
     const targetY = runwayTop + scrollableDistance * targetProgress;
 
     window.scrollTo({
@@ -287,7 +299,7 @@ export default function Services({ onServiceClick }: Props) {
       {/* ============ STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
       <div
         ref={runwayRef}
-        className="relative h-[260vh] sm:h-[300vh] lg:h-[340vh]"
+        className="relative h-[300vh] sm:h-[340vh] lg:h-[380vh]"
       >
         <div className="sticky top-0 h-[100svh] flex flex-col pt-[84px] sm:pt-[90px] overflow-hidden bg-[#04010A]/95">
           {/* TOP SEGMENTED TAB BAR (directly inspired by full-width editorial tab switcher) */}
@@ -406,12 +418,8 @@ export default function Services({ onServiceClick }: Props) {
                         {s.title}
                       </h3>
 
-                      <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] md:text-base text-white/82 leading-relaxed max-w-md sm:max-w-lg">
-                        {s.desc}
-                      </p>
-
                       {/* Bottom Pills + Explore Service Action */}
-                      <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-3">
+                      <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                           {s.pills.map((pill) => (
                             <span
@@ -489,7 +497,7 @@ export default function Services({ onServiceClick }: Props) {
               {/* Continuous scroll progress bar */}
               <div className="flex-1 max-w-md h-[3px] rounded-full bg-white/12 overflow-hidden">
                 <motion.div
-                  style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
+                  style={{ scaleX: barProgress, transformOrigin: "0% 50%" }}
                   className="h-full w-full bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#FFE3FF]"
                 />
               </div>
