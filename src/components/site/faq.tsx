@@ -6,28 +6,32 @@ import { Plus } from "lucide-react";
 
 const faqs = [
   {
-    q: "What kind of work do you take on?",
-    a: "We're a full-service marketing agency. Strategy, brand development, creative production, media planning and buying, digital marketing (SEO, SEM, social), content creation, and analytics. We work with brands across industries — from startups to enterprises.",
+    q: "What services does Cynlex Digital offer?",
+    a: "We specialize in four core growth pillars: custom mobile-first Website Development (Next.js, WordPress & Shopify), Meta Ads (Facebook & Instagram), Google Ads (Search, Display, YouTube & Performance Max), and Search Engine Optimization (Technical SEO, Local Dhaka/BD SEO & AI Search / GEO). You can partner with us for a single service or a complete 360° growth package.",
   },
   {
-    q: "Why should we choose Cynlex Digital?",
-    a: "We don't just execute tactics. We start with strategy, understand your business goals, and build integrated campaigns that drive measurable growth. Every campaign is tied to business outcomes — revenue, leads, market share — not vanity metrics.",
+    q: "How much do your packages and services cost?",
+    a: "We offer transparent, fixed-price packages with no hidden fees. Launch Starter is ৳25,000 one-time (custom website, foundational SEO & 30-day support), Organic Growth is ৳45,000/month (website redesign & care, full SEO & organic social), and Full-Scale Dominance is ৳85,000/month excl. ad spend (everything in Growth plus Meta Ads, Google Ads & a dedicated project manager). Standalone services and custom quotes are also available after your free audit.",
   },
   {
-    q: "What does a typical engagement look like?",
-    a: "We start with a discovery call to understand your goals, market, and audience. Then we build a strategy and proposal within a week. Most campaigns launch within 2-4 weeks of approval. Retainer clients get ongoing strategy, creative, and optimization.",
+    q: "Why should we choose Cynlex Digital over other agencies?",
+    a: "Backed by 6+ years of marketing experience, 100+ delivered campaigns, and 25+ trusting clients, we focus strictly on revenue-tied outcomes — orders, qualified leads, and ROAS — never vanity metrics. You work directly with senior specialists, get in-house Bengali and English creatives, and benefit from proven playbooks like BD71 Pet Shop's 40%+ sales lift and 32,000+ organic customers driven for BD71Shop.",
   },
   {
-    q: "How much does a project cost?",
-    a: "Project-based work is scoped per engagement after the first call. Retainer relationships start at $5,000/month and scale with scope. We send a fixed proposal before any contract — no hourly billing, no surprises.",
+    q: "How do we get started, and how soon will we see results?",
+    a: "Every project starts with a free 30-minute strategy audit via call, WhatsApp (+880 1792112950), or at our Dhaka office. Once approved, landing pages launch in 1–2 weeks, full websites in 4–8 weeks, and Meta or Google Ads go live within 1–2 weeks — typically generating qualified leads in weeks 2–4. SEO delivers early technical wins in the first month and compounds strongly over 3–6+ months.",
   },
   {
-    q: "Do you work with clients remotely?",
-    a: "Yes. We work with clients across multiple regions. We meet in person for kickoff and major presentations, and work synchronously over video for everything in between. Our team is distributed but tightly coordinated.",
+    q: "Do you integrate bKash, Nagad & SSL Commerz and work in Bengali?",
+    a: "Yes. Over 80% of Bangladeshi buyers browse on mobile, so we engineer fast, mobile-first websites with bKash, Nagad, SSL Commerz, Cash on Delivery (COD), and international gateways like Stripe. Our in-house team also crafts high-converting ad creatives, landing pages, and SEO content in both Bengali and English.",
   },
   {
-    q: "Can we see case studies before reaching out?",
-    a: "Of course. Our portfolio shows selected work. Write to us with a sentence about your project and we'll send a tailored deck — including case studies under NDA we can't publish publicly.",
+    q: "How do you track ROI and report on campaign performance?",
+    a: "We set up end-to-end conversion tracking — including Meta Pixel, Conversions API (CAPI), GA4, and phone/WhatsApp lead tracking — so every taka of ad spend is tied to real results. You get a live Looker Studio dashboard, weekly performance updates, and monthly strategy reviews.",
+  },
+  {
+    q: "Where are you located, and do you work with clients outside Dhaka?",
+    a: "Our studio is in Mirpur-1, Dhaka, Bangladesh, and we partner with businesses across Dhaka, Chittagong, Sylhet, and nationwide — as well as international brands. We meet in person in Dhaka whenever helpful and collaborate smoothly over WhatsApp, Google Meet, and Zoom for everything else.",
   },
 ];
 

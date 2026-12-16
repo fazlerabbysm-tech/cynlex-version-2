@@ -194,9 +194,9 @@ export default function Footer({ className = "" }: { className?: string }) {
 
         {/* Bottom bar */}
         <div className="border-t border-[#CA7AFF]/20">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 py-5 sm:py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 text-xs font-mono tracking-[0.14em] uppercase text-white/50">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs font-mono tracking-[0.14em] uppercase text-white/50 text-center md:text-left">
             <span>© 2026 Cynlex Digital — Dhaka, Bangladesh</span>
-            <div className="flex flex-wrap gap-5 sm:gap-6">
+            <div className="hidden md:flex flex-wrap gap-5 sm:gap-6">
               <a href="#" className="hover:text-[#CA7AFF] transition-colors">
                 Privacy
               </a>
@@ -207,7 +207,7 @@ export default function Footer({ className = "" }: { className?: string }) {
                 Cookies
               </a>
             </div>
-            <span>Driving Growth, Engineered</span>
+            <span className="hidden md:inline">Driving Growth, Engineered</span>
           </div>
         </div>
       </div>
