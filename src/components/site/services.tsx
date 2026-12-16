@@ -440,7 +440,7 @@ export default function Services({ onServiceClick }: Props) {
                                     }
                                   : undefined
                               }
-                              className={`max-h-full max-w-full w-full object-contain transition-transform duration-500 ease-out ${
+                              className={`max-h-full max-w-full w-full object-contain drop-shadow-[0_18px_42px_rgba(168,85,247,0.45)] transition-transform duration-500 ease-out ${
                                 isActive
                                   ? "scale-[1.02]"
                                   : "scale-100 md:brightness-[0.82] md:group-hover:brightness-100 md:group-hover:scale-[1.02]"
@@ -471,14 +471,16 @@ export default function Services({ onServiceClick }: Props) {
                           />
                         )}
 
-                        {/* Clean Bottom Readability Scrim */}
+                        {/* Cynlex Brand-Colored Violet Shadow Overlay & Edge Vignette */}
                         <div
                           className="pointer-events-none absolute inset-0 z-10"
                           style={{
                             background:
                               s.imageFit === "contain"
-                                ? "linear-gradient(180deg, rgba(4,1,10,0.35) 0%, rgba(4,1,10,0) 26%, rgba(4,1,10,0.22) 56%, rgba(4,1,10,0.84) 80%, rgba(4,1,10,0.97) 100%)"
-                                : "linear-gradient(180deg, rgba(4,1,10,0.62) 0%, rgba(4,1,10,0.08) 32%, rgba(4,1,10,0.52) 64%, rgba(4,1,10,0.95) 100%)",
+                                ? "linear-gradient(180deg, rgba(46,12,92,0.42) 0%, rgba(124,58,237,0.14) 28%, rgba(87,47,136,0.34) 56%, rgba(23,5,48,0.88) 80%, rgba(7,2,18,0.98) 100%)"
+                                : "linear-gradient(180deg, rgba(46,12,92,0.52) 0%, rgba(124,58,237,0.16) 32%, rgba(87,47,136,0.46) 64%, rgba(15,4,34,0.92) 86%, rgba(4,1,10,0.97) 100%)",
+                            boxShadow:
+                              "inset 0 0 90px rgba(139, 61, 255, 0.34), inset 0 -100px 90px -24px rgba(124, 58, 237, 0.42)",
                           }}
                         />
 
