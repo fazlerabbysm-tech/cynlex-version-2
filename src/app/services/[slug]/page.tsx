@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { serviceDetails } from "@/data/services";
 import ServiceDetailPage from "@/components/site/service-detail-page";
 import WebDevelopmentPage from "@/components/site/web-development-page";
+import SeoGeoPage from "@/components/site/seo-geo-page";
 import PageShell from "@/components/site/page-shell";
 
 export const dynamicParams = false;
@@ -43,6 +44,8 @@ export default async function ServicePage({
     <PageShell>
       {service.slug === "web-development" ? (
         <WebDevelopmentPage />
+      ) : service.slug === "seo" ? (
+        <SeoGeoPage />
       ) : (
         <ServiceDetailPage service={service} />
       )}
