@@ -62,7 +62,7 @@ const websiteTypes = [
 const processSteps = [
   {
     step: "01",
-    title: "Lead Audit & Stack Plan",
+    title: "Business Audit & Stack Plan",
     duration: "Days 1–3",
     desc: "We study your offer, buyers, competitors, and reference sites — then recommend the ideal platform (WordPress, Shopify, Wix, Next.js, Node.js, or Laravel) with a clear custom proposal.",
   },
@@ -116,7 +116,7 @@ const webFaqs = [
     a: "We build across every major platform based on what fits your goals and budget best — WordPress & WooCommerce, Shopify, Wix, as well as fully custom web apps and high-speed sites using Next.js, React, Node.js, and Laravel. Not sure which stack you need? We recommend the right option honestly during your free consultation.",
   },
   {
-    q: "How do you make sure my website actually generates leads and sales?",
+    q: "How do you make sure my website actually generates business and sales?",
     a: "Design alone doesn't pay the bills. We structure every page around conversion psychology: clear above-the-fold value proposition, real trust proof, fast under-2-second mobile speed, 1-tap WhatsApp and frictionless inquiry forms, plus full Meta Pixel, Conversions API (CAPI), and GA4 tracking so your website works hand-in-hand with your ads and SEO.",
   },
   {
@@ -209,7 +209,7 @@ export default function WebDevelopmentPage() {
                 className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.6rem] xl:text-[4.2rem] text-[#FFFCFF]"
               >
                 Websites engineered to{" "}
-                <span className="violet-text-gradient">bring real leads.</span>
+                <span className="violet-text-gradient">bring real business.</span>
               </motion.h1>
 
               <motion.p
@@ -359,7 +359,7 @@ export default function WebDevelopmentPage() {
             </span>
             <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.0] text-3xl sm:text-5xl text-[#FFFCFF]">
               From idea to live{" "}
-              <span className="violet-text-gradient">lead engine.</span>
+              <span className="violet-text-gradient">business engine.</span>
             </h2>
           </div>
 
@@ -567,7 +567,7 @@ export default function WebDevelopmentPage() {
             </span>
             <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.0] text-3xl sm:text-5xl md:text-6xl text-[#FFFCFF] max-w-3xl mx-auto">
               Ready for a website that actually{" "}
-              <span className="violet-text-gradient">brings in leads?</span>
+              <span className="violet-text-gradient">brings in business?</span>
             </h2>
             <p className="mt-5 text-base sm:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
               Tell us your business goals — or share a reference site you love — and we&apos;ll send
