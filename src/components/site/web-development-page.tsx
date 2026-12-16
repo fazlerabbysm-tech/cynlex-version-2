@@ -5,16 +5,13 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  CheckCircle2,
   Copy,
   Layers,
   MessageCircle,
   Plus,
-  Rocket,
   ShoppingBag,
   Sparkles,
   Target,
-  XCircle,
   Zap,
 } from "lucide-react";
 import WebDevSphere from "@/components/site/web-dev-sphere";
@@ -60,22 +57,6 @@ const websiteTypes = [
     desc: "Love a proven website layout or want to move your existing site to a faster platform? We recreate and upgrade structures ethically using your own brand, copy, and assets — faster and SEO-safe.",
     stacks: ["Any Platform → Modern Stack"],
   },
-];
-
-const painPoints = [
-  "Slow mobile loading that makes 60%+ of ad clicks bounce before seeing your offer",
-  "Pretty brochure layout with no clear CTA, buried WhatsApp button, or confusing lead flow",
-  "Missing Meta Pixel, Conversions API (CAPI), or GA4 tracking — flying blind on ad ROI",
-  "Clunky checkout without bKash/Nagad (for BD) or Stripe/PayPal (for global buyers)",
-  "Weak technical SEO structure so Google and AI search engines never recommend you",
-];
-
-const cynlexStandards = [
-  "Sub-2s mobile-first engineering built to capture leads on 3G/4G and desktop alike",
-  "Above-the-fold conversion architecture: sharp positioning, social proof & instant WhatsApp/form CTAs",
-  "End-to-end conversion tracking (Pixel, CAPI, GA4, call & WhatsApp lead attribution) wired on day one",
-  "Seamless bKash, Nagad, SSL Commerz, COD, Stripe & PayPal payment integration",
-  "Clean semantic HTML, schema markup, fast indexing & AI Search (GEO) foundations baked in",
 ];
 
 const processSteps = [
@@ -277,122 +258,7 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
 
-      {/* ============ 02. LEAD-GENERATION FIRST: PROBLEM VS CYNLEX STANDARD ============ */}
-      <section className="relative violet-section-dark py-16 sm:py-20 md:py-28 border-b border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-          <div className="max-w-3xl mb-12 md:mb-16">
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#CA7AFF] block mb-3">
-              Built for Revenue, Not Just Looks
-            </span>
-            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.0] text-3xl sm:text-5xl md:text-[52px] text-[#FFFCFF]">
-              A pretty website without leads is an{" "}
-              <span className="violet-text-gradient">expensive brochure.</span>
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-white/70 leading-relaxed">
-              Every line of layout, copy, speed optimization, and tracking we ship has one job:
-              turn cold visitors into WhatsApp inquiries, booked strategy calls, and paid orders.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-            {/* Typical Websites */}
-            <div className="relative rounded-3xl border border-rose-500/20 bg-gradient-to-b from-[#160718]/90 via-[#0B0314]/95 to-[#06010D]/98 p-7 sm:p-9 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/45 to-transparent" />
-              <div className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-rose-500/10 md:blur-3xl" />
-
-              <div>
-                <div className="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
-                  <div className="flex items-center gap-3.5">
-                    <div className="h-11 w-11 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
-                      <XCircle size={20} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-rose-300/85 block">
-                        Typical Agency Build
-                      </span>
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
-                        Why Most Websites Fail
-                      </h3>
-                    </div>
-                  </div>
-                  <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-rose-500/10 border border-rose-400/25 text-[11px] font-semibold text-rose-300">
-                    Conversion Leak
-                  </span>
-                </div>
-
-                <ul className="space-y-3">
-                  {painPoints.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-4 py-3.5"
-                    >
-                      <span className="mt-0.5 h-5 w-5 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
-                        <XCircle size={12} />
-                      </span>
-                      <span className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
-                        {point}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-medium text-rose-300/80">
-                <span>Outcome: Wasted ad clicks &amp; missed WhatsApp inquiries</span>
-              </div>
-            </div>
-
-            {/* Cynlex Lead-Engine Standard */}
-            <div className="relative rounded-3xl border border-[#CA7AFF]/55 bg-gradient-to-b from-[#250A4C]/95 via-[#130429]/95 to-[#070112]/98 p-7 sm:p-9 flex flex-col justify-between overflow-hidden shadow-[0_24px_70px_rgba(168,85,247,0.24)]">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/80 to-transparent" />
-              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-[#CA7AFF]/20 md:blur-3xl" />
-
-              <div>
-                <div className="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-[#CA7AFF]/25">
-                  <div className="flex items-center gap-3.5">
-                    <div className="h-11 w-11 rounded-2xl bg-emerald-400/15 border border-emerald-300/45 text-emerald-300 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(52,211,153,0.2)]">
-                      <Rocket size={20} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-emerald-300 block">
-                        Cynlex Engineering
-                      </span>
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
-                        The Cynlex Lead-Engine Standard
-                      </h3>
-                    </div>
-                  </div>
-                  <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-[11px] font-semibold text-emerald-200">
-                    Lead Engine
-                  </span>
-                </div>
-
-                <ul className="space-y-3">
-                  {cynlexStandards.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-[#CA7AFF]/20 bg-white/[0.04] px-4 py-3.5"
-                    >
-                      <span className="mt-0.5 h-5 w-5 rounded-full bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 flex items-center justify-center shrink-0">
-                        <CheckCircle2 size={12} />
-                      </span>
-                      <span className="text-sm sm:text-[15px] text-[#FFFCFF]/92 leading-relaxed">
-                        {point}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#CA7AFF]/25 flex items-center justify-between text-xs font-semibold text-emerald-300">
-                <span>Outcome: Predictable leads, fast checkout &amp; higher ROAS</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 03. EVERY TYPE OF WEBSITE WE BUILD ============ */}
+      {/* ============ 02. EVERY TYPE OF WEBSITE WE BUILD ============ */}
       <section className="relative bg-[#04010A] py-16 sm:py-20 md:py-28 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
