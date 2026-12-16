@@ -21,6 +21,10 @@ interface ServiceItem {
   desc: string;
   badge: string;
   image: string;
+  imageFit?: "cover" | "contain";
+  cardBg?: string;
+  featherMask?: boolean;
+  imagePadding?: string;
   pills: string[];
   visualType: "nextjs-logo" | "meta-logo" | "google-ads-logo" | "gsc-logo";
 }
@@ -36,6 +40,7 @@ const services: ServiceItem[] = [
     desc: "Fast, mobile-first Next.js & WordPress websites engineered for conversion — built with bKash, Nagad & SSL Commerz checkout.",
     badge: "Under 2s Load",
     image: "/images/service-web-dev.jpg",
+    imageFit: "cover",
     pills: ["Next.js", "WordPress", "bKash / Nagad"],
     visualType: "nextjs-logo",
   },
@@ -48,7 +53,11 @@ const services: ServiceItem[] = [
     shortTitle: "Meta Ads",
     desc: "Facebook & Instagram campaigns powered by weekly in-house creatives, precision targeting, and Conversions API (CAPI) ROAS tracking.",
     badge: "FB · IG · CAPI",
-    image: "/images/service-meta-ads.jpg?v=2",
+    image: "/images/service-meta-ads-custom.png",
+    imageFit: "contain",
+    cardBg: "linear-gradient(180deg, #011F3B 0%, #002144 48%, #003561 76%, #04010A 100%)",
+    featherMask: true,
+    imagePadding: "pt-12 pb-28 sm:pb-32 px-2 sm:px-4",
     pills: ["Facebook Ads", "Instagram", "CAPI Tracking"],
     visualType: "meta-logo",
   },
@@ -61,7 +70,11 @@ const services: ServiceItem[] = [
     shortTitle: "Google Ads",
     desc: "Search, Display, YouTube, and Performance Max campaigns engineered for revenue — capturing high-intent buyers the moment they search.",
     badge: "Search · YT · PMax",
-    image: "/images/service-google-ads.jpg?v=2",
+    image: "/images/service-google-ads-custom.png",
+    imageFit: "contain",
+    cardBg: "linear-gradient(180deg, #FFFFFF 0%, #F7F5FC 62%, #190B2E 88%, #04010A 100%)",
+    featherMask: false,
+    imagePadding: "pt-16 pb-32 sm:pb-36 px-8 sm:px-14",
     pills: ["Search", "YouTube", "Performance Max"],
     visualType: "google-ads-logo",
   },
@@ -74,7 +87,11 @@ const services: ServiceItem[] = [
     shortTitle: "SEO & GEO",
     desc: "Technical SEO, local Dhaka visibility, Bengali & English content clusters, and GEO to rank across Google, ChatGPT, and Perplexity.",
     badge: "Organic · AI Search",
-    image: "/images/service-seo.jpg?v=2",
+    image: "/images/service-seo-custom.png",
+    imageFit: "contain",
+    cardBg: "linear-gradient(135deg, #CD6F0F 0%, #DD8917 45%, #F2A525 85%, #DD9328 100%)",
+    featherMask: true,
+    imagePadding: "pt-12 pb-28 sm:pb-32 px-2 sm:px-4",
     pills: ["Technical SEO", "Local Dhaka", "AI Search (GEO)"],
     visualType: "gsc-logo",
   },
@@ -362,28 +379,60 @@ export default function Services({ onServiceClick }: Props) {
                     onClick={() => {
                       if (!isActive) scrollToService(idx);
                     }}
+                    style={s.cardBg ? { background: s.cardBg } : undefined}
                     className={`group relative h-full w-[88vw] sm:w-[66vw] md:w-[52vw] lg:w-[46vw] xl:w-[44vw] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] transition-colors duration-500 ${
                       isActive ? "cursor-default" : "cursor-pointer"
                     }`}
                   >
-                    {/* Relevant Full-Bleed Service Image */}
-                    <img
-                      src={s.image}
-                      alt={s.title}
-                      loading="eager"
-                      className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
-                        isActive
-                          ? "scale-[1.03] brightness-95 saturate-110"
-                          : "scale-100 brightness-[0.65] saturate-75 group-hover:brightness-90 group-hover:scale-[1.02]"
-                      }`}
-                    />
+                    {/* Relevant Service Image (cover for portrait art, seamless uncropped contain for landscape visuals) */}
+                    {s.imageFit === "contain" ? (
+                      <div
+                        className={`h-full w-full flex items-center justify-center ${
+                          s.imagePadding ?? "pt-12 pb-28 px-4"
+                        }`}
+                      >
+                        <img
+                          src={s.image}
+                          alt={s.title}
+                          loading="eager"
+                          style={
+                            s.featherMask
+                              ? {
+                                  maskImage:
+                                    "linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+                                  WebkitMaskImage:
+                                    "linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+                                }
+                              : undefined
+                          }
+                          className={`max-h-full max-w-full w-full object-contain transition-all duration-700 ease-out ${
+                            isActive
+                              ? "scale-[1.03] brightness-100 saturate-105"
+                              : "scale-100 brightness-[0.82] saturate-90 group-hover:brightness-100 group-hover:scale-[1.02]"
+                          }`}
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={s.image}
+                        alt={s.title}
+                        loading="eager"
+                        className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
+                          isActive
+                            ? "scale-[1.03] brightness-95 saturate-110"
+                            : "scale-100 brightness-[0.65] saturate-75 group-hover:brightness-90 group-hover:scale-[1.02]"
+                        }`}
+                      />
+                    )}
 
-                    {/* Subtle Ambient Top Vignette + Rich Bottom Readability Gradient */}
+                    {/* Clean Bottom Readability Scrim (preserves full vibrancy of bright upper visuals) */}
                     <div
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(180deg, rgba(4,1,10,0.62) 0%, rgba(4,1,10,0.08) 32%, rgba(4,1,10,0.52) 64%, rgba(4,1,10,0.95) 100%)",
+                          s.imageFit === "contain"
+                            ? "linear-gradient(180deg, rgba(4,1,10,0) 0%, rgba(4,1,10,0) 52%, rgba(4,1,10,0.72) 76%, rgba(4,1,10,0.96) 100%)"
+                            : "linear-gradient(180deg, rgba(4,1,10,0.62) 0%, rgba(4,1,10,0.08) 32%, rgba(4,1,10,0.52) 64%, rgba(4,1,10,0.95) 100%)",
                       }}
                     />
 
