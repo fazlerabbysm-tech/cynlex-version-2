@@ -88,10 +88,10 @@ function PortraitVideoCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
       onClick={handleCardClick}
       role="button"
       tabIndex={0}
@@ -264,7 +264,7 @@ export default function Testimonials() {
 
         {/* 3 Portrait 9:16 Interactive Video Cards — side-by-side horizontal scroll on mobile, 3-col grid on desktop */}
         <div
-          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-9 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 md:max-w-[1160px] pb-2 md:pb-0"
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-9 overflow-x-auto overflow-y-hidden overscroll-x-contain md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 md:max-w-[1160px]"
           style={{ touchAction: "pan-x pan-y", WebkitOverflowScrolling: "touch" }}
         >
           {videoReviews.map((review, i) => (

@@ -316,10 +316,10 @@ export default function Services({ onServiceClick }: Props) {
       className="relative violet-section-dark text-white border-t border-[#CA7AFF]/20 overflow-x-clip"
     >
       {/* Editorial Section Intro (scrolls naturally above the sticky horizontal runway) */}
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 pt-14 sm:pt-18 md:pt-24 pb-6 sm:pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div>
-            <span className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] block mb-4">
+            <span className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] block mb-3 sm:mb-4">
               ( 04 ) — Capabilities
             </span>
             <motion.h2
@@ -344,9 +344,9 @@ export default function Services({ onServiceClick }: Props) {
       {/* ============ STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
       <div
         ref={runwayRef}
-        className="relative h-[230vh] sm:h-[300vh] lg:h-[360vh]"
+        className="relative h-[220vh] sm:h-[290vh] lg:h-[350vh] pb-6 sm:pb-8"
       >
-        <div className="sticky top-0 h-[100svh] flex flex-col pt-[104px] sm:pt-[116px] md:pt-[122px] pb-5 sm:pb-7 overflow-hidden">
+        <div className="sticky top-[92px] sm:top-[104px] md:top-[110px] h-[calc(100svh-108px)] sm:h-[calc(100svh-124px)] md:h-[calc(100svh-132px)] flex flex-col overflow-hidden">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 flex-1 min-h-0 flex flex-col">
             <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#CA7AFF]/20 overflow-hidden bg-[#070212]/95 shadow-[0_24px_80px_rgba(4,1,10,0.75)]">
               {/* TOP SEGMENTED TAB BAR (contained to site width) */}
@@ -360,7 +360,7 @@ export default function Services({ onServiceClick }: Props) {
                         type="button"
                         onClick={() => scrollToService(idx)}
                         aria-pressed={isActive}
-                        className={`relative px-2 sm:px-4 md:px-6 py-3.5 sm:py-4 md:py-5 text-center transition-colors duration-200 cursor-pointer overflow-hidden ${
+                        className={`relative px-1 sm:px-4 md:px-6 py-3.5 sm:py-4 md:py-5 text-center transition-colors duration-200 cursor-pointer overflow-hidden ${
                           isActive
                             ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#CA7AFF] text-[#FFFCFF] shadow-[inset_0_1px_0_rgba(255,227,255,0.4)]"
                             : "text-white/65 hover:text-[#FFFCFF] hover:bg-[#170034]/75"
@@ -370,7 +370,7 @@ export default function Services({ onServiceClick }: Props) {
                         {isActive && (
                           <span className="absolute inset-x-0 top-0 h-[2.5px] bg-[#FFE3FF]" />
                         )}
-                        <span className="flex items-center justify-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs md:text-[13px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase">
+                        <span className="flex items-center justify-center gap-1.5 sm:gap-2 font-mono text-[9.5px] sm:text-xs md:text-[13px] font-bold tracking-[0.06em] sm:tracking-[0.16em] uppercase">
                           <span
                             className={`hidden md:inline text-[11px] ${
                               isActive ? "text-[#FFE3FF]" : "text-[#CA7AFF]/70"
@@ -378,7 +378,7 @@ export default function Services({ onServiceClick }: Props) {
                           >
                             {s.no}
                           </span>
-                          <span className="md:hidden truncate">{s.mobileTabLabel}</span>
+                          <span className="md:hidden whitespace-nowrap">{s.mobileTabLabel}</span>
                           <span className="hidden md:inline truncate">{s.tabLabel}</span>
                         </span>
                       </button>
