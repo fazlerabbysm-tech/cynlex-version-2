@@ -11,6 +11,7 @@ import {
   Gauge,
   Globe2,
   Link2,
+  MapPin,
   MessageCircle,
   Plus,
   Rocket,
@@ -25,16 +26,13 @@ interface PillarCard {
   id: string;
   title: string;
   subtitle: string;
-  badge: string;
   tilt: string;
   drop: string;
   accentFrom: string;
   accentTo: string;
   icon: typeof Search;
   frontTag: string;
-  backDesc: string;
   deliverables: string[];
-  impact: string;
 }
 
 const seoPillars: PillarCard[] = [
@@ -43,88 +41,100 @@ const seoPillars: PillarCard[] = [
     id: "on-page",
     title: "On-Page SEO",
     subtitle: "Search Intent & Conversion Copy",
-    badge: "PILLAR · 01",
     tilt: "lg:-rotate-2",
-    drop: "lg:mt-6",
+    drop: "lg:mt-4",
     accentFrom: "#CA7AFF",
     accentTo: "#7D53C3",
     icon: FileSearch,
     frontTag: "Intent Mapping · Semantic HTML",
-    backDesc:
-      "We structure every page around real buyer search intent in English and Bengali so Google understands your offer and visitors convert into leads.",
     deliverables: [
-      "Commercial & local keyword mapping",
-      "Conversion-focused H1–H3 hierarchy",
-      "Internal linking & topical clusters",
-      "Meta titles, CTR hooks & FAQ blocks",
+      "Commercial & buyer-intent keyword mapping",
+      "English & Bengali search query optimization",
+      "Conversion-focused H1–H3 heading structure",
+      "High-CTR meta titles & descriptions",
+      "Strategic internal linking & topic clusters",
+      "Search-friendly FAQ & conversion copy",
     ],
-    impact: "Higher click-throughs & qualified organic inquiries",
   },
   {
     no: "02",
     id: "technical",
     title: "Technical SEO",
     subtitle: "Speed, Crawl & Schema Markup",
-    badge: "PILLAR · 02",
     tilt: "lg:rotate-2",
-    drop: "lg:mt-12",
+    drop: "lg:mt-10",
     accentFrom: "#38BDF8",
     accentTo: "#8B5CF6",
     icon: Gauge,
     frontTag: "Core Web Vitals · Indexation",
-    backDesc:
-      "We eliminate crawl errors, slow mobile scripts, and duplicate URLs while wiring rich JSON-LD schema so search engines index every money page cleanly.",
     deliverables: [
-      "Full crawl, sitemap & robots.txt audit",
+      "Full site crawl & indexation cleanup",
       "Core Web Vitals & mobile speed fixes",
+      "Clean XML sitemaps & robots.txt rules",
       "Product, Service & FAQ JSON-LD schema",
-      "Canonical tags & clean URL architecture",
+      "Canonical tags & duplicate URL removal",
+      "Mobile-first & HTTPS security checks",
     ],
-    impact: "Faster indexing & stronger mobile ranking stability",
   },
   {
     no: "03",
-    id: "authority",
-    title: "Authority Building",
-    subtitle: "High-Trust Backlinks & Maps",
-    badge: "PILLAR · 03",
+    id: "local",
+    title: "Local SEO",
+    subtitle: "Google Maps & City Visibility",
     tilt: "lg:-rotate-1",
-    drop: "lg:mt-4",
-    accentFrom: "#F472B6",
+    drop: "lg:mt-3",
+    accentFrom: "#F59E0B",
     accentTo: "#A855F7",
-    icon: Link2,
-    frontTag: "Digital PR · Google Business",
-    backDesc:
-      "We build genuine domain authority through niche-relevant backlinks, digital PR, and Google Business Profile optimization for Dhaka, BD, and global markets.",
+    icon: MapPin,
+    frontTag: "Google Business · Maps 3-Pack",
     deliverables: [
-      "White-hat editorial & niche backlinks",
-      "Google Business Profile & Maps SEO",
-      "Local citations & brand mentions",
-      "Competitor link-gap outreach",
+      "Google Business Profile full optimization",
+      "Google Maps 3-Pack ranking strategy",
+      "Local BD & global directory citations",
+      "Consistent NAP (Name, Address, Phone)",
+      "Customer review generation & replies",
+      "City & area-specific landing pages",
     ],
-    impact: "Outrank entrenched competitors on high-value terms",
   },
   {
     no: "04",
+    id: "authority",
+    title: "Authority Building",
+    subtitle: "High-Trust Backlinks & PR",
+    tilt: "lg:rotate-2",
+    drop: "lg:mt-9",
+    accentFrom: "#F472B6",
+    accentTo: "#A855F7",
+    icon: Link2,
+    frontTag: "Digital PR · Niche Backlinks",
+    deliverables: [
+      "White-hat editorial & niche backlinks",
+      "Competitor backlink gap analysis",
+      "Digital PR & industry brand mentions",
+      "Guest features on trusted publications",
+      "Broken link reclamation & outreach",
+      "Toxic spam link audit & disavow",
+    ],
+  },
+  {
+    no: "05",
     id: "geo",
     title: "GEO Optimize",
     subtitle: "AI Search & LLM Citations",
-    badge: "PILLAR · 04",
-    tilt: "lg:rotate-2",
-    drop: "lg:mt-10",
+    tilt: "lg:-rotate-2",
+    drop: "lg:mt-5",
     accentFrom: "#34D399",
     accentTo: "#A855F7",
     icon: Bot,
     frontTag: "ChatGPT · Perplexity · Gemini",
-    backDesc:
-      "Generative Engine Optimization (GEO) positions your brand to be cited directly by ChatGPT, Perplexity, Gemini, and Google AI Overviews when buyers ask for recommendations.",
     deliverables: [
+      "ChatGPT, Perplexity & Gemini citations",
+      "Google AI Overviews answer optimization",
       "Answer-first structured content blocks",
-      "Brand entity clarity & knowledge signals",
-      "AI-readable comparisons & proof tables",
-      "Citation tracking across LLM engines",
+      "Brand entity & knowledge graph signals",
+      "AI-readable comparison & proof tables",
+      "Zero-click & LLM prompt visibility tracking",
     ],
-    impact: "Capture zero-click & AI-assisted buyer demand",
   },
 ];
 
@@ -285,13 +295,13 @@ export default function SeoGeoPage() {
               className="max-w-md flex flex-col items-start lg:items-end lg:text-right"
             >
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Four connected organic pillars engineered to bring compounding leads from Google
+                Five connected organic pillars engineered to bring compounding leads from Google
                 Search, Maps, ChatGPT, Perplexity, and Gemini.
               </p>
 
               <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#CA7AFF]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-                <span>04 Pillars · One Organic Engine</span>
+                <span>05 Pillars · One Organic Engine</span>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -308,54 +318,58 @@ export default function SeoGeoPage() {
               </div>
             </motion.div>
           </div>
+        </div>
 
-          {/* Hanging Wire + 4 Interactive 3D Flip Cards */}
-          <div className="relative pt-4 lg:pt-10">
-            {/* Curved Hanging Wire (Desktop) */}
-            <svg
-              viewBox="0 0 1200 90"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="hidden lg:block pointer-events-none absolute top-0 left-[4%] w-[92%] h-[84px] z-0"
-            >
-              <path
-                d="M 0 14 Q 600 84 1200 14"
-                fill="none"
-                stroke="rgba(202, 122, 255, 0.42)"
-                strokeWidth="1.75"
-              />
-            </svg>
+        {/* Hanging Wire + 5 Larger Interactive 3D Flip Cards Scrolling Right-to-Left */}
+        <div className="relative pt-6 lg:pt-10 overflow-hidden">
+          <style>{`
+            @keyframes seo-marquee-rtl {
+              0% { transform: translate3d(0, 0, 0); }
+              100% { transform: translate3d(-50%, 0, 0); }
+            }
+            .seo-marquee-track {
+              animation: seo-marquee-rtl 36s linear infinite;
+            }
+            .seo-marquee-wrap:hover .seo-marquee-track {
+              animation-play-state: paused;
+            }
+          `}</style>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 items-start">
-              {seoPillars.map((pillar, idx) => {
+          {/* Horizontal Hanging Wire across the viewport */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute top-[26px] inset-x-0 h-px bg-gradient-to-r from-transparent via-[#CA7AFF]/50 to-transparent z-0"
+          />
+
+          <div className="seo-marquee-wrap relative w-full overflow-hidden py-4">
+            {/* Soft edge fades */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#04010A] to-transparent z-20" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#04010A] to-transparent z-20" />
+
+            <div className="seo-marquee-track flex w-max items-start gap-6 sm:gap-8 px-4 will-change-transform">
+              {[...seoPillars, ...seoPillars].map((pillar, idx) => {
                 const Icon = pillar.icon;
-                const isFlipped = flippedId === pillar.id;
+                const key = `${pillar.id}-${idx}`;
+                const isFlipped = flippedId === key;
 
                 return (
-                  <motion.div
-                    key={pillar.id}
-                    initial={{ opacity: 0, y: 26 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.6,
-                      delay: 0.14 + idx * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className={`relative flex flex-col items-center ${pillar.drop}`}
+                  <div
+                    key={key}
+                    className={`relative flex flex-col items-center shrink-0 ${pillar.drop}`}
                   >
                     {/* Vertical Lanyard String + Clip (Desktop) */}
                     <div className="hidden lg:flex flex-col items-center pointer-events-none -mb-2 z-10">
-                      <span className="h-2 w-2 rounded-full bg-[#CA7AFF] shadow-[0_0_10px_#CA7AFF]" />
-                      <span className="w-px h-9 bg-gradient-to-b from-[#CA7AFF]/65 to-[#CA7AFF]/25" />
-                      <span className="h-4 w-7 rounded-t-md border border-[#CA7AFF]/50 bg-[#1B0738] flex items-center justify-center">
-                        <span className="h-1.5 w-3 rounded-full bg-[#FFE3FF]/70" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#CA7AFF] shadow-[0_0_10px_#CA7AFF]" />
+                      <span className="w-px h-9 bg-gradient-to-b from-[#CA7AFF]/70 to-[#CA7AFF]/25" />
+                      <span className="h-4 w-8 rounded-t-md border border-[#CA7AFF]/50 bg-[#1B0738] flex items-center justify-center">
+                        <span className="h-1.5 w-3.5 rounded-full bg-[#FFE3FF]/70" />
                       </span>
                     </div>
 
-                    {/* 3D Perspective Flip Container */}
+                    {/* Larger 3D Perspective Flip Container */}
                     <div
-                      className={`group w-full max-w-[340px] sm:max-w-none h-[400px] sm:h-[420px] [perspective:1200px] transition-transform duration-500 ease-out ${pillar.tilt} hover:rotate-0 hover:-translate-y-1`}
-                      onClick={() => setFlippedId((prev) => (prev === pillar.id ? null : pillar.id))}
+                      className={`group w-[300px] sm:w-[345px] lg:w-[375px] h-[450px] sm:h-[485px] [perspective:1200px] transition-transform duration-500 ease-out ${pillar.tilt} hover:rotate-0 hover:-translate-y-1 cursor-pointer`}
+                      onClick={() => setFlippedId((prev) => (prev === key ? null : key))}
                     >
                       <div
                         className={`relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
@@ -363,23 +377,22 @@ export default function SeoGeoPage() {
                         }`}
                       >
                         {/* ============ CARD FRONT ============ */}
-                        <div className="absolute inset-0 [backface-visibility:hidden] rounded-[26px] border border-[#CA7AFF]/35 bg-gradient-to-b from-[#170630]/95 via-[#0E0320]/95 to-[#080114]/98 p-5 flex flex-col justify-between shadow-[0_22px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(168,85,247,0.16)] overflow-hidden">
-                          {/* Top Badge Grommet + Header */}
-                          <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.18em] uppercase text-white/60">
+                        <div className="absolute inset-0 [backface-visibility:hidden] rounded-[28px] border border-[#CA7AFF]/35 bg-gradient-to-b from-[#170630]/95 via-[#0E0320]/95 to-[#080114]/98 p-6 flex flex-col justify-between shadow-[0_22px_55px_rgba(0,0,0,0.65),0_0_32px_rgba(168,85,247,0.16)] overflow-hidden">
+                          {/* Top Badge Header */}
+                          <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
                             <span>CYNLEX · SEO</span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 text-[#FFE3FF]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/30 text-[#FFE3FF]">
                               {pillar.no}
                             </span>
                           </div>
 
                           {/* Visual Illustration Frame */}
                           <div
-                            className="relative my-3 flex-1 rounded-2xl border border-white/10 overflow-hidden flex flex-col items-center justify-center p-5"
+                            className="relative my-4 flex-1 rounded-2xl border border-white/10 overflow-hidden flex flex-col items-center justify-center p-6"
                             style={{
                               background: `radial-gradient(circle at 30% 25%, ${pillar.accentFrom}38 0%, ${pillar.accentTo}26 48%, rgba(8,2,18,0.92) 100%)`,
                             }}
                           >
-                            {/* Subtle grid */}
                             <div
                               className="pointer-events-none absolute inset-0 opacity-20"
                               style={{
@@ -391,29 +404,27 @@ export default function SeoGeoPage() {
 
                             {/* Glowing Icon Medallion */}
                             <div
-                              className="relative h-20 w-20 rounded-2xl bg-[#FFFCFF] flex items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+                              className="relative h-24 w-24 rounded-2xl bg-[#FFFCFF] flex items-center justify-center"
                               style={{
-                                boxShadow: `0 14px 36px rgba(4,1,10,0.55), 0 0 32px ${pillar.accentFrom}55`,
+                                boxShadow: `0 16px 40px rgba(4,1,10,0.55), 0 0 36px ${pillar.accentFrom}55`,
                               }}
                             >
-                              <Icon size={36} className="text-[#4C1D95]" strokeWidth={2} />
+                              <Icon size={42} className="text-[#4C1D95]" strokeWidth={2} />
                             </div>
 
-                            <span className="relative mt-4 px-3 py-1 rounded-full bg-[#090214]/75 border border-white/15 text-[11px] font-medium text-[#FFE3FF]/90 text-center">
+                            <span className="relative mt-5 px-3.5 py-1 rounded-full bg-[#090214]/75 border border-white/15 text-xs font-medium text-[#FFE3FF]/90 text-center">
                               {pillar.frontTag}
                             </span>
                           </div>
 
                           {/* Title + Footer */}
                           <div>
-                            <h2 className="font-display font-bold text-xl sm:text-[22px] text-[#FFFCFF] leading-tight">
+                            <h2 className="font-display font-bold text-2xl text-[#FFFCFF] leading-tight">
                               {pillar.title}
                             </h2>
-                            <p className="mt-1 text-xs sm:text-sm text-white/65">
-                              {pillar.subtitle}
-                            </p>
+                            <p className="mt-1.5 text-sm text-white/65">{pillar.subtitle}</p>
 
-                            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
+                            <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
                               <span>Hover for details</span>
                               <span className="h-7 w-7 rounded-full bg-[#CA7AFF]/20 border border-[#CA7AFF]/40 flex items-center justify-center text-[#FFE3FF]">
                                 <ArrowUpRight size={13} />
@@ -422,15 +433,14 @@ export default function SeoGeoPage() {
                           </div>
                         </div>
 
-                        {/* ============ CARD BACK (Holographic Iridescent Violet Flip) ============ */}
+                        {/* ============ CARD BACK (ONLY BULLET POINTS) ============ */}
                         <div
-                          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[26px] border border-[#FFE3FF]/45 p-5 sm:p-6 flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.8),0_0_45px_rgba(202,122,255,0.35)]"
+                          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[28px] border border-[#FFE3FF]/45 p-7 sm:p-8 flex flex-col justify-center overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.8),0_0_45px_rgba(202,122,255,0.35)]"
                           style={{
                             background:
                               "linear-gradient(145deg, rgba(64,18,118,0.98) 0%, rgba(28,8,58,0.98) 46%, rgba(16,4,36,0.99) 100%)",
                           }}
                         >
-                          {/* Iridescent sheen overlay matching holographic back in reference */}
                           <div
                             className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full opacity-35 blur-2xl"
                             style={{
@@ -439,56 +449,24 @@ export default function SeoGeoPage() {
                           />
                           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/80 to-transparent" />
 
-                          <div className="relative z-10">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="px-2.5 py-1 rounded-full bg-[#FFFCFF]/12 border border-[#FFE3FF]/25 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#FFE3FF]">
-                                {pillar.badge}
-                              </span>
-                              <div className="h-9 w-9 rounded-xl bg-[#FFFCFF] text-[#4C1D95] flex items-center justify-center shadow-md">
-                                <Icon size={18} />
-                              </div>
-                            </div>
-
-                            <h3 className="mt-3.5 font-display font-bold text-xl text-[#FFFCFF]">
-                              {pillar.title}
-                            </h3>
-                            <p className="mt-2 text-xs sm:text-[13px] text-white/85 leading-relaxed">
-                              {pillar.backDesc}
-                            </p>
-
-                            <ul className="mt-4 space-y-2">
-                              {pillar.deliverables.map((item) => (
-                                <li key={item} className="flex items-start gap-2 text-xs text-white/90">
-                                  <CheckCircle2
-                                    size={14}
-                                    className="text-emerald-300 shrink-0 mt-0.5"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="relative z-10 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-medium text-[#FFE3FF]/90 leading-snug">
-                              {pillar.impact}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                openContactModal();
-                              }}
-                              className="shrink-0 h-9 px-3.5 rounded-full bg-[#FFFCFF] text-[#4C1D95] hover:bg-[#FFE3FF] text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
-                            >
-                              <span>Audit</span>
-                              <ArrowUpRight size={13} />
-                            </button>
-                          </div>
+                          <ul className="relative z-10 space-y-4">
+                            {pillar.deliverables.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-3 text-sm sm:text-[15px] text-white/95 leading-snug"
+                              >
+                                <CheckCircle2
+                                  size={18}
+                                  className="text-emerald-300 shrink-0 mt-0.5"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
