@@ -289,7 +289,7 @@ export default function ContactPage() {
             className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5.2rem] break-words max-w-4xl"
           >
             Let&apos;s talk about{" "}
-            <span className="italic font-light violet-text-gradient">your growth.</span>
+            <span className="violet-text-gradient">your growth.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}

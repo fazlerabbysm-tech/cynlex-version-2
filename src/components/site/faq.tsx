@@ -66,7 +66,7 @@ export default function FAQ() {
             >
               Frequent
               <br />
-              <span className="font-light italic violet-text-gradient">questions.</span>
+              <span className="violet-text-gradient">questions.</span>
             </motion.h2>
           </div>
 

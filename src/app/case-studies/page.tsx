@@ -328,7 +328,7 @@ export default function CaseStudiesIndexPage() {
             className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5rem] break-words max-w-4xl"
           >
             Real businesses. Real numbers.{" "}
-            <span className="italic font-light violet-text-gradient">Real growth.</span>
+            <span className="violet-text-gradient">Real growth.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 25 }}
@@ -456,7 +456,7 @@ export default function CaseStudiesIndexPage() {
             className="font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
           >
             Want results like{" "}
-            <span className="italic font-light violet-text-gradient">these?</span>
+            <span className="violet-text-gradient">these?</span>
           </motion.h2>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button

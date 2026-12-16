@@ -113,7 +113,7 @@ export default function BlogArchivePage() {
                 className="font-display font-bold tracking-[-0.035em] leading-[0.98] text-4xl sm:text-5xl lg:text-6xl text-[#FFFCFF]"
               >
                 Playbooks for{" "}
-                <span className="italic font-light violet-text-gradient">
+                <span className="violet-text-gradient">
                   measurable growth.
                 </span>
               </motion.h1>
@@ -250,7 +250,7 @@ export default function BlogArchivePage() {
               </span>
               <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-[#FFFCFF] tracking-tight">
                 More from{" "}
-                <span className="italic font-light violet-text-gradient">our journal</span>
+                <span className="violet-text-gradient">our journal</span>
               </h2>
             </div>
 
@@ -449,7 +449,7 @@ export default function BlogArchivePage() {
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.03em] leading-[0.98] text-4xl md:text-6xl">
             Want our team to{" "}
-            <span className="italic font-light violet-text-gradient">execute this for you?</span>
+            <span className="violet-text-gradient">execute this for you?</span>
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/70 max-w-xl mx-auto">
             Book a free 30-minute growth audit or explore our transparent packages built for

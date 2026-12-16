@@ -70,7 +70,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[10vw] md:text-[7vw] lg:text-[5.5vw] break-words max-w-4xl"
           >
-            Help us put Bangladesh on the <span className="text-[#CA7AFF] italic font-light">digital map</span>
+            Help us put Bangladesh on the <span className="text-[#CA7AFF]">digital map</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -104,7 +104,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-16"
           >
-            Join the <span className="text-[#CA7AFF] italic font-light">team</span>
+            Join the <span className="text-[#CA7AFF]">team</span>
           </motion.h2>
 
           <div className="space-y-6">
@@ -198,7 +198,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-16"
           >
-            Benefits &amp; <span className="text-[#CA7AFF] italic font-light">perks</span>
+            Benefits &amp; <span className="text-[#CA7AFF]">perks</span>
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -244,7 +244,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-12"
           >
-            How we <span className="text-[#CA7AFF] italic font-light">work</span>
+            How we <span className="text-[#CA7AFF]">work</span>
           </motion.h2>
 
           <div className="space-y-6">
@@ -279,7 +279,7 @@ export default function CareersPage() {
             transition={{ duration: 0.8 }}
             className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
           >
-            Ready to <span className="text-[#CA7AFF] italic font-light">apply?</span>
+            Ready to <span className="text-[#CA7AFF]">apply?</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

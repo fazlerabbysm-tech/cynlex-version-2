@@ -301,7 +301,7 @@ export default function BlogDetailPage({ post }: Props) {
               {post.quote && (
                 <div className="p-7 sm:p-9 rounded-3xl violet-glass-card">
                   <Quote size={30} className="text-[#CA7AFF]/50 mb-4" />
-                  <blockquote className="font-display text-xl sm:text-2xl text-[#FFFCFF] leading-relaxed italic">
+                  <blockquote className="font-display text-xl sm:text-2xl text-[#FFFCFF] leading-relaxed">
                     &ldquo;{post.quote.text}&rdquo;
                   </blockquote>
                   <p className="mt-4 pt-4 border-t border-[#CA7AFF]/20 font-mono text-xs tracking-[0.16em] uppercase text-[#CA7AFF]">

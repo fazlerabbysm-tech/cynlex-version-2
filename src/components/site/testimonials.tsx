@@ -252,7 +252,7 @@ export default function Testimonials() {
               className="font-display font-bold tracking-[-0.03em] leading-[0.96] text-4xl sm:text-5xl md:text-6xl text-[#FFFCFF]"
             >
               What our clients{" "}
-              <span className="font-light italic violet-text-gradient">say about us</span>
+              <span className="violet-text-gradient">say about us</span>
             </motion.h2>
           </div>
 

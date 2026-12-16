@@ -55,7 +55,7 @@ export default function Process() {
         >
           Our process,
           <br />
-          <span className="font-light italic">unhurried.</span>
+          <span className="font-light">unhurried.</span>
         </motion.h2>
 
         {/* Single-line horizontal timeline */}

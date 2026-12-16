@@ -157,7 +157,7 @@ export default function ReferAndEarnPage() {
             className="mt-6 font-display font-bold tracking-[-0.035em] leading-[0.95] text-4xl sm:text-6xl lg:text-[4.6rem] text-[#FFFCFF]"
           >
             Refer a client.{" "}
-            <span className="italic font-light violet-text-gradient">
+            <span className="violet-text-gradient">
               Earn growing profit share.
             </span>
           </motion.h1>
@@ -229,7 +229,7 @@ export default function ReferAndEarnPage() {
               </span>
               <h2 className="mt-2 font-display font-bold text-2xl sm:text-4xl text-[#FFFCFF] tracking-tight">
                 More referrals,{" "}
-                <span className="italic font-light violet-text-gradient">higher percentage.</span>
+                <span className="violet-text-gradient">higher percentage.</span>
               </h2>
             </div>
 
@@ -297,7 +297,7 @@ export default function ReferAndEarnPage() {
               </span>
               <h2 className="mt-2.5 font-display font-bold text-3xl sm:text-4xl text-[#FFFCFF] tracking-tight">
                 Start earning with{" "}
-                <span className="italic font-light violet-text-gradient">Cynlex Digital</span>
+                <span className="violet-text-gradient">Cynlex Digital</span>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-white/70 max-w-xl mx-auto">
                 Leave your phone number and email below. We&apos;ll register you as an official

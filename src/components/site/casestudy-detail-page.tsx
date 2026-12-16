@@ -367,7 +367,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                       </span>
                       <h2 className="mt-2 font-display font-bold tracking-[-0.025em] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF]">
                         Inside the{" "}
-                        <span className="italic font-light violet-text-gradient">
+                        <span className="violet-text-gradient">
                           transformation
                         </span>
                       </h2>
@@ -472,7 +472,7 @@ export default function CaseStudyDetailPage({ caseStudy }: Props) {
                 {/* Editorial Pull Quote */}
                 <div className="mt-8 p-7 sm:p-9 rounded-3xl violet-glass-card relative overflow-hidden">
                   <Quote size={34} className="text-[#CA7AFF]/45 mb-4" />
-                  <blockquote className="font-display text-xl sm:text-2xl text-[#FFFCFF] leading-relaxed italic">
+                  <blockquote className="font-display text-xl sm:text-2xl text-[#FFFCFF] leading-relaxed">
                     &ldquo;{caseStudy.testimonial.quote}&rdquo;
                   </blockquote>
                   <div className="mt-5 pt-4 border-t border-[#CA7AFF]/20">

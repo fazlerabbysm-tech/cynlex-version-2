@@ -215,7 +215,7 @@ export default function AboutPage() {
             className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5.2rem] break-words max-w-4xl"
           >
             Results first,{" "}
-            <span className="italic font-light violet-text-gradient">always.</span>
+            <span className="violet-text-gradient">always.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 25 }}
@@ -272,7 +272,7 @@ export default function AboutPage() {
                 className="font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
               >
                 The People Behind{" "}
-                <span className="italic font-light violet-text-gradient">Cynlex</span>
+                <span className="violet-text-gradient">Cynlex</span>
               </motion.h2>
             </div>
             <p className="text-sm sm:text-base text-white/65 max-w-md leading-relaxed">
@@ -301,7 +301,7 @@ export default function AboutPage() {
               </span>
               <h2 className="font-display font-bold tracking-[-0.03em] leading-[0.96] text-3xl sm:text-5xl md:text-6xl mb-8">
                 From freelance to{" "}
-                <span className="italic font-light violet-text-gradient">
+                <span className="violet-text-gradient">
                   Bangladesh&apos;s premier agency
                 </span>
               </h2>
@@ -321,7 +321,7 @@ export default function AboutPage() {
               {/* Founder Quote Glass Card */}
               <div className="mt-9 p-7 sm:p-8 rounded-3xl violet-glass-card relative">
                 <Quote size={28} className="text-[#CA7AFF]/50 mb-3" />
-                <blockquote className="italic text-[#FFFCFF] font-display text-xl sm:text-2xl leading-relaxed">
+                <blockquote className="text-[#FFFCFF] font-display text-xl sm:text-2xl leading-relaxed">
                   &ldquo;I started Cynlex with one mission — to help Bangladeshi businesses grow
                   online with real, measurable results. No fluff, no false promises — just honest
                   work that drives revenue.&rdquo;
@@ -426,7 +426,7 @@ export default function AboutPage() {
             Our Values
           </span>
           <h2 className="font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl mb-14">
-            What we <span className="italic font-light violet-text-gradient">believe</span>
+            What we <span className="violet-text-gradient">believe</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {values.map((v, i) => (
@@ -464,7 +464,7 @@ export default function AboutPage() {
           </span>
           <h2 className="mt-4 font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl">
             Ready to grow your{" "}
-            <span className="italic font-light violet-text-gradient">business?</span>
+            <span className="violet-text-gradient">business?</span>
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/65">
             Book a free 30-minute strategy call with our team. No strings attached.

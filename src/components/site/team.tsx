@@ -67,7 +67,7 @@ export default function Team() {
         >
           The hands
           <br />
-          <span className="font-light italic">behind the work.</span>
+          <span className="font-light">behind the work.</span>
         </motion.h2>
 
         {/* Team grid — creative staggered layout */}

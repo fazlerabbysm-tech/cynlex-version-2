@@ -301,7 +301,7 @@ export default function ServiceDetailPage({ service }: Props) {
               <div className="mt-4 font-display font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight leading-none text-[#CA7AFF]">
                 {service.caseStudyMetric}
               </div>
-              <blockquote className="mt-8 text-lg md:text-xl lg:text-2xl text-white/80 leading-relaxed font-display font-light italic">
+              <blockquote className="mt-8 text-lg md:text-xl lg:text-2xl text-white/80 leading-relaxed font-display">
                 &ldquo;{service.caseStudyQuote}&rdquo;
               </blockquote>
               <p className="mt-6 font-mono text-xs tracking-[0.2em] uppercase text-white/50">

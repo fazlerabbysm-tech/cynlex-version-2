@@ -150,7 +150,7 @@ export default function PortfolioIndexPage() {
                 className="font-display font-bold tracking-[-0.035em] leading-[0.93] text-[10vw] sm:text-[7.5vw] lg:text-[5rem] break-words"
               >
                 Real clients.{" "}
-                <span className="italic font-light violet-text-gradient">
+                <span className="violet-text-gradient">
                   Proven execution.
                 </span>
               </motion.h1>
@@ -202,7 +202,7 @@ export default function PortfolioIndexPage() {
               </span>
               <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#FFFCFF]">
                 Brands we{" "}
-                <span className="italic font-light violet-text-gradient">work with</span>
+                <span className="violet-text-gradient">work with</span>
               </h2>
             </div>
 
@@ -339,7 +339,7 @@ export default function PortfolioIndexPage() {
             className="mt-4 font-display font-bold tracking-[-0.03em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
           >
             Want to be our{" "}
-            <span className="italic font-light violet-text-gradient">next success story?</span>
+            <span className="violet-text-gradient">next success story?</span>
           </motion.h2>
           <p className="mt-5 text-base text-white/70 max-w-xl mx-auto">
             Choose one of our transparent growth packages or book a free strategy session to see

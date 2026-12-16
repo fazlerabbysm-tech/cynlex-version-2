@@ -62,7 +62,7 @@ export default function WhatWeDo() {
             >
               What can we
               <br />
-              <span className="italic font-light">do for you?</span>
+              <span className="font-light">do for you?</span>
             </motion.h2>
 
             <motion.p

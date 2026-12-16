@@ -368,7 +368,7 @@ export default function PackagesPage() {
             className="font-display font-bold tracking-[-0.035em] leading-[0.95] text-[9.5vw] sm:text-[7vw] lg:text-[4.6rem] break-words max-w-4xl"
           >
             Simple, clear packages for{" "}
-            <span className="italic font-light violet-text-gradient">every stage of growth.</span>
+            <span className="violet-text-gradient">every stage of growth.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 25 }}
@@ -543,7 +543,7 @@ export default function PackagesPage() {
               </span>
               <h2 className="mt-2 font-display font-bold text-3xl sm:text-4xl text-[#FFFCFF]">
                 Compare all 3 plans{" "}
-                <span className="italic font-light violet-text-gradient">at a glance</span>
+                <span className="violet-text-gradient">at a glance</span>
               </h2>
             </div>
 

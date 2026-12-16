@@ -95,7 +95,7 @@ export default function StatsValues() {
           >
             What drives
             <br />
-            <span className="font-light italic violet-text-gradient">us forward.</span>
+            <span className="violet-text-gradient">us forward.</span>
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
