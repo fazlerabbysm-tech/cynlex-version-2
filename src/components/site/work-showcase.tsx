@@ -158,7 +158,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
   return (
     <section
       id="work"
-      className="relative violet-section-dark text-white py-16 sm:py-20 md:py-24 overflow-hidden border-t border-[#CA7AFF]/20"
+      className="relative violet-section-dark text-white pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10 md:pb-12 overflow-hidden border-t border-[#CA7AFF]/20"
     >
       {/* Ambient right-side violet glow */}
       <div
@@ -237,9 +237,9 @@ export default function WorkShowcase({ onWorkClick }: Props) {
           {/* RIGHT COLUMN: 3-Column Vertical Staggered Auto-Scrolling Client Logo Wall */}
           <div className="lg:col-span-7">
             <div className="relative h-[560px] sm:h-[640px] md:h-[700px] overflow-hidden">
-              {/* Top & Bottom Obsidian Fade Masks */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#04010A] via-[#04010A]/75 to-transparent z-20" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04010A] via-[#04010A]/75 to-transparent z-20" />
+              {/* Minimal Top & Bottom Edge Feather Masks */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#04010A]/75 via-[#04010A]/20 to-transparent z-20" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#04010A]/70 via-[#04010A]/15 to-transparent z-20" />
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 h-full">
                 {/* Column 1 (Left) — scrolls UP seamlessly */}
