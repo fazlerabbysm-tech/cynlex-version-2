@@ -252,7 +252,7 @@ export default function MetaAdsPage() {
               transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 flex items-center justify-center lg:justify-end"
             >
-              <div className="relative w-full max-w-[480px] lg:max-w-[520px] aspect-square sm:aspect-[10/11] rounded-3xl border border-[#CA7AFF]/40 bg-[#041432] p-2 shadow-[0_24px_80px_rgba(168,85,247,0.28)] overflow-hidden">
+              <div className="relative w-full max-w-[480px] lg:max-w-[520px] aspect-square sm:aspect-[10/11] rounded-3xl border border-[#CA7AFF]/40 bg-[#120428] p-2 shadow-[0_24px_80px_rgba(168,85,247,0.32)] overflow-hidden">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent" />
                 <img
                   src="/images/meta-hero-icon.png"
