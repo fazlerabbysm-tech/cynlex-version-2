@@ -4,6 +4,7 @@ import { serviceDetails } from "@/data/services";
 import ServiceDetailPage from "@/components/site/service-detail-page";
 import WebDevelopmentPage from "@/components/site/web-development-page";
 import MetaAdsPage from "@/components/site/meta-ads-page";
+import GoogleAdsPage from "@/components/site/google-ads-page";
 import SeoGeoPage from "@/components/site/seo-geo-page";
 import PageShell from "@/components/site/page-shell";
 
@@ -47,6 +48,8 @@ export default async function ServicePage({
         <WebDevelopmentPage />
       ) : service.slug === "meta-ads" ? (
         <MetaAdsPage />
+      ) : service.slug === "google-ads" ? (
+        <GoogleAdsPage />
       ) : service.slug === "seo" ? (
         <SeoGeoPage />
       ) : (
