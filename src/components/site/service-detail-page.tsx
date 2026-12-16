@@ -17,7 +17,7 @@ interface Props {
  *    /services/<slug>, /portfolio/<slug>, /case-studies/<slug>
  */
 export default function ServiceDetailPage({ service }: Props) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Other services — used in "Explore more" section
   const otherServices = [
