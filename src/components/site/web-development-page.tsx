@@ -5,57 +5,44 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  Copy,
-  Layers,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
   Plus,
-  ShoppingBag,
   Sparkles,
-  Target,
-  Zap,
 } from "lucide-react";
 import WebDevSphere from "@/components/site/web-dev-sphere";
 
 const websiteTypes = [
   {
     no: "01",
-    icon: Target,
     title: "Lead-Generation Business Websites",
     badge: "Conversion-First",
-    desc: "Service, agency, clinic, real estate, and corporate websites structured around clear buyer journeys, trust proof, 1-tap WhatsApp buttons, and smart quote forms that turn visitors into booked calls.",
-    stacks: ["WordPress", "Next.js", "Wix"],
+    image: "/images/portfolio-agency-1.jpg",
   },
   {
     no: "02",
-    icon: ShoppingBag,
-    title: "E-Commerce Stores (Local + Global)",
+    title: "E-Commerce Stores (Local & Global)",
     badge: "bKash · Nagad · Stripe",
-    desc: "High-speed online stores with bKash, Nagad, SSL Commerz, Cash on Delivery (COD), Stripe, and PayPal — engineered for Bangladesh's 80%+ mobile buyers and international shoppers alike.",
-    stacks: ["Shopify", "WooCommerce", "Next.js"],
+    image: "/images/svc-ecommerce.jpg",
   },
   {
     no: "03",
-    icon: Zap,
     title: "High-Converting Ad Landing Pages",
-    badge: "Built for Meta & Google Ads",
-    desc: "Ultra-fast, distraction-free sales funnels and offer pages wired with Meta Pixel, Conversions API (CAPI), and GA4 tracking so every taka or dollar of ad spend brings higher ROAS.",
-    stacks: ["Next.js", "React", "WordPress"],
+    badge: "Meta & Google Ads Ready",
+    image: "/images/portfolio-aurora-1.jpg",
   },
   {
     no: "04",
-    icon: Layers,
-    title: "Custom Web Apps, Dashboards & SaaS",
-    badge: "Full-Stack Engineering",
-    desc: "Tailor-made portals, booking platforms, multi-vendor marketplaces, CRM dashboards, and scalable SaaS products built cleanly from the ground up with full source code ownership.",
-    stacks: ["Next.js", "React", "Node.js", "Laravel"],
+    title: "Custom Web Apps, Portals & SaaS",
+    badge: "Next.js · React · Node · Laravel",
+    image: "/images/portfolio-echo-1.jpg",
   },
   {
     no: "05",
-    icon: Copy,
-    title: "Ethical Website Cloning & Migration",
-    badge: "Clean Rebuild & Upgrade",
-    desc: "Love a proven website layout or want to move your existing site to a faster platform? We recreate and upgrade structures ethically using your own brand, copy, and assets — faster and SEO-safe.",
-    stacks: ["Any Platform → Modern Stack"],
+    title: "Website Redesign & Migration",
+    badge: "Speed & SEO Upgrade",
+    image: "/images/portfolio-maison-1.jpg",
   },
 ];
 
@@ -147,6 +134,8 @@ export default function WebDevelopmentPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [activePano, setActivePano] = useState(0);
+  const [panoPaused, setPanoPaused] = useState(false);
 
   useEffect(() => {
     if (hoveredStep !== null) return;
@@ -155,6 +144,14 @@ export default function WebDevelopmentPage() {
     }, 2600);
     return () => clearInterval(timer);
   }, [hoveredStep]);
+
+  useEffect(() => {
+    if (panoPaused) return;
+    const timer = setInterval(() => {
+      setActivePano((prev) => (prev + 1) % websiteTypes.length);
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [panoPaused]);
 
   const openContactModal = () => {
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
@@ -258,10 +255,10 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
 
-      {/* ============ 02. EVERY TYPE OF WEBSITE WE BUILD ============ */}
-      <section className="relative bg-[#04010A] py-16 sm:py-20 md:py-28 border-b border-[#CA7AFF]/20">
+      {/* ============ 02. WHAT WE BUILD — 3D PANORAMA VIEW ============ */}
+      <section className="relative overflow-hidden bg-[#04010A] py-16 sm:py-20 md:py-28 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 md:mb-14">
             <div>
               <span className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#CA7AFF] block mb-3">
                 What We Build
@@ -272,70 +269,112 @@ export default function WebDevelopmentPage() {
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={openContactModal}
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#CA7AFF] hover:text-[#FFE3FF] transition-colors cursor-pointer shrink-0"
-            >
-              <span>Discuss your project scope</span>
-              <ArrowUpRight size={16} />
-            </button>
+            {/* Panorama Navigation Arrows */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setActivePano((prev) => (prev - 1 + websiteTypes.length) % websiteTypes.length)
+                }
+                aria-label="Previous website type"
+                className="h-11 w-11 rounded-full border border-[#CA7AFF]/35 bg-[#120524]/85 text-[#FFE3FF] hover:border-[#DB84F9] hover:bg-[#A855F7]/25 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePano((prev) => (prev + 1) % websiteTypes.length)}
+                aria-label="Next website type"
+                className="h-11 w-11 rounded-full border border-[#CA7AFF]/35 bg-[#120524]/85 text-[#FFE3FF] hover:border-[#DB84F9] hover:bg-[#A855F7]/25 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* 3D Curved Panorama Stage */}
+          <div
+            onMouseEnter={() => setPanoPaused(true)}
+            onMouseLeave={() => setPanoPaused(false)}
+            className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full flex items-center justify-center [perspective:1400px] select-none"
+          >
             {websiteTypes.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.no}
-                  className={`group rounded-3xl p-7 flex flex-col justify-between border transition-all duration-300 ${
-                    idx === 4
-                      ? "md:col-span-2 lg:col-span-2 border-[#CA7AFF]/45 bg-gradient-to-br from-[#210844]/90 via-[#110426]/95 to-[#070112]/98"
-                      : "violet-glass-card"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      <div className="h-11 w-11 rounded-2xl bg-[#170034] border border-[#CA7AFF]/35 flex items-center justify-center text-[#CA7AFF] group-hover:text-[#FFE3FF] transition-colors">
-                        <Icon size={20} />
-                      </div>
-                      <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-[#CA7AFF]/25 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#FFE3FF]/85">
-                        {item.badge}
-                      </span>
-                    </div>
+              const total = websiteTypes.length;
+              let diff = idx - activePano;
+              if (diff > total / 2) diff -= total;
+              if (diff < -total / 2) diff += total;
 
-                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF] tracking-tight">
+              const abs = Math.abs(diff);
+              const isCenter = diff === 0;
+              const translateX = diff * 62;
+              const scale = isCenter ? 1 : abs === 1 ? 0.85 : 0.7;
+              const rotateY = diff * -16;
+              const opacity = isCenter ? 1 : abs === 1 ? 0.78 : 0.4;
+              const zIndex = 30 - abs * 10;
+
+              return (
+                <button
+                  key={item.no}
+                  type="button"
+                  onClick={() => setActivePano(idx)}
+                  style={{
+                    transform: `translate3d(${translateX}%, 0, 0) scale(${scale}) rotateY(${rotateY}deg)`,
+                    opacity,
+                    zIndex,
+                  }}
+                  className={`absolute w-[280px] sm:w-[400px] lg:w-[500px] h-[300px] sm:h-[360px] lg:h-[400px] rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none ${
+                    isCenter
+                      ? "border-2 border-[#CA7AFF]/70 shadow-[0_26px_80px_rgba(0,0,0,0.85),0_0_55px_rgba(168,85,247,0.32)]"
+                      : "border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
+                  }`}
+                  aria-label={item.title}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover"
+                  />
+
+                  {/* Obsidian-violet bottom gradient scrim */}
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(4,1,10,0.12) 0%, rgba(4,1,10,0.35) 50%, rgba(4,1,10,0.92) 100%)",
+                    }}
+                  />
+
+                  {/* Minimal Card Info: Badge + Title Only */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/40 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#FFE3FF] mb-2.5">
+                      <span>{item.no}</span>
+                      <span>·</span>
+                      <span>{item.badge}</span>
+                    </span>
+                    <h3 className="font-display font-bold text-lg sm:text-2xl text-[#FFFCFF] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-[15px] text-white/70 leading-relaxed">
-                      {item.desc}
-                    </p>
                   </div>
-
-                  <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-2">
-                      {item.stacks.map((st) => (
-                        <span
-                          key={st}
-                          className="px-2.5 py-1 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/25 text-[11px] font-medium text-[#E0B3FF]"
-                        >
-                          {st}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={openContactModal}
-                      className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.12em] uppercase text-[#CA7AFF] hover:text-[#FFFCFF] transition-colors cursor-pointer"
-                    >
-                      <span>Quote</span>
-                      <ArrowUpRight size={13} />
-                    </button>
-                  </div>
-                </article>
+                </button>
               );
             })}
+          </div>
+
+          {/* Panorama Pagination Dots */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {websiteTypes.map((item, idx) => (
+              <button
+                key={item.no}
+                type="button"
+                onClick={() => setActivePano(idx)}
+                aria-label={`Show ${item.title}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  activePano === idx
+                    ? "w-8 bg-[#CA7AFF] shadow-[0_0_10px_#CA7AFF]"
+                    : "w-2 bg-white/25 hover:bg-white/45"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </section>
