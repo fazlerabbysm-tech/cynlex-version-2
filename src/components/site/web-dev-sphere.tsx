@@ -324,11 +324,18 @@ const webPlatforms: WebTechPlatform[] = [
     accent: "#635BFF",
     renderIcon: () => (
       <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="#635BFF" />
-        <path
-          d="M19.8 12.6C18.8 11.9 17.4 11.6 16.1 11.6C13.7 11.6 12.2 12.8 12.2 14.6C12.2 17.5 16.8 17 16.8 18.8C16.8 19.5 16.1 19.9 15 19.9C13.6 19.9 12.2 19.3 11.3 18.7V21.7C12.4 22.3 13.8 22.6 15.2 22.6C18 22.6 19.8 21.3 19.8 19.1C19.8 15.9 15.2 16.5 15.2 14.8C15.2 14.2 15.7 13.8 16.7 13.8C17.8 13.8 18.9 14.2 19.8 14.7V12.6Z"
+        <rect x="3" y="3" width="26" height="26" rx="6.5" fill="#635BFF" />
+        <text
+          x="16"
+          y="22.5"
+          textAnchor="middle"
           fill="#FFFFFF"
-        />
+          fontSize="19"
+          fontWeight="900"
+          fontFamily="system-ui, -apple-system, sans-serif"
+        >
+          S
+        </text>
       </svg>
     ),
   },
@@ -346,13 +353,12 @@ const webPlatforms: WebTechPlatform[] = [
     accent: "#E2136E",
     renderIcon: () => (
       <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="#E2136E" />
-        <path
-          d="M10 10L16 14.5L22 10L18.5 19.5L13.5 22L10 10Z"
-          fill="#FFFFFF"
-          fillOpacity="0.95"
-        />
-        <path d="M16 14.5L18.5 19.5L13.5 22L16 14.5Z" fill="#F9A8D4" />
+        {/* bKash Origami Bird */}
+        <polygon points="5,6 16.5,14.5 10.5,18.5" fill="#E2136E" />
+        <polygon points="10.5,18.5 16.5,14.5 18.5,23 12,26" fill="#C8105E" />
+        <polygon points="16.5,14.5 23,11 18.5,23" fill="#E2136E" />
+        <polygon points="21.5,11.8 24.8,9 28.5,10.8 23.2,13.6" fill="#A80B4D" />
+        <polygon points="12,26 8.5,28 11.2,22.8" fill="#9E0A47" />
       </svg>
     ),
   },
