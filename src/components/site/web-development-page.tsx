@@ -11,8 +11,6 @@ import {
   MessageCircle,
   Plus,
   Rocket,
-  ShieldAlert,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Target,
@@ -110,23 +108,23 @@ const processSteps = [
 const featuredProjects = [
   {
     title: "BD71 Pet Shop",
+    logo: "/images/clients/bd71-pet.png",
     metric: "40%+ Sales Increase",
     tag: "E-Commerce Rebuild · bKash & Nagad",
-    desc: "Mobile-first e-commerce rebuild with 3-step checkout, bKash/Nagad/SSL Commerz integration, and under-2s load speed.",
     href: "/case-studies/bd71-pet-shop",
   },
   {
     title: "BD71Shop",
+    logo: "/images/clients/bd71shop.png",
     metric: "32,000+ Organic Customers",
     tag: "WordPress + SEO Foundation",
-    desc: "Scalable digital products storefront paired with clean technical SEO architecture that compounded organic demand.",
     href: "/case-studies/bd71shop",
   },
   {
     title: "Zaara's Beauty Lounge",
+    logo: "/images/clients/zaara-beauty.jpg",
     metric: "Consistent Local Bookings",
     tag: "Lead-Gen Website + Local SEO",
-    desc: "Conversion-focused service website with instant booking & WhatsApp lead capture for high-intent Dhaka clients.",
     href: "/portfolio/zaara-beauty-lounge",
   },
 ];
@@ -296,45 +294,99 @@ export default function WebDevelopmentPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
             {/* Typical Websites */}
-            <div className="rounded-3xl border border-white/10 bg-[#0A0316]/90 p-7 sm:p-9">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/12 border border-rose-500/30 text-xs font-semibold tracking-[0.14em] uppercase text-rose-300 mb-6">
-                <XCircle size={14} />
-                <span>Why Most Websites Fail to Convert</span>
+            <div className="relative rounded-3xl border border-rose-500/20 bg-gradient-to-b from-[#160718]/90 via-[#0B0314]/95 to-[#06010D]/98 p-7 sm:p-9 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/45 to-transparent" />
+              <div className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-rose-500/10 md:blur-3xl" />
+
+              <div>
+                <div className="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-11 w-11 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
+                      <XCircle size={20} />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-rose-300/85 block">
+                        Typical Agency Build
+                      </span>
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
+                        Why Most Websites Fail
+                      </h3>
+                    </div>
+                  </div>
+                  <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-rose-500/10 border border-rose-400/25 text-[11px] font-semibold text-rose-300">
+                    Conversion Leak
+                  </span>
+                </div>
+
+                <ul className="space-y-3">
+                  {painPoints.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.025] px-4 py-3.5"
+                    >
+                      <span className="mt-0.5 h-5 w-5 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
+                        <XCircle size={12} />
+                      </span>
+                      <span className="text-sm sm:text-[15px] text-white/75 leading-relaxed">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-4">
-                {painPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 h-5 w-5 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
-                      <XCircle size={12} />
-                    </span>
-                    <span className="text-sm sm:text-base text-white/70 leading-relaxed">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-medium text-rose-300/80">
+                <span>Outcome: Wasted ad clicks &amp; missed WhatsApp inquiries</span>
+              </div>
             </div>
 
             {/* Cynlex Lead-Engine Standard */}
-            <div className="rounded-3xl border border-[#CA7AFF]/50 bg-gradient-to-b from-[#24094A]/90 via-[#120428]/95 to-[#070112]/98 p-7 sm:p-9 shadow-[0_0_60px_rgba(168,85,247,0.2)]">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-xs font-semibold tracking-[0.14em] uppercase text-emerald-200 mb-6">
-                <Rocket size={14} />
-                <span>The Cynlex Lead-Engine Standard</span>
+            <div className="relative rounded-3xl border border-[#CA7AFF]/55 bg-gradient-to-b from-[#250A4C]/95 via-[#130429]/95 to-[#070112]/98 p-7 sm:p-9 flex flex-col justify-between overflow-hidden shadow-[0_24px_70px_rgba(168,85,247,0.24)]">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/80 to-transparent" />
+              <div className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full bg-[#CA7AFF]/20 md:blur-3xl" />
+
+              <div>
+                <div className="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-[#CA7AFF]/25">
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-11 w-11 rounded-2xl bg-emerald-400/15 border border-emerald-300/45 text-emerald-300 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(52,211,153,0.2)]">
+                      <Rocket size={20} />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-emerald-300 block">
+                        Cynlex Engineering
+                      </span>
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
+                        The Cynlex Lead-Engine Standard
+                      </h3>
+                    </div>
+                  </div>
+                  <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-[11px] font-semibold text-emerald-200">
+                    Lead Engine
+                  </span>
+                </div>
+
+                <ul className="space-y-3">
+                  {cynlexStandards.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-3 rounded-2xl border border-[#CA7AFF]/20 bg-white/[0.04] px-4 py-3.5"
+                    >
+                      <span className="mt-0.5 h-5 w-5 rounded-full bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 flex items-center justify-center shrink-0">
+                        <CheckCircle2 size={12} />
+                      </span>
+                      <span className="text-sm sm:text-[15px] text-[#FFFCFF]/92 leading-relaxed">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-4">
-                {cynlexStandards.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 h-5 w-5 rounded-full bg-emerald-400/20 border border-emerald-300/60 text-emerald-200 flex items-center justify-center shrink-0">
-                      <CheckCircle2 size={12} />
-                    </span>
-                    <span className="text-sm sm:text-base text-[#FFFCFF]/90 leading-relaxed">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+
+              <div className="mt-6 pt-4 border-t border-[#CA7AFF]/25 flex items-center justify-between text-xs font-semibold text-emerald-300">
+                <span>Outcome: Predictable leads, fast checkout &amp; higher ROAS</span>
+              </div>
             </div>
           </div>
         </div>
@@ -422,90 +474,7 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
 
-      {/* ============ 04. ETHICAL CLONING + STRICT CONTENT POLICY ============ */}
-      <section className="relative violet-section-dark py-16 sm:py-20 md:py-24 border-b border-[#CA7AFF]/20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-            {/* Ethical Website Cloning Card */}
-            <div className="rounded-3xl border border-[#CA7AFF]/35 bg-gradient-to-br from-[#1C073B]/92 via-[#0F0322]/96 to-[#070112]/98 p-7 sm:p-9">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="h-11 w-11 rounded-2xl bg-[#CA7AFF]/20 border border-[#CA7AFF]/45 flex items-center justify-center text-[#FFE3FF]">
-                  <ShieldCheck size={22} />
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#CA7AFF] block">
-                    Ethical Recreation &amp; Migration
-                  </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
-                    Ethical Website Cloning
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Seen a competitor or international website whose layout, speed, or conversion flow
-                you love? Or want to migrate your existing site to Next.js, WordPress, or Shopify?
-                We rebuild proven structures <strong className="text-[#FFFCFF]">ethically</strong>:
-              </p>
-
-              <ul className="mt-5 space-y-2.5 text-sm text-white/80">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 size={15} className="text-emerald-300 shrink-0" />
-                  <span>100% customized to your brand colors, logo, copy &amp; legal assets</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 size={15} className="text-emerald-300 shrink-0" />
-                  <span>Clean hand-written code or modern CMS — zero bloated ripped templates</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 size={15} className="text-emerald-300 shrink-0" />
-                  <span>Upgraded speed, mobile responsiveness &amp; lead-capture performance</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Strict Ethical Policy Card (No 18+ / Forbidden Sites) */}
-            <div className="rounded-3xl border border-amber-400/35 bg-gradient-to-br from-[#231206]/85 via-[#13061C]/96 to-[#070112]/98 p-7 sm:p-9">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="h-11 w-11 rounded-2xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center text-amber-300">
-                  <ShieldAlert size={22} />
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-amber-300 block">
-                    Our Values &amp; Boundaries
-                  </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
-                    Strict Ethical Project Policy
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Cynlex Digital is committed to building clean, trustworthy digital products. We
-                respectfully <strong className="text-[#FFFCFF]">do not accept or build</strong> any
-                projects involving:
-              </p>
-
-              <ul className="mt-5 space-y-2.5 text-sm text-white/80">
-                <li className="flex items-center gap-2.5">
-                  <XCircle size={15} className="text-rose-400 shrink-0" />
-                  <span>18+ / adult, explicit, or inappropriate content websites</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <XCircle size={15} className="text-rose-400 shrink-0" />
-                  <span>Gambling, online betting, casino, or prohibited platforms</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <XCircle size={15} className="text-rose-400 shrink-0" />
-                  <span>Phishing, copyright theft, scam, or unethical/forbidden projects</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 05. 4-STEP BUILD PROCESS ============ */}
+      {/* ============ 04. 4-STEP BUILD PROCESS ============ */}
       <section className="relative bg-[#04010A] py-16 sm:py-20 md:py-28 border-b border-[#CA7AFF]/20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
           <div className="max-w-2xl mb-12 md:mb-16">
@@ -577,21 +546,28 @@ export default function WebDevelopmentPage() {
                 className="group rounded-3xl violet-glass-card p-7 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-xs font-semibold text-emerald-200 mb-5">
-                    {proj.metric}
-                  </span>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="h-16 w-16 rounded-2xl bg-[#FFFCFF] p-2 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.35)] overflow-hidden shrink-0">
+                      <img
+                        src={proj.logo}
+                        alt={proj.title}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-xs font-semibold text-emerald-200">
+                      {proj.metric}
+                    </span>
+                  </div>
+
                   <h3 className="font-display font-bold text-2xl text-[#FFFCFF] group-hover:text-[#DB84F9] transition-colors">
                     {proj.title}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
+                  <p className="mt-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
                     {proj.tag}
-                  </p>
-                  <p className="mt-4 text-sm text-white/70 leading-relaxed">
-                    {proj.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#FFE3FF] group-hover:text-[#CA7AFF] transition-colors">
+                <div className="mt-7 pt-4 border-t border-white/10 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-[#FFE3FF] group-hover:text-[#CA7AFF] transition-colors">
                   <span>View Project</span>
                   <ArrowUpRight size={14} />
                 </div>
