@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { serviceDetails } from "@/data/services";
 import ServiceDetailPage from "@/components/site/service-detail-page";
+import WebDevelopmentPage from "@/components/site/web-development-page";
 import PageShell from "@/components/site/page-shell";
 
 export const dynamicParams = false;
@@ -18,12 +19,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = serviceDetails.find((s) => s.slug === slug);
-  if (!service) return { title: "Service not found — Katella Digital" };
+  if (!service) return { title: "Service not found — Cynlex Digital" };
   return {
-    title: `${service.name} — Katella Digital`,
+    title: `${service.name} — Cynlex Digital`,
     description: service.heroOutcome.slice(0, 160),
     openGraph: {
-      title: `${service.name} — Katella Digital`,
+      title: `${service.name} — Cynlex Digital`,
       description: service.heroOutcome.slice(0, 160),
       type: "website",
     },
@@ -40,7 +41,11 @@ export default async function ServicePage({
   if (!service) notFound();
   return (
     <PageShell>
-      <ServiceDetailPage service={service} />
+      {service.slug === "web-development" ? (
+        <WebDevelopmentPage />
+      ) : (
+        <ServiceDetailPage service={service} />
+      )}
     </PageShell>
   );
 }
