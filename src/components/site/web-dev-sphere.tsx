@@ -383,6 +383,8 @@ export default function WebDevSphere() {
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hovered, setHovered] = useState<WebTechPlatform | null>(null);
   const [selected, setSelected] = useState<WebTechPlatform | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeIdxRef = useRef(0);
 
   const stateRef = useRef({
     angle: -Math.PI * 0.15,
@@ -424,16 +426,31 @@ export default function WebDevSphere() {
         s.angle += s.speed * dt;
 
         const radius = stage.clientWidth * 0.5;
+        let bestIdx = 0;
+        let minCos = Infinity;
 
         for (let i = 0; i < total; i++) {
           const el = itemRefs.current[i];
-          if (!el) continue;
-
           const theta = s.angle + (i / total) * Math.PI * 2;
-          const x = Math.cos(theta) * radius;
-          const y = Math.sin(theta) * radius;
+          const cosT = Math.cos(theta);
+          const sinT = Math.sin(theta);
+
+          // Closest to 9 o'clock inline middle (theta = PI -> cos = -1)
+          if (cosT < minCos) {
+            minCos = cosT;
+            bestIdx = i;
+          }
+
+          if (!el) continue;
+          const x = cosT * radius;
+          const y = sinT * radius;
 
           el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`;
+        }
+
+        if (bestIdx !== activeIdxRef.current) {
+          activeIdxRef.current = bestIdx;
+          setActiveIdx(bestIdx);
         }
       }
 
@@ -448,6 +465,8 @@ export default function WebDevSphere() {
     setSelected(null);
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
   };
+
+  const activePlatform = webPlatforms[activeIdx] ?? webPlatforms[0];
 
   return (
     <>
@@ -488,46 +507,78 @@ export default function WebDevSphere() {
             }}
           />
 
-          {/* Inner Solid/Gradient Glowing Core Circle (matching inner circle in reference) */}
-          <div
-            className="pointer-events-none absolute inset-[25%] rounded-full border border-[#FFE3FF]/25 shadow-[inset_0_0_60px_rgba(202,122,255,0.4),0_0_80px_rgba(168,85,247,0.35)] flex items-center justify-center"
+          {/* Inner Solid/Gradient Glowing Core Circle — auto-displays the inline-middle icon */}
+          <button
+            type="button"
+            onClick={() => setSelected(activePlatform)}
+            className="absolute inset-[25%] rounded-full border border-[#FFE3FF]/30 shadow-[inset_0_0_60px_rgba(202,122,255,0.42),0_0_80px_rgba(168,85,247,0.38)] flex items-center justify-center cursor-pointer group focus:outline-none"
             style={{
               background:
                 "radial-gradient(circle at 30% 30%, rgba(202,122,255,0.58) 0%, rgba(125,83,195,0.52) 48%, rgba(45,9,94,0.92) 100%)",
             }}
+            aria-label={`View ${activePlatform.name} details`}
           >
-            {/* Subtle glowing core rings */}
-            <div className="w-[74%] h-[74%] rounded-full border border-white/10" />
-          </div>
+            {/* Subtle glowing core ring */}
+            <div className="pointer-events-none absolute inset-[13%] rounded-full border border-white/15" />
+
+            {/* Auto-synced Centerpiece Icon & Label */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePlatform.id}
+                initial={{ opacity: 0, scale: 0.84 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.88 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 flex flex-col items-center justify-center text-center px-4 lg:-translate-x-[10%]"
+              >
+                <div className="h-16 w-16 sm:h-20 sm:w-20 lg:h-28 lg:w-28 xl:h-32 xl:w-32 rounded-3xl bg-[#FFFCFF] flex items-center justify-center shadow-[0_18px_45px_rgba(4,1,10,0.55),0_0_40px_rgba(202,122,255,0.55)] group-hover:scale-105 transition-transform duration-300">
+                  <div className="scale-125 sm:scale-150 lg:scale-[2.1] xl:scale-[2.35]">
+                    {activePlatform.renderIcon()}
+                  </div>
+                </div>
+                <span className="mt-3 sm:mt-4 font-display font-bold text-sm sm:text-base lg:text-xl xl:text-2xl text-[#FFFCFF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                  {activePlatform.name}
+                </span>
+                <span className="hidden sm:block mt-0.5 text-[11px] lg:text-xs font-medium text-[#FFE3FF]/80">
+                  {activePlatform.category}
+                </span>
+              </motion.div>
+            </AnimatePresence>
+          </button>
 
           {/* 14 Clickable Real Tech Icons Orbiting Along the Dashed Ring */}
-          {webPlatforms.map((platform, idx) => (
-            <button
-              key={platform.id}
-              type="button"
-              ref={(el) => {
-                itemRefs.current[idx] = el;
-              }}
-              onClick={() => setSelected(platform)}
-              onMouseEnter={() => setHovered(platform)}
-              onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
-              className="absolute top-1/2 left-1/2 z-10 will-change-transform cursor-pointer focus:outline-none group"
-              aria-label={`View ${platform.name} details`}
-              title={platform.name}
-            >
-              <div
-                className={`h-12 w-12 sm:h-14 sm:w-14 lg:h-[68px] lg:w-[68px] xl:h-[76px] xl:w-[76px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-200 border ${
-                  hovered?.id === platform.id
-                    ? "scale-115 border-[#CA7AFF] shadow-[0_0_32px_rgba(202,122,255,0.95),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/60"
-                    : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
-                }`}
+          {webPlatforms.map((platform, idx) => {
+            const isMiddle = idx === activeIdx;
+            const isHovered = hovered?.id === platform.id;
+
+            return (
+              <button
+                key={platform.id}
+                type="button"
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                onClick={() => setSelected(platform)}
+                onMouseEnter={() => setHovered(platform)}
+                onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
+                className="absolute top-1/2 left-1/2 z-10 will-change-transform cursor-pointer focus:outline-none group"
+                aria-label={`View ${platform.name} details`}
+                title={platform.name}
               >
-                <div className="scale-90 sm:scale-105 lg:scale-115 xl:scale-125">
-                  {platform.renderIcon()}
+                <div
+                  className={`h-14 w-14 sm:h-16 sm:w-16 lg:h-[82px] lg:w-[82px] xl:h-[92px] xl:w-[92px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-300 border ${
+                    isHovered || isMiddle
+                      ? "scale-115 border-[#CA7AFF] shadow-[0_0_36px_rgba(202,122,255,0.95),0_12px_32px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/65"
+                      : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
+                  }`}
+                >
+                  <div className="scale-110 sm:scale-125 lg:scale-[1.45] xl:scale-[1.6]">
+                    {platform.renderIcon()}
+                  </div>
                 </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
 
