@@ -4,11 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Copy,
-  Globe,
   Layers,
   MessageCircle,
   Plus,
@@ -18,240 +16,10 @@ import {
   ShoppingBag,
   Sparkles,
   Target,
-  TrendingUp,
   XCircle,
   Zap,
 } from "lucide-react";
-
-interface TechStackItem {
-  id: string;
-  name: string;
-  category: string;
-  tagline: string;
-  whatWeBuild: string;
-  leadAdvantage: string;
-  bestFor: string;
-  accent: string;
-}
-
-const techStacks: TechStackItem[] = [
-  {
-    id: "wordpress",
-    name: "WordPress",
-    category: "CMS & WooCommerce",
-    tagline: "Flexible, SEO-ready websites you can manage effortlessly.",
-    whatWeBuild:
-      "Custom-themed business sites, WooCommerce stores with bKash/Nagad/SSL Commerz & Stripe, corporate portals, and content blogs.",
-    leadAdvantage:
-      "Fast landing page iterations, Yoast/RankMath SEO structure, instant WhatsApp & CRM lead forms.",
-    bestFor: "Service businesses, BD & global e-commerce, content-driven brands",
-    accent: "#38BDF8",
-  },
-  {
-    id: "shopify",
-    name: "Shopify",
-    category: "Global & DTC E-Commerce",
-    tagline: "High-converting online stores built to scale paid ad ROAS.",
-    whatWeBuild:
-      "Custom Shopify 2.0 storefronts, conversion-tuned product pages, upsell funnels, international checkout (Stripe/PayPal), and Pixel/CAPI sync.",
-    leadAdvantage:
-      "Frictionless mobile checkout engineered to cut cart abandonment and maximize ad return.",
-    bestFor: "Fashion, beauty, DTC brands selling locally or worldwide",
-    accent: "#34D399",
-  },
-  {
-    id: "wix",
-    name: "Wix",
-    category: "Fast Visual Launch",
-    tagline: "Clean, rapid-launch websites with simple visual editing.",
-    whatWeBuild:
-      "Polished Wix & Wix Studio sites for agencies, consultants, portfolios, clinics, and local service brands needing fast turnaround.",
-    leadAdvantage:
-      "Built-in booking flows, lead capture forms, and rapid campaign launch without heavy dev overhead.",
-    bestFor: "Consultants, local service providers, quick MVP launches",
-    accent: "#FBBF24",
-  },
-  {
-    id: "nextjs",
-    name: "Next.js",
-    category: "High-Speed Custom Web",
-    tagline: "Sub-second performance, elite SEO & app-grade UX.",
-    whatWeBuild:
-      "Bespoke brand websites, headless e-commerce, high-speed ad landing pages, and full-stack TypeScript web applications.",
-    leadAdvantage:
-      "90+ Lighthouse scores & instant page loads that keep mobile ad traffic from bouncing.",
-    bestFor: "Growth brands, SaaS, high-traffic e-commerce & conversion funnels",
-    accent: "#FFFFFF",
-  },
-  {
-    id: "react",
-    name: "React",
-    category: "Interactive Frontend",
-    tagline: "Dynamic interfaces, calculators & interactive user journeys.",
-    whatWeBuild:
-      "Interactive SPAs, custom quote calculators, client portals, booking interfaces, and component-driven design systems.",
-    leadAdvantage:
-      "Engaging multi-step interactive funnels that qualify prospects and boost form completion rates.",
-    bestFor: "Custom tools, interactive funnels, modern web interfaces",
-    accent: "#61DAFB",
-  },
-  {
-    id: "nodejs",
-    name: "Node.js",
-    category: "Scalable Backend & APIs",
-    tagline: "Real-time APIs, integrations & automation engines.",
-    whatWeBuild:
-      "Custom REST/GraphQL backends, payment gateway webhooks (bKash, Nagad, SSL Commerz, Stripe), CRM pipelines, and SaaS APIs.",
-    leadAdvantage:
-      "Instant lead routing to WhatsApp, email, Slack, or CRM so your sales team responds in seconds.",
-    bestFor: "SaaS backends, custom integrations, high-volume platforms",
-    accent: "#68A063",
-  },
-  {
-    id: "laravel",
-    name: "Laravel",
-    category: "Enterprise PHP & Portals",
-    tagline: "Rock-solid custom business systems, ERPs & marketplaces.",
-    whatWeBuild:
-      "Multi-vendor marketplaces, custom e-commerce engines, inventory & booking management systems, and secure enterprise web portals.",
-    leadAdvantage:
-      "Tailored business workflows, automated invoicing, and reliable high-security lead & order databases.",
-    bestFor: "Marketplaces, custom business portals, complex web applications",
-    accent: "#FF4D4D",
-  },
-];
-
-function TechBrandIcon({ id, active }: { id: string; active: boolean }) {
-  const glow = active ? "scale-110" : "opacity-85 group-hover:opacity-100";
-
-  if (id === "wordpress") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <circle cx="24" cy="24" r="20" stroke="#38BDF8" strokeWidth="2.8" />
-        <path
-          d="M11 19.5L17.6 37.2L22.5 23.5L19.5 15.5M26.5 15.5L32.2 33.5L36.8 20.5C37.4 18.7 36.8 16.4 35.4 15.3M15.8 15.5H22.2M26.8 15.5H32.2"
-          stroke="#38BDF8"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
-  if (id === "shopify") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <path
-          d="M13 15L10.5 38.5L34.5 42L38 15L13 15Z"
-          fill="#34D399"
-          fillOpacity="0.16"
-          stroke="#34D399"
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M19 15V12C19 9.2 21.2 7 24 7C26.8 7 29 9.2 29 12V15"
-          stroke="#34D399"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M27.5 23.5C26.2 22.5 24 22.3 22.5 23.2C21 24.1 21 26 22.8 26.8L25.8 28C27.6 28.8 27.8 31 26 32.2C24.2 33.4 21.8 33 20.5 31.8"
-          stroke="#34D399"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
-  if (id === "wix") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <path
-          d="M6 17L10.5 32L15 20L19.5 32L24 17"
-          stroke="#FBBF24"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M29.5 21V32" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
-        <circle cx="29.5" cy="16" r="1.8" fill="#FBBF24" />
-        <path
-          d="M34.5 21L42 32M42 21L34.5 32"
-          stroke="#FBBF24"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
-  if (id === "nextjs") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <circle cx="24" cy="24" r="20" fill="#0B0418" stroke="#FFFFFF" strokeWidth="2.4" />
-        <path d="M17 33V15L35 37" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M31 15V26" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
-  if (id === "react") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <circle cx="24" cy="24" r="3.4" fill="#61DAFB" />
-        <ellipse cx="24" cy="24" rx="18" ry="7.2" stroke="#61DAFB" strokeWidth="2.2" />
-        <ellipse cx="24" cy="24" rx="18" ry="7.2" transform="rotate(60 24 24)" stroke="#61DAFB" strokeWidth="2.2" />
-        <ellipse cx="24" cy="24" rx="18" ry="7.2" transform="rotate(120 24 24)" stroke="#61DAFB" strokeWidth="2.2" />
-      </svg>
-    );
-  }
-
-  if (id === "nodejs") {
-    return (
-      <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-        <path
-          d="M24 5L40.5 14.5V33.5L24 43L7.5 33.5V14.5L24 5Z"
-          fill="#68A063"
-          fillOpacity="0.16"
-          stroke="#68A063"
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18.5 30V18L29.5 30V18"
-          stroke="#68A063"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
-  // Laravel
-  return (
-    <svg viewBox="0 0 48 48" className={`w-7 h-7 transition-transform duration-300 ${glow}`} fill="none">
-      <path
-        d="M9 12L17 7.5L25 12V24L33 19.5L40 23.5V32.5L25 41L9 32V12Z"
-        fill="#FF4D4D"
-        fillOpacity="0.14"
-        stroke="#FF4D4D"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M17 16.5V31.5L25 36M25 24L33 28.5"
-        stroke="#FF4D4D"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+import WebDevSphere from "@/components/site/web-dev-sphere";
 
 const websiteTypes = [
   {
@@ -397,11 +165,7 @@ const otherServices = [
 ];
 
 export default function WebDevelopmentPage() {
-  const [selectedStackId, setSelectedStackId] = useState<string>("nextjs");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const selectedStack =
-    techStacks.find((t) => t.id === selectedStackId) || techStacks[0];
 
   const openContactModal = () => {
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
@@ -409,9 +173,9 @@ export default function WebDevelopmentPage() {
 
   return (
     <div className="clear-both">
-      {/* ============ 01. SPLIT INTERACTIVE HERO ============ */}
-      <section className="relative overflow-hidden bg-[#04010A] text-white pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 md:pb-28 border-b border-[#CA7AFF]/20">
-        {/* Ambient ultraviolet blooms (desktop blur, mobile lightweight radial) */}
+      {/* ============ 01. SPLIT INTERACTIVE HERO (MATCHING HOMEPAGE HERO STYLE) ============ */}
+      <section className="relative min-h-[92svh] flex items-center overflow-hidden bg-[#04010A] text-white pt-28 sm:pt-32 pb-16 sm:pb-20 border-b border-[#CA7AFF]/20">
+        {/* Ambient ultraviolet blooms */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
             className="absolute -top-32 -left-32 h-[480px] w-[480px] rounded-full md:blur-[140px] opacity-35"
@@ -420,17 +184,25 @@ export default function WebDevelopmentPage() {
             }}
           />
           <div
-            className="absolute bottom-0 -right-24 h-[520px] w-[520px] rounded-full md:blur-[150px] opacity-30"
+            className="absolute top-1/2 -right-24 -translate-y-1/2 h-[560px] w-[560px] rounded-full md:blur-[150px] opacity-35"
             style={{
               background: "radial-gradient(circle, #A855F7 0%, #572F88 45%, transparent 72%)",
             }}
           />
+          <div
+            className="absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(202, 122, 255, 0.8) 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
+            }}
+          />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* LEFT: Lead-Focused Positioning + Custom Quote CTAs */}
-            <div className="lg:col-span-6 flex flex-col items-start">
+        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            {/* LEFT: Clean Headline + Pitch + Dual CTAs (no pill clutter) */}
+            <div className="lg:col-span-5 flex flex-col items-start text-left">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -445,7 +217,7 @@ export default function WebDevelopmentPage() {
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display font-bold tracking-[-0.035em] leading-[1.0] text-4xl sm:text-5xl md:text-[56px] xl:text-[64px] text-[#FFFCFF]"
+                className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.6rem] xl:text-[4.2rem] text-[#FFFCFF]"
               >
                 Websites engineered to{" "}
                 <span className="violet-text-gradient">bring real leads.</span>
@@ -455,45 +227,18 @@ export default function WebDevelopmentPage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-6 text-base sm:text-lg text-white/75 leading-relaxed max-w-xl"
+                className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
               >
-                From <strong className="text-[#FFFCFF] font-semibold">WordPress, Shopify, and Wix</strong>{" "}
-                to custom{" "}
-                <strong className="text-[#FFFCFF] font-semibold">
-                  Next.js, React, Node.js, and Laravel
-                </strong>{" "}
-                — we build any kind of website tailored to your requirements, built for speed,
-                conversions, and measurable revenue in Bangladesh and worldwide.
+                From WordPress, Shopify, and Wix to custom Next.js, React, Node.js, and Laravel —
+                we build any kind of website tailored to your goals, engineered for conversions in
+                Bangladesh and worldwide.
               </motion.p>
 
-              {/* Quick Capability Pills */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.2 }}
-                className="mt-6 flex flex-wrap gap-2"
-              >
-                {[
-                  "Lead-Gen Architecture",
-                  "bKash / Nagad + Stripe",
-                  "Ethical Cloning & Redesign",
-                  "Under 2s Speed",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-[#CA7AFF]/25 text-xs font-medium text-white/85"
-                  >
-                    <CheckCircle2 size={12} className="text-emerald-300 shrink-0" />
-                    {tag}
-                  </span>
-                ))}
-              </motion.div>
-
-              {/* Dual Action Buttons — Custom Quote Only (No Fixed Prices) */}
+              {/* Dual Action Buttons — Custom Quote Only */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.26 }}
+                transition={{ duration: 0.65, delay: 0.22 }}
                 className="mt-9 flex flex-wrap items-center gap-3.5"
               >
                 <button
@@ -521,132 +266,14 @@ export default function WebDevelopmentPage() {
               </motion.div>
             </div>
 
-            {/* RIGHT: Interactive Clickable Tech Hub (WordPress, Shopify, Wix, Next.js, React, Node.js, Laravel) */}
+            {/* RIGHT: 3D Spinning Interactive Web Tech Globe (click any icon for details popup) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 flex items-center justify-center lg:justify-end"
             >
-              <div className="relative rounded-3xl border border-[#CA7AFF]/30 bg-gradient-to-b from-[#160530]/95 via-[#0D031F]/96 to-[#060110]/98 p-5 sm:p-7 shadow-[0_24px_80px_rgba(4,1,10,0.8),0_0_50px_rgba(168,85,247,0.16)] overflow-hidden">
-                {/* Top specular rim */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/65 to-transparent" />
-
-                {/* Hub Header */}
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div>
-                    <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#CA7AFF]">
-                      Interactive Tech Hub
-                    </p>
-                    <p className="text-xs sm:text-sm text-white/60 mt-0.5">
-                      Tap or hover any platform to see what we build
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-[11px] font-semibold text-emerald-200 whitespace-nowrap">
-                    <Globe size={12} />
-                    Any Stack
-                  </span>
-                </div>
-
-                {/* Clickable / Hoverable 7-Platform Icon Selector */}
-                <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 xl:grid-cols-7 gap-2.5">
-                  {techStacks.map((stack) => {
-                    const isActive = stack.id === selectedStack.id;
-                    return (
-                      <button
-                        key={stack.id}
-                        type="button"
-                        onClick={() => setSelectedStackId(stack.id)}
-                        onMouseEnter={() => setSelectedStackId(stack.id)}
-                        aria-pressed={isActive}
-                        className={`group relative flex flex-col items-center justify-center gap-2 py-3 px-2 rounded-2xl border transition-all duration-250 cursor-pointer ${
-                          isActive
-                            ? "bg-gradient-to-b from-[#2E0B5E] to-[#170433] border-[#DB84F9]/80 shadow-[0_0_24px_rgba(168,85,247,0.4)] -translate-y-0.5"
-                            : "bg-[#090216]/85 border-white/10 hover:border-[#CA7AFF]/45 hover:bg-[#14052B]"
-                        }`}
-                      >
-                        <TechBrandIcon id={stack.id} active={isActive} />
-                        <span
-                          className={`text-[10.5px] font-semibold tracking-tight leading-none ${
-                            isActive ? "text-[#FFFCFF]" : "text-white/65 group-hover:text-white"
-                          }`}
-                        >
-                          {stack.name}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Live Interactive Stack Preview Stage */}
-                <div className="mt-5 rounded-2xl border border-[#CA7AFF]/22 bg-[#06010F]/90 p-5 sm:p-6 min-h-[250px] flex flex-col justify-between">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={selectedStack.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex flex-col gap-4"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div className="h-11 w-11 rounded-xl bg-[#170034] border border-[#CA7AFF]/35 flex items-center justify-center shrink-0">
-                            <TechBrandIcon id={selectedStack.id} active />
-                          </div>
-                          <div>
-                            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF] leading-tight">
-                              {selectedStack.name}
-                            </h2>
-                            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
-                              {selectedStack.category}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span
-                          className="h-2.5 w-2.5 rounded-full mt-2 shrink-0"
-                          style={{
-                            backgroundColor: selectedStack.accent,
-                            boxShadow: `0 0 12px ${selectedStack.accent}`,
-                          }}
-                        />
-                      </div>
-
-                      <p className="text-sm sm:text-[15px] text-[#FFE3FF] font-medium">
-                        {selectedStack.tagline}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                        {selectedStack.whatWeBuild}
-                      </p>
-
-                      <div className="rounded-xl bg-emerald-400/10 border border-emerald-400/25 px-3.5 py-2.5 flex items-start gap-2.5">
-                        <TrendingUp size={15} className="text-emerald-300 shrink-0 mt-0.5" />
-                        <p className="text-xs sm:text-[13px] text-emerald-100 leading-snug">
-                          <strong className="font-semibold text-emerald-200">Lead-Gen Edge:</strong>{" "}
-                          {selectedStack.leadAdvantage}
-                        </p>
-                      </div>
-
-                      <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-xs text-white/55">
-                          <strong className="text-white/80 font-medium">Best for:</strong>{" "}
-                          {selectedStack.bestFor}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={openContactModal}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] uppercase text-[#DB84F9] hover:text-[#FFFCFF] transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Build with {selectedStack.name}</span>
-                          <ArrowRight size={13} />
-                        </button>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+              <WebDevSphere />
             </motion.div>
           </div>
         </div>
