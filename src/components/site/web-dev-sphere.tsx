@@ -378,41 +378,16 @@ const webPlatforms: WebTechPlatform[] = [
   },
 ];
 
-function computeFibonacciPoints(count: number) {
-  const pts: { x: number; y: number; z: number }[] = [];
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const y = 1 - (i / (count - 1)) * 2;
-    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = goldenAngle * i;
-    pts.push({
-      x: Math.cos(theta) * radiusAtY,
-      y,
-      z: Math.sin(theta) * radiusAtY,
-    });
-  }
-  return pts;
-}
-
-const basePoints = computeFibonacciPoints(webPlatforms.length);
-
 export default function WebDevSphere() {
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hovered, setHovered] = useState<WebTechPlatform | null>(null);
   const [selected, setSelected] = useState<WebTechPlatform | null>(null);
-  const [dragging, setDragging] = useState(false);
 
   const stateRef = useRef({
-    rotX: 0.22,
-    rotY: 0,
-    velX: 0.001,
-    velY: 0.0046,
-    isDragging: false,
+    angle: -Math.PI * 0.15,
+    speed: 0.0042,
     isHovering: false,
-    lastX: 0,
-    lastY: 0,
-    dragDistance: 0,
   });
 
   // Lock body scroll & close modal on Escape when popup is open
@@ -433,6 +408,7 @@ export default function WebDevSphere() {
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
+    const total = webPlatforms.length;
 
     const animate = (now: number) => {
       const dt = Math.min((now - lastTime) / 16.667, 2.5);
@@ -442,47 +418,22 @@ export default function WebDevSphere() {
       const stage = stageRef.current;
 
       if (stage && stage.clientWidth > 0) {
-        if (!s.isDragging) {
-          const targetVelY = s.isHovering ? 0.0016 : 0.0044;
-          const targetVelX = s.isHovering ? 0.0004 : 0.0009;
-          const ease = 1 - Math.pow(0.965, dt);
-          s.velY += (targetVelY - s.velY) * ease;
-          s.velX += (targetVelX - s.velX) * ease;
-          s.rotY += s.velY * dt;
-          s.rotX += s.velX * dt;
-        }
+        const targetSpeed = s.isHovering ? 0.001 : 0.0042;
+        const ease = 1 - Math.pow(0.94, dt);
+        s.speed += (targetSpeed - s.speed) * ease;
+        s.angle += s.speed * dt;
 
-        const size = Math.min(stage.clientWidth, stage.clientHeight);
-        const radius = size * 0.41;
-        const perspective = size * 1.65;
+        const radius = stage.clientWidth * 0.5;
 
-        const cosY = Math.cos(s.rotY);
-        const sinY = Math.sin(s.rotY);
-        const cosX = Math.cos(s.rotX);
-        const sinX = Math.sin(s.rotX);
-
-        for (let i = 0; i < basePoints.length; i++) {
+        for (let i = 0; i < total; i++) {
           const el = itemRefs.current[i];
           if (!el) continue;
 
-          const p = basePoints[i];
-          const x1 = p.x * cosY - p.z * sinY;
-          const z1 = p.z * cosY + p.x * sinY;
-          const y2 = p.y * cosX - z1 * sinX;
-          const z2 = z1 * cosX + p.y * sinX;
+          const theta = s.angle + (i / total) * Math.PI * 2;
+          const x = Math.cos(theta) * radius;
+          const y = Math.sin(theta) * radius;
 
-          const depth = perspective / (perspective - z2 * radius);
-          const x2d = x1 * radius * depth;
-          const y2d = y2 * radius * depth;
-
-          const norm = (z2 + 1) / 2;
-          const scale = 0.58 + norm * 0.58;
-          const opacity = 0.28 + norm * 0.72;
-          const zIndex = Math.round(norm * 100);
-
-          el.style.transform = `translate3d(${x2d.toFixed(2)}px, ${y2d.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-          el.style.opacity = opacity.toFixed(3);
-          el.style.zIndex = String(zIndex);
+          el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`;
         }
       }
 
@@ -493,88 +444,57 @@ export default function WebDevSphere() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Allow direct button clicks to still capture drag if moved
-    const s = stateRef.current;
-    s.isDragging = true;
-    s.lastX = e.clientX;
-    s.lastY = e.clientY;
-    s.dragDistance = 0;
-    s.velX = 0;
-    s.velY = 0;
-    setDragging(true);
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const s = stateRef.current;
-    if (!s.isDragging) return;
-    const dx = e.clientX - s.lastX;
-    const dy = e.clientY - s.lastY;
-    s.lastX = e.clientX;
-    s.lastY = e.clientY;
-    s.dragDistance += Math.hypot(dx, dy);
-
-    const rotDeltaY = dx * 0.0075;
-    const rotDeltaX = -dy * 0.0075;
-    s.rotY += rotDeltaY;
-    s.rotX += rotDeltaX;
-    s.velY = rotDeltaY;
-    s.velX = rotDeltaX;
-  };
-
-  const onPointerUp = () => {
-    stateRef.current.isDragging = false;
-    setDragging(false);
-  };
-
-  const handleIconClick = (platform: WebTechPlatform) => {
-    // Ignore click if the user was dragging to spin the globe
-    if (stateRef.current.dragDistance > 8) return;
-    setSelected(platform);
-  };
-
   const openQuoteModal = () => {
     setSelected(null);
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center w-full select-none">
-      {/* Interactive 3D Web Tech Sphere Stage */}
+    <div className="relative flex items-center justify-center lg:justify-end w-full select-none py-4 sm:py-6 lg:py-0">
+      {/* Auto-Rotating Orbital Tech Wheel (Right-anchored on desktop like reference) */}
       <div
         ref={stageRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
         onMouseEnter={() => {
           stateRef.current.isHovering = true;
         }}
         onMouseLeave={() => {
           stateRef.current.isHovering = false;
-          stateRef.current.isDragging = false;
-          setDragging(false);
           setHovered(null);
         }}
-        className={`relative w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[580px] aspect-square touch-none flex items-center justify-center ${
-          dragging ? "cursor-grabbing" : "cursor-grab"
-        }`}
-        aria-label="Interactive 3D web development tech globe — click any icon for details or drag to spin"
+        className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[540px] lg:h-[540px] xl:w-[620px] xl:h-[620px] lg:translate-x-[20%] xl:translate-x-[22%] flex items-center justify-center shrink-0"
+        aria-label="Auto-rotating web development tech stack orbit — click any icon for details"
       >
-        {/* Volumetric Obsidian-Violet Ambient Aura behind the Globe */}
+        {/* Ambient Violet Glow behind the Orbital Core */}
         <div
-          className="pointer-events-none absolute inset-[8%] rounded-full md:blur-[70px] opacity-75"
+          className="pointer-events-none absolute inset-[6%] rounded-full md:blur-[64px] opacity-75"
           style={{
             background:
-              "radial-gradient(circle, rgba(202,122,255,0.42) 0%, rgba(125,83,195,0.22) 45%, rgba(23,0,52,0) 75%)",
+              "radial-gradient(circle, rgba(202,122,255,0.38) 0%, rgba(125,83,195,0.2) 50%, rgba(23,0,52,0) 76%)",
           }}
         />
 
-        {/* Subtle geometric orbital halo rings */}
-        <div className="pointer-events-none absolute inset-[12%] rounded-full border border-[#CA7AFF]/15" />
-        <div className="pointer-events-none absolute inset-[24%] rounded-full border border-dashed border-[#CA7AFF]/12" />
+        {/* Outer Dashed Orbital Track where icons auto-rotate */}
+        <div className="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#CA7AFF]/45" />
 
-        {/* 14 Clickable Floating 3D Icon Orbs */}
+        {/* Outer Translucent Violet Halo Disc */}
+        <div
+          className="pointer-events-none absolute inset-[12%] rounded-full border border-[#CA7AFF]/25"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(168,85,247,0.22) 0%, rgba(125,83,195,0.12) 65%, rgba(59,11,120,0.06) 100%)",
+          }}
+        />
+
+        {/* Inner Solid/Gradient Glowing Core Circle */}
+        <div
+          className="pointer-events-none absolute inset-[26%] rounded-full border border-[#FFE3FF]/25 shadow-[inset_0_0_48px_rgba(202,122,255,0.35),0_0_65px_rgba(168,85,247,0.32)]"
+          style={{
+            background:
+              "radial-gradient(circle at 32% 32%, rgba(202,122,255,0.52) 0%, rgba(125,83,195,0.48) 45%, rgba(45,9,94,0.88) 100%)",
+          }}
+        />
+
+        {/* 14 Clickable Real Tech Icons Orbiting Along the Dashed Ring */}
         {webPlatforms.map((platform, idx) => (
           <button
             key={platform.id}
@@ -582,36 +502,24 @@ export default function WebDevSphere() {
             ref={(el) => {
               itemRefs.current[idx] = el;
             }}
-            onClick={() => handleIconClick(platform)}
+            onClick={() => setSelected(platform)}
             onMouseEnter={() => setHovered(platform)}
             onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
-            className="absolute top-1/2 left-1/2 will-change-transform cursor-pointer focus:outline-none"
+            className="absolute top-1/2 left-1/2 z-10 will-change-transform cursor-pointer focus:outline-none group"
             aria-label={`View ${platform.name} details`}
-            title={`${platform.name} — Click for details`}
+            title={platform.name}
           >
             <div
-              className={`h-14 w-14 sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-shadow duration-200 border ${
+              className={`h-11 w-11 sm:h-14 sm:w-14 lg:h-[62px] lg:w-[62px] xl:h-[68px] xl:w-[68px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-200 border ${
                 hovered?.id === platform.id
-                  ? "border-[#CA7AFF] shadow-[0_0_36px_rgba(202,122,255,0.9),0_14px_34px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/60"
-                  : "border-white/85 shadow-[0_12px_32px_rgba(4,1,10,0.6),0_0_24px_rgba(168,85,247,0.28)]"
+                  ? "scale-115 border-[#CA7AFF] shadow-[0_0_32px_rgba(202,122,255,0.95),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/60"
+                  : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
               }`}
             >
-              <div className="scale-105 sm:scale-110">{platform.renderIcon()}</div>
+              <div className="scale-90 sm:scale-105 lg:scale-110">{platform.renderIcon()}</div>
             </div>
           </button>
         ))}
-      </div>
-
-      {/* Subtle Interactive Hint Pill below Globe */}
-      <div className="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#140529]/85 border border-[#CA7AFF]/25 text-xs font-medium text-white/75">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF]" />
-        {hovered ? (
-          <span>
-            <strong className="text-[#FFFCFF]">{hovered.name}</strong> — Click for details
-          </span>
-        ) : (
-          <span>Click any icon for details · Drag to spin</span>
-        )}
       </div>
 
       {/* ============ CLICK-TO-OPEN PLATFORM DETAILS POPUP MODAL ============ */}
