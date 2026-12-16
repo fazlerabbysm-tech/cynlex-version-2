@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -145,6 +145,16 @@ const otherServices = [
 
 export default function WebDevelopmentPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (hoveredStep !== null) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % processSteps.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [hoveredStep]);
 
   const openContactModal = () => {
     window.dispatchEvent(new CustomEvent("open-contact-modal"));
@@ -354,29 +364,68 @@ export default function WebDevelopmentPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="rounded-3xl violet-glass-card p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="font-display font-bold text-3xl text-[#CA7AFF]">
-                      {step.step}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-semibold tracking-[0.12em] uppercase text-white/65">
-                      {step.duration}
-                    </span>
+            {processSteps.map((step, idx) => {
+              const isFlipped = hoveredStep !== null ? hoveredStep === idx : activeStep === idx;
+
+              return (
+                <div
+                  key={step.step}
+                  onMouseEnter={() => setHoveredStep(idx)}
+                  onMouseLeave={() => setHoveredStep(null)}
+                  onClick={() => setHoveredStep((prev) => (prev === idx ? null : idx))}
+                  className="h-[260px] sm:h-[280px] [perspective:1200px] cursor-pointer"
+                >
+                  <div
+                    className={`relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] ${
+                      isFlipped ? "[transform:rotateY(180deg)]" : ""
+                    }`}
+                  >
+                    {/* FRONT: Step No + Duration + Title Only */}
+                    <div className="absolute inset-0 [backface-visibility:hidden] rounded-3xl violet-glass-card p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-display font-bold text-4xl text-[#CA7AFF]">
+                          {step.step}
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-semibold tracking-[0.12em] uppercase text-white/65">
+                          {step.duration}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="font-display font-bold text-2xl text-[#FFFCFF] leading-snug">
+                          {step.title}
+                        </h3>
+                        <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
+                          <span>Hover for details</span>
+                          <ArrowUpRight size={14} />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* BACK: Step Details */}
+                    <div
+                      className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-3xl border border-[#CA7AFF]/55 p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_20px_55px_rgba(168,85,247,0.28)]"
+                      style={{
+                        background:
+                          "linear-gradient(155deg, rgba(56,16,104,0.98) 0%, rgba(22,6,48,0.98) 52%, rgba(10,2,24,0.99) 100%)",
+                      }}
+                    >
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/75 to-transparent" />
+
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#CA7AFF]">
+                          {step.step} · {step.title}
+                        </span>
+                      </div>
+
+                      <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[#FFFCFF]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-white/70 leading-relaxed">
-                    {step.desc}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
