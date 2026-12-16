@@ -48,7 +48,7 @@ const services: ServiceItem[] = [
     shortTitle: "Meta Ads",
     desc: "Facebook & Instagram campaigns powered by weekly in-house creatives, precision targeting, and Conversions API (CAPI) ROAS tracking.",
     badge: "FB · IG · CAPI",
-    image: "/images/service-meta-ads.jpg",
+    image: "/images/service-meta-ads.jpg?v=2",
     pills: ["Facebook Ads", "Instagram", "CAPI Tracking"],
     visualType: "meta-logo",
   },
@@ -61,7 +61,7 @@ const services: ServiceItem[] = [
     shortTitle: "Google Ads",
     desc: "Search, Display, YouTube, and Performance Max campaigns engineered for revenue — capturing high-intent buyers the moment they search.",
     badge: "Search · YT · PMax",
-    image: "/images/service-google-ads.jpg",
+    image: "/images/service-google-ads.jpg?v=2",
     pills: ["Search", "YouTube", "Performance Max"],
     visualType: "google-ads-logo",
   },
@@ -74,7 +74,7 @@ const services: ServiceItem[] = [
     shortTitle: "SEO & GEO",
     desc: "Technical SEO, local Dhaka visibility, Bengali & English content clusters, and GEO to rank across Google, ChatGPT, and Perplexity.",
     badge: "Organic · AI Search",
-    image: "/images/service-seo.jpg",
+    image: "/images/service-seo.jpg?v=2",
     pills: ["Technical SEO", "Local Dhaka", "AI Search (GEO)"],
     visualType: "gsc-logo",
   },
@@ -151,16 +151,23 @@ function MiniBrandIcon({
 
   if (visualType === "google-ads-logo") {
     return (
-      <svg viewBox="0 0 64 64" className="w-5 h-5 shrink-0" fill="none">
+      <svg viewBox="0 0 48 48" className="w-5 h-5 shrink-0" fill="none">
         <path
-          d="M24.2 10.6L8.8 43.4C7.2 46.8 8.6 50.8 12 52.4C15.4 54 19.4 52.6 21 49.2L36.4 16.4C38 13 36.6 9 33.2 7.4C29.8 5.8 25.8 7.2 24.2 10.6Z"
-          fill="#FBBC04"
+          fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
         />
         <path
-          d="M39.8 10.6L55.2 43.4C56.8 46.8 55.4 50.8 52 52.4C48.6 54 44.6 52.6 43 49.2L27.6 16.4C26 13 27.4 9 30.8 7.4C34.2 5.8 38.2 7.2 39.8 10.6Z"
           fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
         />
-        <circle cx="15.2" cy="46.4" r="6.8" fill="#34A853" />
+        <path
+          fill="#FBBC05"
+          d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+        />
+        <path
+          fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+        />
       </svg>
     );
   }
