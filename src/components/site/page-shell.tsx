@@ -3,6 +3,7 @@
 import Navbar from "@/components/site/navbar";
 import Footer from "@/components/site/footer";
 import CursorGlow from "@/components/site/cursor-glow";
+import WaterEffect from "@/components/site/water-effect";
 
 interface PageShellProps {
   children: React.ReactNode;
@@ -33,6 +34,7 @@ export default function PageShell({ children }: PageShellProps) {
       </div>
 
       <CursorGlow />
+      <WaterEffect />
       <Navbar />
       <main className="flex-1 relative z-10">{children}</main>
       <Footer className="relative z-10" />

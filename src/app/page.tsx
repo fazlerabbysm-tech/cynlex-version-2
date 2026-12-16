@@ -11,6 +11,7 @@ import FinalCTA from "@/components/site/final-cta";
 import FAQ from "@/components/site/faq";
 import Footer from "@/components/site/footer";
 import CursorGlow from "@/components/site/cursor-glow";
+import WaterEffect from "@/components/site/water-effect";
 
 export default function Home() {
   return (
@@ -33,6 +34,7 @@ export default function Home() {
       </div>
 
       <CursorGlow />
+      <WaterEffect />
       <Navbar />
       <main className="flex-1 relative z-10">
         {/* 01 — Hero */}
