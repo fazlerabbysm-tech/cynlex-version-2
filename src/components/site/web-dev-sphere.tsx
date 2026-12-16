@@ -470,10 +470,8 @@ export default function WebDevSphere() {
 
   return (
     <>
-      {/* Auto-Rotating Orbital Tech Wheel:
-          - Mobile (<lg): centered full circle below hero copy
-          - Desktop (lg+): giant full-height half-circle anchored to the right edge of the hero */}
-      <div className="relative flex items-center justify-center w-full lg:w-auto lg:h-full lg:pointer-events-none select-none mt-10 lg:mt-0">
+      {/* Auto-Rotating Orbital Tech Wheel (Homepage Hero Size) */}
+      <div className="relative flex items-center justify-center lg:justify-end w-full select-none py-4 lg:py-0">
         <div
           ref={stageRef}
           onMouseEnter={() => {
@@ -483,12 +481,12 @@ export default function WebDevSphere() {
             stateRef.current.isHovering = false;
             setHovered(null);
           }}
-          className="pointer-events-auto relative w-[310px] h-[310px] sm:w-[420px] sm:h-[420px] lg:w-[740px] lg:h-[740px] xl:w-[860px] xl:h-[860px] 2xl:w-[920px] 2xl:h-[920px] lg:translate-x-[30%] xl:translate-x-[32%] flex items-center justify-center shrink-0"
+          className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] xl:w-[560px] xl:h-[560px] flex items-center justify-center shrink-0"
           aria-label="Auto-rotating web development tech stack orbit — click any icon for details"
         >
           {/* Ambient Violet Glow behind the Orbital Core */}
           <div
-            className="pointer-events-none absolute inset-[4%] rounded-full md:blur-[75px] opacity-80"
+            className="pointer-events-none absolute inset-[4%] rounded-full md:blur-[70px] opacity-80"
             style={{
               background:
                 "radial-gradient(circle, rgba(202,122,255,0.4) 0%, rgba(125,83,195,0.22) 50%, rgba(23,0,52,0) 76%)",
@@ -498,9 +496,9 @@ export default function WebDevSphere() {
           {/* Outer Dashed Orbital Track where icons auto-rotate */}
           <div className="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#CA7AFF]/45" />
 
-          {/* Outer Translucent Violet Halo Disc (matching outer light disc in reference) */}
+          {/* Outer Translucent Violet Halo Disc */}
           <div
-            className="pointer-events-none absolute inset-[9%] rounded-full border border-[#CA7AFF]/25"
+            className="pointer-events-none absolute inset-[10%] rounded-full border border-[#CA7AFF]/25"
             style={{
               background:
                 "radial-gradient(circle, rgba(168,85,247,0.24) 0%, rgba(125,83,195,0.14) 65%, rgba(59,11,120,0.08) 100%)",
@@ -511,7 +509,7 @@ export default function WebDevSphere() {
           <button
             type="button"
             onClick={() => setSelected(activePlatform)}
-            className="absolute inset-[25%] rounded-full border border-[#FFE3FF]/30 shadow-[inset_0_0_60px_rgba(202,122,255,0.42),0_0_80px_rgba(168,85,247,0.38)] flex items-center justify-center cursor-pointer group focus:outline-none"
+            className="absolute inset-[24%] rounded-full border border-[#FFE3FF]/30 shadow-[inset_0_0_55px_rgba(202,122,255,0.42),0_0_70px_rgba(168,85,247,0.38)] flex items-center justify-center cursor-pointer group focus:outline-none"
             style={{
               background:
                 "radial-gradient(circle at 30% 30%, rgba(202,122,255,0.58) 0%, rgba(125,83,195,0.52) 48%, rgba(45,9,94,0.92) 100%)",
@@ -519,7 +517,7 @@ export default function WebDevSphere() {
             aria-label={`View ${activePlatform.name} details`}
           >
             {/* Subtle glowing core ring */}
-            <div className="pointer-events-none absolute inset-[13%] rounded-full border border-white/15" />
+            <div className="pointer-events-none absolute inset-[12%] rounded-full border border-white/15" />
 
             {/* Auto-synced Centerpiece Icon & Label */}
             <AnimatePresence mode="wait">
@@ -529,17 +527,17 @@ export default function WebDevSphere() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.88 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 flex flex-col items-center justify-center text-center px-4 lg:-translate-x-[18%]"
+                className="relative z-10 flex flex-col items-center justify-center text-center px-4"
               >
-                <div className="h-16 w-16 sm:h-20 sm:w-20 lg:h-28 lg:w-28 xl:h-32 xl:w-32 rounded-3xl bg-[#FFFCFF] flex items-center justify-center shadow-[0_18px_45px_rgba(4,1,10,0.55),0_0_40px_rgba(202,122,255,0.55)] group-hover:scale-105 transition-transform duration-300">
-                  <div className="scale-125 sm:scale-150 lg:scale-[2.1] xl:scale-[2.35]">
+                <div className="h-14 w-14 sm:h-20 sm:w-20 lg:h-24 lg:w-24 rounded-3xl bg-[#FFFCFF] flex items-center justify-center shadow-[0_16px_40px_rgba(4,1,10,0.55),0_0_36px_rgba(202,122,255,0.55)] group-hover:scale-105 transition-transform duration-300">
+                  <div className="scale-115 sm:scale-150 lg:scale-[1.85]">
                     {activePlatform.renderIcon()}
                   </div>
                 </div>
-                <span className="mt-3 sm:mt-4 font-display font-bold text-sm sm:text-base lg:text-xl xl:text-2xl text-[#FFFCFF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                <span className="mt-2.5 sm:mt-3.5 font-display font-bold text-xs sm:text-base lg:text-lg xl:text-xl text-[#FFFCFF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
                   {activePlatform.name}
                 </span>
-                <span className="hidden sm:block mt-0.5 text-[11px] lg:text-xs font-medium text-[#FFE3FF]/80">
+                <span className="hidden sm:block mt-0.5 text-[11px] font-medium text-[#FFE3FF]/80">
                   {activePlatform.category}
                 </span>
               </motion.div>
@@ -566,13 +564,13 @@ export default function WebDevSphere() {
                 title={platform.name}
               >
                 <div
-                  className={`h-14 w-14 sm:h-16 sm:w-16 lg:h-[82px] lg:w-[82px] xl:h-[92px] xl:w-[92px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-300 border ${
+                  className={`h-12 w-12 sm:h-14 sm:w-14 lg:h-16 lg:w-16 xl:h-[72px] xl:w-[72px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-300 border ${
                     isHovered || isMiddle
-                      ? "scale-115 border-[#CA7AFF] shadow-[0_0_36px_rgba(202,122,255,0.95),0_12px_32px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/65"
+                      ? "scale-115 border-[#CA7AFF] shadow-[0_0_34px_rgba(202,122,255,0.95),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/65"
                       : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
                   }`}
                 >
-                  <div className="scale-110 sm:scale-125 lg:scale-[1.45] xl:scale-[1.6]">
+                  <div className="scale-95 sm:scale-110 lg:scale-120 xl:scale-130">
                     {platform.renderIcon()}
                   </div>
                 </div>

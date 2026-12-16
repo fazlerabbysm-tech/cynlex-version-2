@@ -174,7 +174,7 @@ export default function WebDevelopmentPage() {
   return (
     <div className="clear-both">
       {/* ============ 01. SPLIT INTERACTIVE HERO (MATCHING HOMEPAGE HERO STYLE) ============ */}
-      <section className="relative min-h-[92svh] flex flex-col lg:flex-row justify-center items-center overflow-hidden bg-[#04010A] text-white pt-28 sm:pt-32 pb-16 sm:pb-20 border-b border-[#CA7AFF]/20">
+      <section className="relative min-h-[92svh] flex items-center overflow-hidden bg-[#04010A] text-white pt-28 sm:pt-32 pb-16 sm:pb-20 border-b border-[#CA7AFF]/20">
         {/* Ambient ultraviolet blooms */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div
@@ -200,80 +200,83 @@ export default function WebDevelopmentPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
-          <div className="flex flex-col items-start text-left lg:max-w-[520px] xl:max-w-[580px]">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6"
-            >
-              <Sparkles size={14} className="text-[#CA7AFF]" />
-              <span>01 · Website Development — BD &amp; Global</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.6rem] xl:text-[4.2rem] text-[#FFFCFF]"
-            >
-              Websites engineered to{" "}
-              <span className="violet-text-gradient">bring real leads.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
-            >
-              From WordPress, Shopify, and Wix to custom Next.js, React, Node.js, and Laravel —
-              we build any kind of website tailored to your goals, engineered for conversions in
-              Bangladesh and worldwide.
-            </motion.p>
-
-            {/* Dual Action Buttons — Custom Quote Only */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.22 }}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
-            >
-              <button
-                type="button"
-                onClick={openContactModal}
-                className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary cursor-pointer"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            {/* LEFT: Clean Headline + Pitch + Dual CTAs */}
+            <div className="lg:col-span-5 flex flex-col items-start text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6"
               >
-                <span className="text-sm sm:text-base font-semibold tracking-wide">
-                  Get Custom Quote
-                </span>
-                <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#04010A] group-hover:text-[#FFE3FF] transition-colors duration-300">
-                  <ArrowUpRight size={18} strokeWidth={2.3} />
-                </span>
-              </button>
+                <Sparkles size={14} className="text-[#CA7AFF]" />
+                <span>01 · Website Development — BD &amp; Global</span>
+              </motion.div>
 
-              <a
-                href="https://wa.me/8801792112950"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/85 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300"
+              <motion.h1
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.6rem] xl:text-[4.2rem] text-[#FFFCFF]"
               >
-                <MessageCircle size={16} className="text-emerald-400" />
-                <span>Free Audit on WhatsApp</span>
-              </a>
+                Websites engineered to{" "}
+                <span className="violet-text-gradient">bring real leads.</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
+              >
+                From WordPress, Shopify, and Wix to custom Next.js, React, Node.js, and Laravel —
+                we build any kind of website tailored to your goals, engineered for conversions in
+                Bangladesh and worldwide.
+              </motion.p>
+
+              {/* Dual Action Buttons — Custom Quote Only */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.22 }}
+                className="mt-9 flex flex-wrap items-center gap-3.5"
+              >
+                <button
+                  type="button"
+                  onClick={openContactModal}
+                  className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary cursor-pointer"
+                >
+                  <span className="text-sm sm:text-base font-semibold tracking-wide">
+                    Get Custom Quote
+                  </span>
+                  <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#04010A] group-hover:text-[#FFE3FF] transition-colors duration-300">
+                    <ArrowUpRight size={18} strokeWidth={2.3} />
+                  </span>
+                </button>
+
+                <a
+                  href="https://wa.me/8801792112950"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/85 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300"
+                >
+                  <MessageCircle size={16} className="text-emerald-400" />
+                  <span>Free Audit on WhatsApp</span>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* RIGHT: Homepage-Sized Auto-Rotating Orbital Tech Wheel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 flex items-center justify-center lg:justify-end"
+            >
+              <WebDevSphere />
             </motion.div>
           </div>
         </div>
-
-        {/* RIGHT: Giant Full-Height Auto-Rotating Orbital Wheel anchored to right edge on desktop */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full lg:w-auto lg:absolute lg:inset-y-0 lg:right-0 lg:flex lg:items-center lg:pointer-events-none"
-        >
-          <WebDevSphere />
-        </motion.div>
       </section>
 
       {/* ============ 02. LEAD-GENERATION FIRST: PROBLEM VS CYNLEX STANDARD ============ */}
