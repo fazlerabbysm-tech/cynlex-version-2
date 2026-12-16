@@ -237,9 +237,9 @@ export default function WorkShowcase({ onWorkClick }: Props) {
           {/* RIGHT COLUMN: 3-Column Vertical Staggered Auto-Scrolling Client Logo Wall */}
           <div className="lg:col-span-7">
             <div className="relative h-[560px] sm:h-[640px] md:h-[700px] overflow-hidden">
-              {/* Minimal Top & Bottom Edge Feather Masks */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#04010A]/75 via-[#04010A]/20 to-transparent z-20" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#04010A]/70 via-[#04010A]/15 to-transparent z-20" />
+              {/* Balanced Top & Bottom Edge Fade Masks */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#04010A] via-[#04010A]/55 to-transparent z-20" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#04010A] via-[#04010A]/55 to-transparent z-20" />
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 h-full">
                 {/* Column 1 (Left) — scrolls UP seamlessly */}
