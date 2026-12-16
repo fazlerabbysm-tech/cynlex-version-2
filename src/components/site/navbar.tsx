@@ -37,6 +37,7 @@ const navItems: NavItem[] = [
       { label: "Blog", href: "/blog" },
       { label: "Refer & Earn", href: "/refer-and-earn" },
       { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
@@ -224,19 +225,8 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Right: Dual Rounded Pill Buttons */}
+          {/* Right: Primary CTA Pill Button */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/contact"
-              onMouseEnter={() => setOpenDropdown(null)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 border ${
-                pathname === "/contact"
-                  ? "bg-[#CA7AFF]/20 border-[#CA7AFF]/50 text-[#FFFCFF]"
-                  : "bg-[#1A0D30]/80 border-white/15 text-white/90 hover:border-[#CA7AFF]/55 hover:text-white hover:bg-[#231140]"
-              }`}
-            >
-              Contact
-            </Link>
             <button
               type="button"
               onMouseEnter={() => setOpenDropdown(null)}
@@ -334,21 +324,14 @@ export default function Navbar() {
                   </div>
                 ))}
 
-                <div className="pt-3 grid grid-cols-2 gap-3">
-                  <Link
-                    href="/contact"
-                    onClick={() => setMobileOpen(false)}
-                    className="py-3 px-4 rounded-full text-center text-sm font-semibold border border-white/15 bg-[#1A0D30] text-white"
-                  >
-                    Contact
-                  </Link>
+                <div className="pt-3">
                   <button
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
                       window.dispatchEvent(new CustomEvent("open-contact-modal"));
                     }}
-                    className="py-3 px-4 rounded-full text-center text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#C084FC]"
+                    className="w-full py-3 px-4 rounded-full text-center text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#C084FC]"
                   >
                     Get Started
                   </button>
