@@ -7,42 +7,52 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Layers,
   MessageCircle,
   Plus,
+  RefreshCw,
+  ShoppingBag,
   Sparkles,
+  Target,
+  Zap,
 } from "lucide-react";
 import WebDevSphere from "@/components/site/web-dev-sphere";
 
 const websiteTypes = [
   {
     no: "01",
+    icon: Target,
     title: "Lead-Generation Business Websites",
     badge: "Conversion-First",
-    image: "/images/web-build-business.jpg",
+    desc: "Service, agency, clinic, and corporate websites built around clear buyer journeys, 1-tap WhatsApp buttons, and smart quote forms.",
   },
   {
     no: "02",
+    icon: ShoppingBag,
     title: "E-Commerce Stores (Local & Global)",
     badge: "bKash · Nagad · Stripe",
-    image: "/images/web-build-ecommerce.svg",
+    desc: "High-speed online stores with bKash, Nagad, SSL Commerz, COD, Stripe, and PayPal — engineered for mobile checkout.",
   },
   {
     no: "03",
+    icon: Zap,
     title: "High-Converting Ad Landing Pages",
     badge: "Meta & Google Ads Ready",
-    image: "/images/web-build-landing.svg",
+    desc: "Ultra-fast, distraction-free funnels wired with Meta Pixel, CAPI, and GA4 tracking so every ad click converts better.",
   },
   {
     no: "04",
+    icon: Layers,
     title: "Custom Web Apps, Portals & SaaS",
     badge: "Next.js · React · Node · Laravel",
-    image: "/images/web-build-saas.svg",
+    desc: "Tailor-made booking platforms, marketplaces, CRM dashboards, and scalable SaaS apps with full source ownership.",
   },
   {
     no: "05",
+    icon: RefreshCw,
     title: "Website Redesign & Migration",
     badge: "Speed & SEO Upgrade",
-    image: "/images/web-build-redesign.svg",
+    desc: "Upgrade slow legacy websites onto modern Next.js, WordPress, or Shopify stacks with better mobile speed and SEO.",
   },
 ];
 
@@ -303,6 +313,8 @@ export default function WebDevelopmentPage() {
               const opacity = isCenter ? 1 : abs === 1 ? 0.78 : 0.4;
               const zIndex = 30 - abs * 10;
 
+              const Icon = item.icon;
+
               return (
                 <button
                   key={item.no}
@@ -313,38 +325,49 @@ export default function WebDevelopmentPage() {
                     opacity,
                     zIndex,
                   }}
-                  className={`absolute w-[280px] sm:w-[400px] lg:w-[500px] h-[300px] sm:h-[360px] lg:h-[400px] rounded-3xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none ${
+                  className={`absolute w-[280px] sm:w-[390px] lg:w-[460px] h-[300px] sm:h-[340px] lg:h-[370px] rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer text-left focus:outline-none ${
                     isCenter
-                      ? "border-2 border-[#CA7AFF]/70 shadow-[0_26px_80px_rgba(0,0,0,0.85),0_0_55px_rgba(168,85,247,0.32)]"
-                      : "border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
+                      ? "border-2 border-[#CA7AFF]/70 bg-gradient-to-b from-[#230946]/96 via-[#120428]/98 to-[#070112]/99 shadow-[0_26px_80px_rgba(0,0,0,0.85),0_0_55px_rgba(168,85,247,0.32)]"
+                      : "border border-[#CA7AFF]/25 bg-gradient-to-b from-[#16062E]/92 via-[#0D031D]/95 to-[#060110]/98 shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
                   }`}
                   aria-label={item.title}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-full w-full object-cover"
-                  />
-
-                  {/* Obsidian-violet bottom gradient scrim */}
+                  {/* Top specular rim & corner glow */}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/75 to-transparent" />
                   <div
-                    className="pointer-events-none absolute inset-0"
+                    className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full opacity-35 md:blur-3xl"
                     style={{
-                      background:
-                        "linear-gradient(180deg, rgba(4,1,10,0.12) 0%, rgba(4,1,10,0.35) 50%, rgba(4,1,10,0.92) 100%)",
+                      background: "radial-gradient(circle, #CA7AFF 0%, transparent 70%)",
                     }}
                   />
 
-                  {/* Minimal Card Info: Badge + Title Only */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/40 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#FFE3FF] mb-2.5">
+                  {/* Top Row: Large Glowing Icon + Badge */}
+                  <div className="relative z-10 flex items-start justify-between gap-4">
+                    <div
+                      className={`h-14 w-14 sm:h-16 sm:w-16 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                        isCenter
+                          ? "bg-[#FFFCFF] text-[#4C1D95] shadow-[0_12px_32px_rgba(202,122,255,0.45)]"
+                          : "bg-[#1B0738] border border-[#CA7AFF]/35 text-[#CA7AFF]"
+                      }`}
+                    >
+                      <Icon size={28} strokeWidth={2} />
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/35 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#FFE3FF]">
                       <span>{item.no}</span>
                       <span>·</span>
                       <span>{item.badge}</span>
                     </span>
-                    <h3 className="font-display font-bold text-lg sm:text-2xl text-[#FFFCFF] leading-snug">
+                  </div>
+
+                  {/* Bottom: Bold Title + Clean Concise Description */}
+                  <div className="relative z-10">
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF] leading-snug">
                       {item.title}
                     </h3>
+                    <p className="mt-3 text-sm sm:text-[15px] text-white/75 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
                 </button>
               );
