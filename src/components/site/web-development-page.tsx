@@ -270,8 +270,8 @@ export default function WebDevelopmentPage() {
               </h2>
             </div>
 
-            {/* Panorama Navigation Arrows */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            {/* Panorama Navigation Arrows (Desktop) */}
+            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() =>
@@ -299,6 +299,25 @@ export default function WebDevelopmentPage() {
             onMouseLeave={() => setPanoPaused(false)}
             className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full flex items-center justify-center [perspective:1400px] select-none"
           >
+            {/* Mobile Left / Right Side Navigation Buttons */}
+            <button
+              type="button"
+              onClick={() =>
+                setActivePano((prev) => (prev - 1 + websiteTypes.length) % websiteTypes.length)
+              }
+              aria-label="Previous website type"
+              className="sm:hidden absolute left-0 top-1/2 -translate-y-1/2 z-40 h-10 w-10 rounded-full border border-[#CA7AFF]/45 bg-[#120524]/90 text-[#FFE3FF] shadow-[0_8px_24px_rgba(0,0,0,0.7)] flex items-center justify-center cursor-pointer"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePano((prev) => (prev + 1) % websiteTypes.length)}
+              aria-label="Next website type"
+              className="sm:hidden absolute right-0 top-1/2 -translate-y-1/2 z-40 h-10 w-10 rounded-full border border-[#CA7AFF]/45 bg-[#120524]/90 text-[#FFE3FF] shadow-[0_8px_24px_rgba(0,0,0,0.7)] flex items-center justify-center cursor-pointer"
+            >
+              <ChevronRight size={18} />
+            </button>
             {websiteTypes.map((item, idx) => {
               const total = websiteTypes.length;
               let diff = idx - activePano;
