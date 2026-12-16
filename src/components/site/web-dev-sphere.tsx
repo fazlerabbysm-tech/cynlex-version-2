@@ -450,76 +450,85 @@ export default function WebDevSphere() {
   };
 
   return (
-    <div className="relative flex items-center justify-center lg:justify-end w-full select-none py-4 sm:py-6 lg:py-0">
-      {/* Auto-Rotating Orbital Tech Wheel (Right-anchored on desktop like reference) */}
-      <div
-        ref={stageRef}
-        onMouseEnter={() => {
-          stateRef.current.isHovering = true;
-        }}
-        onMouseLeave={() => {
-          stateRef.current.isHovering = false;
-          setHovered(null);
-        }}
-        className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[540px] lg:h-[540px] xl:w-[620px] xl:h-[620px] lg:translate-x-[20%] xl:translate-x-[22%] flex items-center justify-center shrink-0"
-        aria-label="Auto-rotating web development tech stack orbit — click any icon for details"
-      >
-        {/* Ambient Violet Glow behind the Orbital Core */}
+    <>
+      {/* Auto-Rotating Orbital Tech Wheel:
+          - Mobile (<lg): centered full circle below hero copy
+          - Desktop (lg+): giant full-height half-circle anchored to the right edge of the hero */}
+      <div className="relative flex items-center justify-center w-full lg:w-auto lg:h-full lg:pointer-events-none select-none mt-10 lg:mt-0">
         <div
-          className="pointer-events-none absolute inset-[6%] rounded-full md:blur-[64px] opacity-75"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(202,122,255,0.38) 0%, rgba(125,83,195,0.2) 50%, rgba(23,0,52,0) 76%)",
+          ref={stageRef}
+          onMouseEnter={() => {
+            stateRef.current.isHovering = true;
           }}
-        />
-
-        {/* Outer Dashed Orbital Track where icons auto-rotate */}
-        <div className="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#CA7AFF]/45" />
-
-        {/* Outer Translucent Violet Halo Disc */}
-        <div
-          className="pointer-events-none absolute inset-[12%] rounded-full border border-[#CA7AFF]/25"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(168,85,247,0.22) 0%, rgba(125,83,195,0.12) 65%, rgba(59,11,120,0.06) 100%)",
+          onMouseLeave={() => {
+            stateRef.current.isHovering = false;
+            setHovered(null);
           }}
-        />
-
-        {/* Inner Solid/Gradient Glowing Core Circle */}
-        <div
-          className="pointer-events-none absolute inset-[26%] rounded-full border border-[#FFE3FF]/25 shadow-[inset_0_0_48px_rgba(202,122,255,0.35),0_0_65px_rgba(168,85,247,0.32)]"
-          style={{
-            background:
-              "radial-gradient(circle at 32% 32%, rgba(202,122,255,0.52) 0%, rgba(125,83,195,0.48) 45%, rgba(45,9,94,0.88) 100%)",
-          }}
-        />
-
-        {/* 14 Clickable Real Tech Icons Orbiting Along the Dashed Ring */}
-        {webPlatforms.map((platform, idx) => (
-          <button
-            key={platform.id}
-            type="button"
-            ref={(el) => {
-              itemRefs.current[idx] = el;
+          className="pointer-events-auto relative w-[310px] h-[310px] sm:w-[420px] sm:h-[420px] lg:w-[780px] lg:h-[780px] xl:w-[920px] xl:h-[920px] 2xl:w-[1000px] 2xl:h-[1000px] lg:translate-x-[38%] xl:translate-x-[36%] flex items-center justify-center shrink-0"
+          aria-label="Auto-rotating web development tech stack orbit — click any icon for details"
+        >
+          {/* Ambient Violet Glow behind the Orbital Core */}
+          <div
+            className="pointer-events-none absolute inset-[4%] rounded-full md:blur-[75px] opacity-80"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(202,122,255,0.4) 0%, rgba(125,83,195,0.22) 50%, rgba(23,0,52,0) 76%)",
             }}
-            onClick={() => setSelected(platform)}
-            onMouseEnter={() => setHovered(platform)}
-            onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
-            className="absolute top-1/2 left-1/2 z-10 will-change-transform cursor-pointer focus:outline-none group"
-            aria-label={`View ${platform.name} details`}
-            title={platform.name}
+          />
+
+          {/* Outer Dashed Orbital Track where icons auto-rotate */}
+          <div className="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#CA7AFF]/45" />
+
+          {/* Outer Translucent Violet Halo Disc (matching outer light disc in reference) */}
+          <div
+            className="pointer-events-none absolute inset-[9%] rounded-full border border-[#CA7AFF]/25"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(168,85,247,0.24) 0%, rgba(125,83,195,0.14) 65%, rgba(59,11,120,0.08) 100%)",
+            }}
+          />
+
+          {/* Inner Solid/Gradient Glowing Core Circle (matching inner circle in reference) */}
+          <div
+            className="pointer-events-none absolute inset-[25%] rounded-full border border-[#FFE3FF]/25 shadow-[inset_0_0_60px_rgba(202,122,255,0.4),0_0_80px_rgba(168,85,247,0.35)] flex items-center justify-center"
+            style={{
+              background:
+                "radial-gradient(circle at 30% 30%, rgba(202,122,255,0.58) 0%, rgba(125,83,195,0.52) 48%, rgba(45,9,94,0.92) 100%)",
+            }}
           >
-            <div
-              className={`h-11 w-11 sm:h-14 sm:w-14 lg:h-[62px] lg:w-[62px] xl:h-[68px] xl:w-[68px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-200 border ${
-                hovered?.id === platform.id
-                  ? "scale-115 border-[#CA7AFF] shadow-[0_0_32px_rgba(202,122,255,0.95),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/60"
-                  : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
-              }`}
+            {/* Subtle glowing core rings */}
+            <div className="w-[74%] h-[74%] rounded-full border border-white/10" />
+          </div>
+
+          {/* 14 Clickable Real Tech Icons Orbiting Along the Dashed Ring */}
+          {webPlatforms.map((platform, idx) => (
+            <button
+              key={platform.id}
+              type="button"
+              ref={(el) => {
+                itemRefs.current[idx] = el;
+              }}
+              onClick={() => setSelected(platform)}
+              onMouseEnter={() => setHovered(platform)}
+              onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
+              className="absolute top-1/2 left-1/2 z-10 will-change-transform cursor-pointer focus:outline-none group"
+              aria-label={`View ${platform.name} details`}
+              title={platform.name}
             >
-              <div className="scale-90 sm:scale-105 lg:scale-110">{platform.renderIcon()}</div>
-            </div>
-          </button>
-        ))}
+              <div
+                className={`h-12 w-12 sm:h-14 sm:w-14 lg:h-[68px] lg:w-[68px] xl:h-[76px] xl:w-[76px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-all duration-200 border ${
+                  hovered?.id === platform.id
+                    ? "scale-115 border-[#CA7AFF] shadow-[0_0_32px_rgba(202,122,255,0.95),0_12px_30px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/60"
+                    : "border-white/90 shadow-[0_10px_28px_rgba(4,1,10,0.6),0_0_20px_rgba(168,85,247,0.3)] group-hover:scale-110"
+                }`}
+              >
+                <div className="scale-90 sm:scale-105 lg:scale-115 xl:scale-125">
+                  {platform.renderIcon()}
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* ============ CLICK-TO-OPEN PLATFORM DETAILS POPUP MODAL ============ */}
@@ -628,6 +637,6 @@ export default function WebDevSphere() {
           </AnimatePresence>,
           document.body
         )}
-    </div>
+    </>
   );
 }
