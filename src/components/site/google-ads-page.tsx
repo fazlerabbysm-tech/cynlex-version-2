@@ -200,7 +200,7 @@ export default function GoogleAdsPage() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6"
               >
                 <Sparkles size={14} className="text-[#CA7AFF]" />
-                <span>03 · Google Ads &amp; High-Intent Search</span>
+                <span>03 · Google Ads Service in Bangladesh</span>
               </motion.div>
 
               <motion.h1
@@ -219,9 +219,10 @@ export default function GoogleAdsPage() {
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-xl"
               >
-                Search, Performance Max, and YouTube campaigns engineered around your business
-                goals — with GA4 + Enhanced Conversions tracking, negative keyword protection, and a
-                flexible dollar rate with minimal service charge.
+                Our Google Ads service in Bangladesh delivers Search, Performance Max, and YouTube
+                campaigns engineered around your business goals — with GA4 + Enhanced Conversions
+                tracking, negative keyword protection, and a flexible dollar rate with minimal
+                service charge.
               </motion.p>
 
               <motion.div

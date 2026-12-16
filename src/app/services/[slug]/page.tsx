@@ -15,6 +15,29 @@ export function generateStaticParams() {
   return serviceDetails.map((s) => ({ slug: s.slug }));
 }
 
+const serviceMetaMap: Record<string, { title: string; description: string }> = {
+  "web-development": {
+    title: "Website Development Service in Bangladesh — Cynlex Digital",
+    description:
+      "Leading website development service in Bangladesh. Custom WordPress, Shopify, Wix, Next.js, React, Node.js & Laravel websites engineered to bring real business.",
+  },
+  "meta-ads": {
+    title: "Meta Ads Service in Bangladesh — Cynlex Digital",
+    description:
+      "Result-driven Meta Ads service in Bangladesh. Message & Sales campaigns, Meta Pixel + CAPI setup, and Page Auto-Reply Bot automation with flexible dollar rate.",
+  },
+  "google-ads": {
+    title: "Google Ads Service in Bangladesh — Cynlex Digital",
+    description:
+      "High-intent Google Ads service in Bangladesh. Search, Performance Max & YouTube campaigns with GA4 conversion tracking and a flexible dollar rate.",
+  },
+  seo: {
+    title: "SEO & GEO Service in Bangladesh — Cynlex Digital",
+    description:
+      "Data-driven SEO & GEO service in Bangladesh. On-page SEO, technical SEO, Local SEO (Google Maps), authority building & AI Search optimization.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,12 +46,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = serviceDetails.find((s) => s.slug === slug);
   if (!service) return { title: "Service not found — Cynlex Digital" };
+  const customMeta = serviceMetaMap[slug];
+  const title = customMeta?.title ?? `${service.name} Service in Bangladesh — Cynlex Digital`;
+  const description = customMeta?.description ?? service.heroOutcome.slice(0, 160);
   return {
-    title: `${service.name} — Cynlex Digital`,
-    description: service.heroOutcome.slice(0, 160),
+    title,
+    description,
     openGraph: {
-      title: `${service.name} — Cynlex Digital`,
-      description: service.heroOutcome.slice(0, 160),
+      title,
+      description,
       type: "website",
     },
   };

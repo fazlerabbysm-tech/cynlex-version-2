@@ -464,7 +464,7 @@ export default function SeoGeoPage() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-5"
               >
                 <Sparkles size={14} className="text-[#CA7AFF]" />
-                <span>04 · SEO &amp; Generative Engine Optimization (GEO)</span>
+                <span>04 · SEO &amp; GEO Service in Bangladesh</span>
               </motion.div>
 
               <motion.h1
@@ -485,8 +485,8 @@ export default function SeoGeoPage() {
               className="max-w-md flex flex-col items-start lg:items-end lg:text-right"
             >
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                Five connected organic pillars engineered to bring compounding leads from Google
-                Search, Maps, ChatGPT, Perplexity, and Gemini.
+                Our SEO &amp; GEO service in Bangladesh connects five organic pillars to bring
+                compounding business from Google Search, Maps, ChatGPT, Perplexity, and Gemini.
               </p>
 
               <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#CA7AFF]">

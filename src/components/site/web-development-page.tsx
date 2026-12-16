@@ -197,7 +197,7 @@ export default function WebDevelopmentPage() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6"
               >
                 <Sparkles size={14} className="text-[#CA7AFF]" />
-                <span>01 · Website Development — BD &amp; Global</span>
+                <span>01 · Website Development Service in Bangladesh</span>
               </motion.div>
 
               <motion.h1
@@ -216,9 +216,9 @@ export default function WebDevelopmentPage() {
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
               >
-                From WordPress, Shopify, and Wix to custom Next.js, React, Node.js, and Laravel —
-                we build any kind of website tailored to your goals, engineered for conversions in
-                Bangladesh and worldwide.
+                Our website development service in Bangladesh builds WordPress, Shopify, Wix,
+                Next.js, React, Node.js, and Laravel sites tailored to your goals — engineered for
+                conversions locally and worldwide.
               </motion.p>
 
               {/* Action Button — Custom Quote Only */}

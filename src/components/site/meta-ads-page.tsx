@@ -200,7 +200,7 @@ export default function MetaAdsPage() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/85 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6"
               >
                 <Sparkles size={14} className="text-[#CA7AFF]" />
-                <span>02 · Meta Ads &amp; Sales Optimization</span>
+                <span>02 · Meta Ads Service in Bangladesh</span>
               </motion.div>
 
               <motion.h1
@@ -219,7 +219,7 @@ export default function MetaAdsPage() {
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-xl"
               >
-                Backed by deep hands-on experience, we understand your business needs first —
+                With our Meta Ads service in Bangladesh, we understand your business needs first —
                 combining Message &amp; Sales campaigns, Pixel + CAPI tracking, and Page Auto-Reply
                 Bot automation at a flexible dollar rate with minimal service charge.
               </motion.p>
