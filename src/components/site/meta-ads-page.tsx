@@ -18,8 +18,6 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-type FunnelTab = "sales" | "pixel" | "bot";
-
 const coreServices = [
   {
     no: "01",
@@ -157,7 +155,6 @@ const otherServices = [
 ];
 
 export default function MetaAdsPage() {
-  const [activeTab, setActiveTab] = useState<FunnelTab>("sales");
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -266,201 +263,20 @@ export default function MetaAdsPage() {
               </motion.div>
             </div>
 
-            {/* RIGHT: Interactive Live Ad Funnel / Results Visual */}
+            {/* RIGHT: Meta Ads 3D Icon Visual */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              className="lg:col-span-6 flex items-center justify-center lg:justify-end"
             >
-              <div className="relative rounded-3xl border border-[#CA7AFF]/45 bg-gradient-to-b from-[#1A0736]/95 via-[#0F0322]/98 to-[#070112]/99 p-5 sm:p-7 shadow-[0_24px_80px_rgba(168,85,247,0.24)] overflow-hidden">
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/75 to-transparent" />
-
-                {/* Interactive Switcher Tabs */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/10">
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      { id: "sales" as FunnelTab, label: "Sales & ROAS", icon: TrendingUp },
-                      { id: "pixel" as FunnelTab, label: "Pixel + CAPI", icon: Activity },
-                      { id: "bot" as FunnelTab, label: "Auto-Reply Bot", icon: Bot },
-                    ].map((t) => {
-                      const TabIcon = t.icon;
-                      const isActive = activeTab === t.id;
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => setActiveTab(t.id)}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                            isActive
-                              ? "bg-[#CA7AFF] text-[#090114] shadow-[0_0_20px_rgba(202,122,255,0.5)]"
-                              : "bg-white/[0.05] border border-white/10 text-white/75 hover:text-white hover:border-[#CA7AFF]/40"
-                          }`}
-                        >
-                          <TabIcon size={14} />
-                          <span>{t.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>LIVE FUNNEL</span>
-                  </span>
-                </div>
-
-                {/* Tab Content */}
-                <div className="mt-6 min-h-[290px] sm:min-h-[310px] flex flex-col justify-between">
-                  <AnimatePresence mode="wait">
-                    {activeTab === "sales" && (
-                      <motion.div
-                        key="sales"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.25 }}
-                        className="space-y-4"
-                      >
-                        <div className="grid grid-cols-2 gap-3.5">
-                          <div className="rounded-2xl border border-[#CA7AFF]/25 bg-white/[0.04] p-4">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#CA7AFF]">
-                              Sales Optimization
-                            </span>
-                            <div className="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
-                              4.8x ROAS
-                            </div>
-                            <span className="text-xs text-emerald-300">
-                              +38% lower cost per order
-                            </span>
-                          </div>
-                          <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
-                              Active Channels
-                            </span>
-                            <div className="mt-1 font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
-                              Msg + Sales
-                            </div>
-                            <span className="text-xs text-white/75">
-                              Messenger, WhatsApp &amp; Web
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="rounded-2xl border border-white/10 bg-[#0A0316]/85 p-4 space-y-3">
-                          {[
-                            { label: "Creative Hook & Audience Match", pct: "92%" },
-                            { label: "Message & Checkout Conversion", pct: "86%" },
-                            { label: "Retargeting & Repeat Buyers", pct: "79%" },
-                          ].map((bar) => (
-                            <div key={bar.label}>
-                              <div className="flex justify-between text-xs text-white/80 mb-1.5">
-                                <span>{bar.label}</span>
-                                <span className="font-semibold text-[#CA7AFF]">{bar.pct}</span>
-                              </div>
-                              <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                                <div
-                                  className="h-full rounded-full bg-gradient-to-r from-[#7D53C3] via-[#CA7AFF] to-emerald-400"
-                                  style={{ width: bar.pct }}
-                                />
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {activeTab === "pixel" && (
-                      <motion.div
-                        key="pixel"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.25 }}
-                        className="space-y-4"
-                      >
-                        <div className="flex items-center justify-between rounded-2xl border border-emerald-400/35 bg-emerald-400/10 px-4 py-3.5">
-                          <div>
-                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300 block">
-                              Event Match Quality
-                            </span>
-                            <span className="font-display font-bold text-2xl text-[#FFFCFF]">
-                              9.4 / 10 · Deduplicated
-                            </span>
-                          </div>
-                          <span className="px-3 py-1 rounded-full bg-emerald-400/20 text-xs font-bold text-emerald-200">
-                            CAPI ACTIVE
-                          </span>
-                        </div>
-
-                        <div className="space-y-2.5">
-                          {[
-                            { event: "ViewContent", source: "Browser + Server", status: "Verified" },
-                            { event: "AddToCart", source: "Browser + Server", status: "Verified" },
-                            { event: "InitiateCheckout", source: "Browser + Server", status: "Verified" },
-                            { event: "Purchase (৳ / $)", source: "CAPI Server Sync", status: "Matched" },
-                          ].map((row) => (
-                            <div
-                              key={row.event}
-                              className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm"
-                            >
-                              <span className="font-semibold text-[#FFFCFF]">{row.event}</span>
-                              <span className="text-white/60 hidden sm:inline">{row.source}</span>
-                              <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
-                                <CheckCircle2 size={13} />
-                                {row.status}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {activeTab === "bot" && (
-                      <motion.div
-                        key="bot"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.25 }}
-                        className="space-y-3"
-                      >
-                        <div className="rounded-2xl border border-white/10 bg-[#0A0316]/90 p-4 space-y-3">
-                          <div className="flex justify-start">
-                            <div className="max-w-[82%] rounded-2xl rounded-tl-sm bg-white/10 px-4 py-2.5 text-xs sm:text-sm text-white/90">
-                              Assalamu Alaikum, ei product-tar price koto ar Dhaka delivery charge?
-                            </div>
-                          </div>
-
-                          <div className="flex justify-end">
-                            <div className="max-w-[88%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#7D53C3]/80 to-[#572F88]/90 border border-[#CA7AFF]/40 px-4 py-3 text-xs sm:text-sm text-[#FFFCFF] space-y-1.5">
-                              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">
-                                <Bot size={12} />
-                                <span>Auto-Reply Bot · Instant (1.2s)</span>
-                              </div>
-                              <p>
-                                Walaikum Assalam! Price ৳1,450 (Dhaka delivery ৳60). Order confirm
-                                korte apnar Name, Phone ar Address din — Cash on Delivery available!
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between rounded-2xl border border-[#CA7AFF]/25 bg-white/[0.03] px-4 py-3 text-xs">
-                          <span className="text-white/80">
-                            24/7 Comment + Inbox Auto-Reply &amp; Lead Capture
-                          </span>
-                          <span className="font-semibold text-[#CA7AFF]">Zero Missed Sales</span>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
-                    <span>Click tabs above to preview our Meta Ads system</span>
-                    <span className="text-[#CA7AFF] font-semibold">BD &amp; Global</span>
-                  </div>
-                </div>
+              <div className="relative w-full max-w-[540px] rounded-3xl border border-[#CA7AFF]/40 bg-[#0A0316] p-2 shadow-[0_24px_80px_rgba(168,85,247,0.28)] overflow-hidden">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent" />
+                <img
+                  src="/images/meta-hero-icon.png"
+                  alt="Meta Ads"
+                  className="w-full h-auto rounded-2xl object-cover"
+                />
               </div>
             </motion.div>
           </div>
