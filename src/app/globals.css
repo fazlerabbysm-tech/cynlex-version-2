@@ -136,7 +136,7 @@
     background-color: #04010A;
     font-feature-settings: "ss01", "ss02", "cv01", "cv03";
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

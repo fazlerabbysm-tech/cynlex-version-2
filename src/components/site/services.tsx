@@ -1,20 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 interface ServiceItem {
   no: string;
   slug: string;
   title: string;
+  tabLabel: string;
+  mobileTabLabel: string;
   shortTitle: string;
   desc: string;
   badge: string;
   image: string;
-  highlights: string[];
-  stagePills: { label: string; dotColor: string }[];
+  pills: string[];
   visualType: "nextjs-logo" | "meta-logo" | "google-ads-logo" | "gsc-logo";
 }
 
@@ -23,63 +30,52 @@ const services: ServiceItem[] = [
     no: "01",
     slug: "web-development",
     title: "Website Development",
+    tabLabel: "Website Development",
+    mobileTabLabel: "Web Dev",
     shortTitle: "Web Development",
-    desc: "Fast, mobile-first websites engineered for conversion. Built with Next.js & WordPress, optimized for Bangladesh's mobile-first buyers with bKash, Nagad & SSL Commerz.",
+    desc: "Fast, mobile-first Next.js & WordPress websites engineered for conversion — built with bKash, Nagad & SSL Commerz checkout.",
     badge: "Under 2s Load",
     image: "/images/service-web-dev.jpg",
-    highlights: ["Next.js & WordPress", "bKash / Nagad Ready", "Mobile-First UI"],
-    stagePills: [
-      { label: "Next.js", dotColor: "#FFFFFF" },
-      { label: "WordPress", dotColor: "#38BDF8" },
-      { label: "bKash / Nagad", dotColor: "#34D399" },
-    ],
+    pills: ["Next.js", "WordPress", "bKash / Nagad"],
     visualType: "nextjs-logo",
   },
   {
     no: "02",
     slug: "meta-ads",
     title: "Meta Ads",
+    tabLabel: "Meta Ads",
+    mobileTabLabel: "Meta Ads",
     shortTitle: "Meta Ads",
-    desc: "Facebook & Instagram ad campaigns powered by precision audience targeting, scroll-stopping weekly creatives, and Conversion API (CAPI) tracking that turn ad spend into orders.",
+    desc: "Facebook & Instagram campaigns powered by weekly in-house creatives, precision targeting, and Conversions API (CAPI) ROAS tracking.",
     badge: "FB · IG · CAPI",
     image: "/images/service-meta-ads.jpg",
-    highlights: ["Weekly Ad Creatives", "Audience & Retargeting", "ROAS Optimization"],
-    stagePills: [
-      { label: "Facebook Ads", dotColor: "#1877F2" },
-      { label: "Instagram Ads", dotColor: "#E1306C" },
-    ],
+    pills: ["Facebook Ads", "Instagram", "CAPI Tracking"],
     visualType: "meta-logo",
   },
   {
     no: "03",
     slug: "google-ads",
     title: "Google Ads",
+    tabLabel: "Google Ads",
+    mobileTabLabel: "Google Ads",
     shortTitle: "Google Ads",
-    desc: "Search, Display, YouTube, and Performance Max campaigns engineered strictly for revenue — capturing high-intent Bangladeshi buyers at the exact moment they search.",
-    badge: "Search · YouTube · PMax",
+    desc: "Search, Display, YouTube, and Performance Max campaigns engineered for revenue — capturing high-intent buyers the moment they search.",
+    badge: "Search · YT · PMax",
     image: "/images/service-google-ads.jpg",
-    highlights: ["High-Intent Search", "YouTube & Display", "Conversion Tracking"],
-    stagePills: [
-      { label: "Search", dotColor: "#4285F4" },
-      { label: "Display", dotColor: "#FBBC04" },
-      { label: "Performance Max", dotColor: "#34A853" },
-    ],
+    pills: ["Search", "YouTube", "Performance Max"],
     visualType: "google-ads-logo",
   },
   {
     no: "04",
     slug: "seo",
-    title: "Search Engine Optimization",
+    title: "SEO & AI Search",
+    tabLabel: "SEO & AI Search",
+    mobileTabLabel: "SEO & GEO",
     shortTitle: "SEO & GEO",
-    desc: "Technical SEO, high-intent content clusters, local Dhaka SEO, and AI Search Optimization (GEO) that put your brand #1 on Google, ChatGPT, and Perplexity.",
+    desc: "Technical SEO, local Dhaka visibility, Bengali & English content clusters, and GEO to rank across Google, ChatGPT, and Perplexity.",
     badge: "Organic · AI Search",
     image: "/images/service-seo.jpg",
-    highlights: ["Technical & Local SEO", "Content Clusters", "ChatGPT & AI Citations"],
-    stagePills: [
-      { label: "Search Console", dotColor: "#4285F4" },
-      { label: "Local Dhaka", dotColor: "#34A853" },
-      { label: "AI Search (GEO)", dotColor: "#CA7AFF" },
-    ],
+    pills: ["Technical SEO", "Local Dhaka", "AI Search (GEO)"],
     visualType: "gsc-logo",
   },
 ];
@@ -88,27 +84,19 @@ interface Props {
   onServiceClick?: (slug: string) => void;
 }
 
-function ServiceBrandIcon({
+function MiniBrandIcon({
   visualType,
   idPrefix,
-  sizeClass = "w-24 h-24",
-  metaSizeClass = "w-24 h-16",
 }: {
   visualType: ServiceItem["visualType"];
   idPrefix: string;
-  sizeClass?: string;
-  metaSizeClass?: string;
 }) {
   if (visualType === "nextjs-logo") {
     return (
-      <svg
-        viewBox="0 0 180 180"
-        className={`${sizeClass} drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]`}
-        fill="none"
-      >
+      <svg viewBox="0 0 180 180" className="w-5 h-5 shrink-0" fill="none">
         <defs>
           <linearGradient
-            id={`${idPrefix}-nextLine1`}
+            id={`${idPrefix}-n1`}
             x1="109"
             y1="116.5"
             x2="144.5"
@@ -119,7 +107,7 @@ function ServiceBrandIcon({
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
           <linearGradient
-            id={`${idPrefix}-nextLine2`}
+            id={`${idPrefix}-n2`}
             x1="121"
             y1="54"
             x2="120.8"
@@ -130,48 +118,30 @@ function ServiceBrandIcon({
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <circle
-          cx="90"
-          cy="90"
-          r="84"
-          fill="#090414"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="4"
-        />
+        <circle cx="90" cy="90" r="84" fill="#090414" stroke="rgba(255,255,255,0.28)" strokeWidth="6" />
         <path
           d="M149.5 157.5L69.1 54H54V125.97H66.1V69.4L140 164.85C143.3 162.6 146.5 160.15 149.5 157.5Z"
-          fill={`url(#${idPrefix}-nextLine1)`}
+          fill={`url(#${idPrefix}-n1)`}
         />
-        <rect x="115" y="54" width="12" height="72" fill={`url(#${idPrefix}-nextLine2)`} />
+        <rect x="115" y="54" width="12" height="72" fill={`url(#${idPrefix}-n2)`} />
       </svg>
     );
   }
 
   if (visualType === "meta-logo") {
     return (
-      <svg
-        viewBox="0 0 64 42"
-        className={`${metaSizeClass} drop-shadow-[0_0_20px_rgba(0,129,251,0.55)]`}
-        fill="none"
-      >
+      <svg viewBox="0 0 64 42" className="w-6 h-4 shrink-0" fill="none">
         <defs>
-          <linearGradient
-            id={`${idPrefix}-metaGrad`}
-            x1="2"
-            y1="21"
-            x2="62"
-            y2="21"
-            gradientUnits="userSpaceOnUse"
-          >
+          <linearGradient id={`${idPrefix}-m`} x1="2" y1="21" x2="62" y2="21" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#0081FB" />
-            <stop offset="48%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#C084FC" />
+            <stop offset="50%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#CA7AFF" />
           </linearGradient>
         </defs>
         <path
           d="M10.5 34.5C6.2 34.5 3.5 30.8 3.5 25.4C3.5 15.8 9.9 6.5 17.5 6.5C22.4 6.5 26 9.8 30.8 17.4L32 19.3L33.2 17.4C38 9.8 41.6 6.5 46.5 6.5C54.1 6.5 60.5 15.8 60.5 25.4C60.5 30.8 57.8 34.5 53.5 34.5C48.7 34.5 45.6 31.1 41.2 23.8L36.1 15.4C34.2 12.2 33 11 32 11C31 11 29.8 12.2 27.9 15.4L22.8 23.8C18.4 31.1 15.3 34.5 10.5 34.5Z"
-          stroke={`url(#${idPrefix}-metaGrad)`}
-          strokeWidth="5.4"
+          stroke={`url(#${idPrefix}-m)`}
+          strokeWidth="6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -181,11 +151,7 @@ function ServiceBrandIcon({
 
   if (visualType === "google-ads-logo") {
     return (
-      <svg
-        viewBox="0 0 64 64"
-        className={`${sizeClass} drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]`}
-        fill="none"
-      >
+      <svg viewBox="0 0 64 64" className="w-5 h-5 shrink-0" fill="none">
         <path
           d="M24.2 10.6L8.8 43.4C7.2 46.8 8.6 50.8 12 52.4C15.4 54 19.4 52.6 21 49.2L36.4 16.4C38 13 36.6 9 33.2 7.4C29.8 5.8 25.8 7.2 24.2 10.6Z"
           fill="#FBBC04"
@@ -200,88 +166,94 @@ function ServiceBrandIcon({
   }
 
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className={`${sizeClass} drop-shadow-[0_0_18px_rgba(66,133,244,0.45)]`}
-      fill="none"
-    >
+    <svg viewBox="0 0 64 64" className="w-5 h-5 shrink-0" fill="none">
       <rect x="6" y="10" width="44" height="36" rx="6" fill="#FFFFFF" fillOpacity="0.95" />
       <rect x="6" y="10" width="44" height="9" rx="4" fill="#4285F4" />
-      <circle cx="12" cy="14.5" r="1.5" fill="#FFFFFF" />
-      <circle cx="17" cy="14.5" r="1.5" fill="#FFFFFF" />
-      <circle cx="22" cy="14.5" r="1.5" fill="#FFFFFF" />
       <rect x="13" y="33" width="5" height="8" rx="1.5" fill="#EA4335" />
       <rect x="21" y="28" width="5" height="13" rx="1.5" fill="#FBBC04" />
       <rect x="29" y="24" width="5" height="17" rx="1.5" fill="#34A853" />
       <circle cx="43" cy="41" r="10" fill="#170034" stroke="#4285F4" strokeWidth="4" />
       <path d="M50.5 48.5L58 56" stroke="#34A853" strokeWidth="5" strokeLinecap="round" />
-      <path d="M39 41H47M43 37V45" stroke="#FBBC04" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
 
-function UnifiedServiceStage({ service }: { service: ServiceItem }) {
-  const glowBg =
-    service.visualType === "meta-logo"
-      ? "radial-gradient(circle, rgba(0, 129, 251, 0.55) 0%, rgba(168, 85, 247, 0.45) 48%, transparent 74%)"
-      : service.visualType === "google-ads-logo"
-      ? "radial-gradient(circle, rgba(66, 133, 244, 0.5) 0%, rgba(168, 85, 247, 0.45) 50%, transparent 75%)"
-      : service.visualType === "gsc-logo"
-      ? "radial-gradient(circle, rgba(52, 168, 83, 0.45) 0%, rgba(66, 133, 244, 0.4) 42%, rgba(168, 85, 247, 0.35) 65%, transparent 80%)"
-      : "radial-gradient(circle, rgba(255, 255, 255, 0.32) 0%, rgba(168, 85, 247, 0.48) 48%, transparent 75%)";
-
-  return (
-    <div className="relative h-full w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0A0318] via-[#1B083B] to-[#060212] p-8 pb-24">
-      <div
-        className="pointer-events-none absolute h-72 w-72 rounded-full blur-[90px] opacity-60"
-        style={{ background: glowBg }}
-      />
-      <div className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#CA7AFF]/20" />
-      <div className="pointer-events-none absolute h-88 w-88 rounded-full border border-dashed border-[#CA7AFF]/15" />
-
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 h-44 w-44 rounded-[32px] violet-luminous-tile flex items-center justify-center overflow-hidden"
-      >
-        <ServiceBrandIcon visualType={service.visualType} idPrefix={`desktop-${service.slug}`} />
-      </motion.div>
-
-      <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        {service.stagePills.map((pill) => (
-          <span
-            key={pill.label}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06010F]/75 border border-[#CA7AFF]/30 backdrop-blur-md text-xs font-semibold text-white"
-          >
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{
-                backgroundColor: pill.dotColor,
-                boxShadow: `0 0 8px ${pill.dotColor}`,
-              }}
-            />
-            {pill.label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function Services({ onServiceClick }: Props) {
+  const runwayRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const [maxTranslate, setMaxTranslate] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeService = services[activeIndex];
+
+  // Measure horizontal overflow dynamically so right-to-left travel fits any screen width cleanly
+  useEffect(() => {
+    const measure = () => {
+      if (!viewportRef.current || !trackRef.current) return;
+      const overflow = Math.max(
+        0,
+        trackRef.current.scrollWidth - viewportRef.current.clientWidth
+      );
+      setMaxTranslate(overflow);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", measure);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const trackX = useTransform(smoothProgress, [0, 1], [0, -maxTranslate]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const clamped = Math.max(0, Math.min(1, latest));
+    const idx = Math.min(
+      services.length - 1,
+      Math.round(clamped * (services.length - 1))
+    );
+    setActiveIndex(idx);
+  });
+
+  const scrollToService = (index: number) => {
+    if (!runwayRef.current) return;
+    const bounded = Math.max(0, Math.min(services.length - 1, index));
+    const rect = runwayRef.current.getBoundingClientRect();
+    const runwayTop = rect.top + window.scrollY;
+    const scrollableDistance = Math.max(1, runwayRef.current.offsetHeight - window.innerHeight);
+    const targetProgress = bounded / (services.length - 1);
+    const targetY = runwayTop + scrollableDistance * targetProgress;
+
+    window.scrollTo({
+      top: targetY,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section
       id="services"
-      className="relative violet-section-dark text-white py-16 sm:py-20 md:py-28 overflow-hidden border-t border-[#CA7AFF]/20"
+      className="relative violet-section-dark text-white border-t border-[#CA7AFF]/20 overflow-x-clip"
     >
-      {/* Container matched strictly to Hero max-w-[1440px] */}
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-16">
+      {/* Editorial Section Intro (scrolls naturally above the sticky horizontal runway) */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#CA7AFF] block mb-4">
               ( 04 ) — Capabilities
@@ -298,299 +270,230 @@ export default function Services({ onServiceClick }: Props) {
             </motion.h2>
           </div>
 
-          <p className="text-base text-white/65 max-w-md leading-relaxed">
-            Explore how we engineer fast websites, high-ROAS paid campaigns, and compounding
-            organic search growth for Bangladeshi brands.
+          <p className="text-sm sm:text-base text-white/65 max-w-md leading-relaxed">
+            Scroll through our core growth services — from high-converting websites and paid ads
+            to compounding organic &amp; AI search visibility.
           </p>
         </div>
+      </div>
 
-        {/* ============ MOBILE & TABLET DEDICATED LAYOUT (< lg) ============ */}
-        {/* Each service gets its own self-contained card with BOTH its real visual image AND its luminous platform icon right together */}
-        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((s, idx) => (
-            <motion.article
-              key={s.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: idx * 0.06 }}
-              className="group relative rounded-3xl overflow-hidden violet-glass-card flex flex-col"
-            >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/65 to-transparent z-30" />
-
-              {/* Visual Banner: Real Service Image + Centered Luminous Icon Badge */}
-              <div className="relative h-52 w-full overflow-hidden bg-[#090216]">
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B021A] via-[#13042B]/55 to-[#04010A]/45" />
-
-                {/* Top Pills: Index + Badge */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-20">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.16em] px-3 py-1 rounded-full bg-[#06010F]/85 backdrop-blur-md border border-[#CA7AFF]/40 text-[#FFE3FF]">
-                    {s.no} / 04
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-3 py-1 rounded-full bg-[#170034]/85 backdrop-blur-md border border-[#CA7AFF]/35 text-[#FFE3FF]/90">
-                    {s.badge}
-                  </span>
-                </div>
-
-                {/* Centered Luminous Official Platform Icon */}
-                <div className="absolute inset-0 flex items-center justify-center z-10 pt-3">
-                  <div className="h-22 w-22 rounded-[22px] violet-luminous-tile flex items-center justify-center shadow-[0_14px_36px_rgba(4,1,10,0.8)]">
-                    <ServiceBrandIcon
-                      visualType={s.visualType}
-                      idPrefix={`mobile-${s.slug}`}
-                      sizeClass="w-13 h-13"
-                      metaSizeClass="w-13 h-9"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5">
-                <div>
-                  <h3 className="font-display font-bold text-2xl tracking-tight text-[#FFFCFF]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm sm:text-base text-white/75 leading-relaxed">
-                    {s.desc}
-                  </p>
-
-                  {/* Platform / Channel Pills */}
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {s.stagePills.map((pill) => (
+      {/* ============ STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
+      <div
+        ref={runwayRef}
+        className="relative h-[260vh] sm:h-[300vh] lg:h-[340vh]"
+      >
+        <div className="sticky top-0 h-[100svh] flex flex-col pt-[84px] sm:pt-[90px] overflow-hidden bg-[#04010A]/95">
+          {/* TOP SEGMENTED TAB BAR (directly inspired by full-width editorial tab switcher) */}
+          <div className="relative z-20 w-full border-y border-[#CA7AFF]/20 bg-[#080213]/92 backdrop-blur-xl">
+            <div className="grid grid-cols-4 divide-x divide-[#CA7AFF]/15">
+              {services.map((s, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    onClick={() => scrollToService(idx)}
+                    aria-pressed={isActive}
+                    className={`relative px-2 sm:px-4 md:px-6 py-3.5 sm:py-4 md:py-5 text-center transition-all duration-300 cursor-pointer overflow-hidden ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#CA7AFF] text-[#FFFCFF] shadow-[inset_0_1px_0_rgba(255,227,255,0.4)]"
+                        : "text-white/65 hover:text-[#FFFCFF] hover:bg-[#170034]/75"
+                    }`}
+                  >
+                    {/* Top active accent hairline */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="services-tab-indicator"
+                        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                        className="absolute inset-x-0 top-0 h-[2.5px] bg-[#FFE3FF]"
+                      />
+                    )}
+                    <span className="flex items-center justify-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs md:text-[13px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase">
                       <span
-                        key={pill.label}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#06010F]/80 border border-[#CA7AFF]/28 text-xs font-medium text-white/90"
-                      >
-                        <span
-                          className="h-1.5 w-1.5 rounded-full"
-                          style={{
-                            backgroundColor: pill.dotColor,
-                            boxShadow: `0 0 6px ${pill.dotColor}`,
-                          }}
-                        />
-                        {pill.label}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Deliverables */}
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {s.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-200"
-                      >
-                        <CheckCircle2 size={12} className="text-emerald-300" />
-                        {h}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Action Button */}
-                <div className="pt-4 border-t border-[#CA7AFF]/18">
-                  {onServiceClick ? (
-                    <button
-                      type="button"
-                      onClick={() => onServiceClick(s.slug)}
-                      className="w-full inline-flex items-center justify-between px-5 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
-                    >
-                      <span>Explore {s.shortTitle}</span>
-                      <ArrowUpRight size={16} />
-                    </button>
-                  ) : (
-                    <Link
-                      href={`/services/${s.slug}`}
-                      className="w-full inline-flex items-center justify-between px-5 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase violet-btn-primary"
-                    >
-                      <span>Explore {s.shortTitle}</span>
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-
-        {/* ============ DESKTOP INTERACTIVE SPLIT STUDIO (lg+) ============ */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-10 items-stretch">
-          {/* LEFT: Interactive 4-Service Selector List */}
-          <div className="lg:col-span-6 flex flex-col gap-3.5">
-            {services.map((s, i) => {
-              const isActive = i === activeIndex;
-              return (
-                <div
-                  key={s.slug}
-                  onMouseEnter={() => setActiveIndex(i)}
-                  onClick={() => setActiveIndex(i)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveIndex(i);
-                    }
-                  }}
-                  className={`group relative rounded-2xl p-6 transition-all duration-350 cursor-pointer border ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#24094A]/95 via-[#160530]/90 to-[#0C031B]/95 border-[#DB84F9]/65 shadow-[0_0_40px_rgba(168,85,247,0.28),inset_0_1px_0_rgba(255,227,255,0.3)]"
-                      : "bg-[#0B021A]/65 border-[#CA7AFF]/18 hover:border-[#CA7AFF]/45 hover:bg-[#130529]/70"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <span
-                        className={`font-mono text-sm font-semibold h-9 w-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                          isActive
-                            ? "bg-gradient-to-br from-[#8B3DFF] to-[#CA7AFF] text-[#FFFCFF] shadow-[0_0_18px_rgba(168,85,247,0.55)]"
-                            : "bg-[#170034]/80 border border-[#CA7AFF]/25 text-[#CA7AFF]"
+                        className={`hidden md:inline text-[11px] ${
+                          isActive ? "text-[#FFE3FF]" : "text-[#CA7AFF]/70"
                         }`}
                       >
                         {s.no}
                       </span>
-                      <h3
-                        className={`font-display font-bold text-2xl tracking-tight transition-colors ${
-                          isActive ? "text-[#FFFCFF]" : "text-white/80 group-hover:text-white"
-                        }`}
-                      >
-                        {s.title}
-                      </h3>
-                    </div>
+                      <span className="md:hidden truncate">{s.mobileTabLabel}</span>
+                      <span className="hidden md:inline truncate">{s.tabLabel}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                    <ArrowUpRight
-                      size={18}
-                      className={`shrink-0 transition-all duration-300 ${
+          {/* FULL-BLEED HORIZONTAL TRACK — CARDS GLIDE RIGHT-TO-LEFT ON VERTICAL SCROLL */}
+          <div
+            ref={viewportRef}
+            className="relative flex-1 min-h-0 w-full overflow-hidden"
+          >
+            <motion.div
+              ref={trackRef}
+              style={{ x: trackX }}
+              className="flex h-full w-max will-change-transform"
+            >
+              {services.map((s, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <article
+                    key={s.slug}
+                    onClick={() => {
+                      if (!isActive) scrollToService(idx);
+                    }}
+                    className={`group relative h-full w-[88vw] sm:w-[66vw] md:w-[52vw] lg:w-[46vw] xl:w-[44vw] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] transition-colors duration-500 ${
+                      isActive ? "cursor-default" : "cursor-pointer"
+                    }`}
+                  >
+                    {/* Relevant Full-Bleed Service Image */}
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      loading="eager"
+                      className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
                         isActive
-                          ? "text-[#DB84F9] translate-x-0.5 -translate-y-0.5"
-                          : "text-white/35 group-hover:text-[#CA7AFF]"
+                          ? "scale-[1.03] brightness-95 saturate-110"
+                          : "scale-100 brightness-[0.65] saturate-75 group-hover:brightness-90 group-hover:scale-[1.02]"
                       }`}
                     />
-                  </div>
 
-                  {/* Expandable Description & Deliverables on Active */}
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="mt-4 text-base text-white/75 leading-relaxed pl-13">
-                          {s.desc}
-                        </p>
+                    {/* Subtle Ambient Top Vignette + Rich Bottom Readability Gradient */}
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(4,1,10,0.62) 0%, rgba(4,1,10,0.08) 32%, rgba(4,1,10,0.52) 64%, rgba(4,1,10,0.95) 100%)",
+                      }}
+                    />
 
-                        <div className="mt-4 pl-13 flex flex-wrap gap-2">
-                          {s.highlights.map((h) => (
+                    {/* Luminous Active Top Edge Rim */}
+                    <div
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                      style={{
+                        background:
+                          "linear-gradient(90deg, transparent, #CA7AFF, #FFE3FF, #CA7AFF, transparent)",
+                      }}
+                    />
+
+                    {/* Top Metadata Row: Platform Icon + Index & Capability Badge */}
+                    <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-2 sm:gap-3">
+                      <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-full bg-[#06010F]/75 backdrop-blur-md border border-[#CA7AFF]/35 whitespace-nowrap shrink-0">
+                        <MiniBrandIcon visualType={s.visualType} idPrefix={`card-${s.slug}`} />
+                        <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.16em] text-[#FFE3FF]">
+                          {s.no} / 04
+                        </span>
+                      </div>
+
+                      <span className="font-mono text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#170034]/80 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]/90 whitespace-nowrap shrink-0">
+                        {s.badge}
+                      </span>
+                    </div>
+
+                    {/* Bottom Editorial Content Overlay */}
+                    <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-7 md:px-9 pb-5 sm:pb-7 md:pb-9 pt-6">
+                      <h3 className="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF] drop-shadow-[0_2px_18px_rgba(4,1,10,0.85)]">
+                        {s.title}
+                      </h3>
+
+                      <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] md:text-base text-white/82 leading-relaxed max-w-md sm:max-w-lg">
+                        {s.desc}
+                      </p>
+
+                      {/* Bottom Pills + Explore Service Action */}
+                      <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {s.pills.map((pill) => (
                             <span
-                              key={h}
-                              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-emerald-200"
+                              key={pill}
+                              className="px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-white/95 transition-colors"
                             >
-                              <CheckCircle2 size={12} className="text-emerald-300" />
-                              {h}
+                              {pill}
                             </span>
                           ))}
                         </div>
 
-                        <div className="mt-5 pl-13">
-                          {onServiceClick ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onServiceClick(s.slug);
-                              }}
-                              className="inline-flex items-center gap-2 text-sm font-mono tracking-[0.16em] uppercase text-[#DB84F9] hover:text-[#FFFCFF] transition-colors cursor-pointer"
-                            >
-                              Explore {s.shortTitle}
-                              <ArrowRight size={14} />
-                            </button>
-                          ) : (
-                            <Link
-                              href={`/services/${s.slug}`}
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-2 text-sm font-mono tracking-[0.16em] uppercase text-[#DB84F9] hover:text-[#FFFCFF] transition-colors"
-                            >
-                              Explore {s.shortTitle}
-                              <ArrowRight size={14} />
-                            </Link>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+                        {onServiceClick ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onServiceClick(s.slug);
+                            }}
+                            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer shrink-0 ${
+                              isActive
+                                ? "violet-btn-primary"
+                                : "bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 backdrop-blur-md"
+                            }`}
+                          >
+                            <span>Explore</span>
+                            <ArrowUpRight size={15} />
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/services/${s.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shrink-0 ${
+                              isActive
+                                ? "violet-btn-primary"
+                                : "bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 backdrop-blur-md"
+                            }`}
+                          >
+                            <span>Explore</span>
+                            <ArrowUpRight size={15} />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </motion.div>
           </div>
 
-          {/* RIGHT: Live Interactive Visual Preview Stage */}
-          <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[520px] rounded-3xl overflow-hidden violet-glass-card">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-30" />
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeService.slug}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
+          {/* BOTTOM INTERACTIVE CONTROLS + CONTINUOUS SCROLL PROGRESS BAR */}
+          <div className="relative z-20 border-t border-[#CA7AFF]/20 bg-[#070212]/95 backdrop-blur-xl px-4 sm:px-6 md:px-10 py-3 sm:py-3.5">
+            <div className="mx-auto max-w-[1440px] flex items-center justify-between gap-4">
+              {/* Prev / Next quick-step buttons */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToService(activeIndex - 1)}
+                  disabled={activeIndex === 0}
+                  aria-label="Previous service"
+                  className="h-9 w-9 rounded-full border border-[#CA7AFF]/30 bg-[#120424]/80 flex items-center justify-center text-white/85 hover:border-[#DB84F9] hover:bg-[#A855F7]/25 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
                 >
-                  <UnifiedServiceStage service={activeService} />
+                  <ArrowLeft size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToService(activeIndex + 1)}
+                  disabled={activeIndex === services.length - 1}
+                  aria-label="Next service"
+                  className="h-9 w-9 rounded-full border border-[#CA7AFF]/30 bg-[#120424]/80 flex items-center justify-center text-white/85 hover:border-[#DB84F9] hover:bg-[#A855F7]/25 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
+                >
+                  <ArrowRight size={15} />
+                </button>
+              </div>
 
-                  {/* Top-left Index + Top-right Status Badge */}
-                  <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2 z-20">
-                    <span className="font-mono text-xs tracking-[0.18em] text-[#FFE3FF] bg-[#06010F]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#CA7AFF]/35">
-                      {activeService.no} / 04
-                    </span>
-                    <span className="font-mono text-xs tracking-[0.12em] uppercase text-[#FFE3FF]/90 bg-[#170034]/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#CA7AFF]/30">
-                      {activeService.badge}
-                    </span>
-                  </div>
+              {/* Continuous scroll progress bar */}
+              <div className="flex-1 max-w-md h-[3px] rounded-full bg-white/12 overflow-hidden">
+                <motion.div
+                  style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
+                  className="h-full w-full bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#FFE3FF]"
+                />
+              </div>
 
-                  {/* Bottom Interactive Action Bar */}
-                  <div className="absolute bottom-5 left-5 right-5 z-20 p-5 rounded-2xl bg-[#070212]/82 backdrop-blur-xl border border-[#CA7AFF]/28 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="font-display font-bold text-xl text-[#FFFCFF]">
-                        {activeService.title}
-                      </p>
-                      <p className="text-sm text-white/60 mt-0.5">
-                        Full-service strategy &amp; execution
-                      </p>
-                    </div>
-
-                    {onServiceClick ? (
-                      <button
-                        type="button"
-                        onClick={() => onServiceClick(activeService.slug)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold violet-btn-primary cursor-pointer shrink-0"
-                      >
-                        Explore
-                        <ArrowUpRight size={15} />
-                      </button>
-                    ) : (
-                      <Link
-                        href={`/services/${activeService.slug}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold violet-btn-primary shrink-0"
-                      >
-                        Explore
-                        <ArrowUpRight size={15} />
-                      </Link>
-                    )}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              {/* Active counter + subtle cue */}
+              <div className="flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] uppercase text-white/60 shrink-0">
+                <span className="hidden sm:inline">Scroll to slide</span>
+                <span className="text-[#FFE3FF] font-semibold tabular-nums">
+                  {services[activeIndex].no} / 0{services.length}
+                </span>
+              </div>
             </div>
           </div>
         </div>
