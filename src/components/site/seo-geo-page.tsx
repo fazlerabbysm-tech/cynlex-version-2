@@ -5,13 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  Bot,
   CheckCircle2,
-  FileSearch,
-  Gauge,
   Globe2,
-  Link2,
-  MapPin,
   MessageCircle,
   Plus,
   Rocket,
@@ -30,9 +25,8 @@ interface PillarCard {
   drop: string;
   accentFrom: string;
   accentTo: string;
-  icon: typeof Search;
-  frontTag: string;
   deliverables: string[];
+  renderArtwork: () => React.ReactNode;
 }
 
 const seoPillars: PillarCard[] = [
@@ -45,8 +39,6 @@ const seoPillars: PillarCard[] = [
     drop: "lg:mt-4",
     accentFrom: "#CA7AFF",
     accentTo: "#7D53C3",
-    icon: FileSearch,
-    frontTag: "Intent Mapping · Semantic HTML",
     deliverables: [
       "Commercial & buyer-intent keyword mapping",
       "English & Bengali search query optimization",
@@ -55,6 +47,42 @@ const seoPillars: PillarCard[] = [
       "Strategic internal linking & topic clusters",
       "Search-friendly FAQ & conversion copy",
     ],
+    renderArtwork: () => (
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none">
+        <defs>
+          <linearGradient id="op-card" x1="36" y1="26" x2="244" y2="194" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#2A0F54" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#120526" stopOpacity="0.98" />
+          </linearGradient>
+          <linearGradient id="op-bar" x1="0" y1="0" x2="1" y2="0">
+            <stop stopColor="#CA7AFF" />
+            <stop offset="1" stopColor="#F0ABFC" />
+          </linearGradient>
+        </defs>
+        {/* Browser / Page Frame */}
+        <rect x="26" y="22" width="204" height="164" rx="18" fill="url(#op-card)" stroke="#CA7AFF" strokeOpacity="0.4" strokeWidth="1.5" />
+        <circle cx="46" cy="40" r="4" fill="#F472B6" fillOpacity="0.8" />
+        <circle cx="60" cy="40" r="4" fill="#FBBF24" fillOpacity="0.8" />
+        <circle cx="74" cy="40" r="4" fill="#34D399" fillOpacity="0.8" />
+        <rect x="92" y="34" width="118" height="12" rx="6" fill="#FFFFFF" fillOpacity="0.08" />
+
+        {/* H1 Highlight + Copy Lines */}
+        <rect x="44" y="64" width="128" height="18" rx="6" fill="url(#op-bar)" />
+        <rect x="44" y="92" width="164" height="9" rx="4.5" fill="#FFFFFF" fillOpacity="0.22" />
+        <rect x="44" y="109" width="140" height="9" rx="4.5" fill="#FFFFFF" fillOpacity="0.16" />
+        <rect x="44" y="126" width="106" height="9" rx="4.5" fill="#FFFFFF" fillOpacity="0.12" />
+
+        {/* Keyword Chip */}
+        <rect x="44" y="146" width="74" height="22" rx="11" fill="#34D399" fillOpacity="0.18" stroke="#34D399" strokeOpacity="0.55" />
+        <path d="M56 157H106" stroke="#6EE7B7" strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* Large Magnifying Glass */}
+        <circle cx="196" cy="134" r="40" fill="#180736" fillOpacity="0.92" stroke="#FFE3FF" strokeWidth="4" />
+        <circle cx="196" cy="134" r="28" fill="#CA7AFF" fillOpacity="0.2" />
+        <path d="M180 142L190 130L198 136L212 120" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M225 163L250 188" stroke="#FFE3FF" strokeWidth="9" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     no: "02",
@@ -65,8 +93,6 @@ const seoPillars: PillarCard[] = [
     drop: "lg:mt-10",
     accentFrom: "#38BDF8",
     accentTo: "#8B5CF6",
-    icon: Gauge,
-    frontTag: "Core Web Vitals · Indexation",
     deliverables: [
       "Full site crawl & indexation cleanup",
       "Core Web Vitals & mobile speed fixes",
@@ -75,6 +101,45 @@ const seoPillars: PillarCard[] = [
       "Canonical tags & duplicate URL removal",
       "Mobile-first & HTTPS security checks",
     ],
+    renderArtwork: () => (
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none">
+        <defs>
+          <linearGradient id="ts-arc" x1="56" y1="150" x2="224" y2="50" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#38BDF8" />
+            <stop offset="0.5" stopColor="#CA7AFF" />
+            <stop offset="1" stopColor="#34D399" />
+          </linearGradient>
+        </defs>
+        {/* Outer Speed Rings */}
+        <circle cx="140" cy="112" r="80" stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="2" strokeDasharray="6 6" />
+        <circle cx="140" cy="112" r="64" stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="14" />
+        {/* 99 Score Gauge Arc */}
+        <path
+          d="M 86 146 A 64 64 0 1 1 198 140"
+          stroke="url(#ts-arc)"
+          strokeWidth="14"
+          strokeLinecap="round"
+        />
+        <circle cx="140" cy="112" r="44" fill="#130529" stroke="#CA7AFF" strokeOpacity="0.35" strokeWidth="1.5" />
+        <text x="140" y="118" textAnchor="middle" fill="#FFFCFF" fontSize="30" fontWeight="800" fontFamily="sans-serif">
+          99
+        </text>
+        <text x="140" y="135" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontWeight="700" letterSpacing="1.5" fontFamily="sans-serif">
+          VITALS
+        </text>
+
+        {/* Schema Code Badges */}
+        <rect x="20" y="34" width="66" height="28" rx="9" fill="#0F0424" stroke="#38BDF8" strokeOpacity="0.5" />
+        <text x="53" y="52" textAnchor="middle" fill="#7DD3FC" fontSize="12" fontWeight="700" fontFamily="monospace">
+          {"</>"}
+        </text>
+
+        <rect x="194" y="156" width="68" height="28" rx="9" fill="#0F0424" stroke="#34D399" strokeOpacity="0.5" />
+        <text x="228" y="174" textAnchor="middle" fill="#6EE7B7" fontSize="11" fontWeight="700" fontFamily="monospace">
+          INDEX
+        </text>
+      </svg>
+    ),
   },
   {
     no: "03",
@@ -85,8 +150,6 @@ const seoPillars: PillarCard[] = [
     drop: "lg:mt-3",
     accentFrom: "#F59E0B",
     accentTo: "#A855F7",
-    icon: MapPin,
-    frontTag: "Google Business · Maps 3-Pack",
     deliverables: [
       "Google Business Profile full optimization",
       "Google Maps 3-Pack ranking strategy",
@@ -95,6 +158,32 @@ const seoPillars: PillarCard[] = [
       "Customer review generation & replies",
       "City & area-specific landing pages",
     ],
+    renderArtwork: () => (
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none">
+        {/* Stylized Map Grid */}
+        <rect x="22" y="24" width="236" height="172" rx="20" fill="#14062C" stroke="#CA7AFF" strokeOpacity="0.3" />
+        <path d="M22 86L258 62M22 142L258 118M94 24L74 196M186 24L206 196" stroke="#CA7AFF" strokeOpacity="0.18" strokeWidth="4" />
+
+        {/* Radar Rings */}
+        <ellipse cx="140" cy="148" rx="68" ry="22" fill="#F59E0B" fillOpacity="0.12" stroke="#FBBF24" strokeOpacity="0.38" strokeWidth="1.5" />
+        <ellipse cx="140" cy="148" rx="38" ry="12" fill="#F59E0B" fillOpacity="0.22" />
+
+        {/* Big Location Pin */}
+        <path
+          d="M140 34C114 34 94 54 94 80C94 114 140 154 140 154C140 154 186 114 186 80C186 54 166 34 140 34Z"
+          fill="#FFFCFF"
+          stroke="#FBBF24"
+          strokeWidth="3"
+        />
+        <circle cx="140" cy="80" r="18" fill="#572F88" />
+
+        {/* 5-Star Rating Pill */}
+        <rect x="76" y="160" width="128" height="28" rx="14" fill="#090216" stroke="#FBBF24" strokeOpacity="0.6" />
+        <text x="140" y="179" textAnchor="middle" fill="#FBBF24" fontSize="13" fontWeight="800" fontFamily="sans-serif">
+          ★★★★★ 5.0
+        </text>
+      </svg>
+    ),
   },
   {
     no: "04",
@@ -105,8 +194,6 @@ const seoPillars: PillarCard[] = [
     drop: "lg:mt-9",
     accentFrom: "#F472B6",
     accentTo: "#A855F7",
-    icon: Link2,
-    frontTag: "Digital PR · Niche Backlinks",
     deliverables: [
       "White-hat editorial & niche backlinks",
       "Competitor backlink gap analysis",
@@ -115,6 +202,31 @@ const seoPillars: PillarCard[] = [
       "Broken link reclamation & outreach",
       "Toxic spam link audit & disavow",
     ],
+    renderArtwork: () => (
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none">
+        {/* Connection Lines */}
+        <path d="M140 110L56 54M140 110L224 54M140 110L52 162M140 110L228 162" stroke="#F472B6" strokeOpacity="0.5" strokeWidth="2.5" strokeDasharray="5 5" />
+
+        {/* Satellite Backlink Nodes */}
+        <circle cx="56" cy="54" r="22" fill="#1C083C" stroke="#F472B6" strokeWidth="2.5" />
+        <circle cx="224" cy="54" r="22" fill="#1C083C" stroke="#CA7AFF" strokeWidth="2.5" />
+        <circle cx="52" cy="162" r="20" fill="#1C083C" stroke="#38BDF8" strokeWidth="2.5" />
+        <circle cx="228" cy="162" r="20" fill="#1C083C" stroke="#34D399" strokeWidth="2.5" />
+
+        {/* Link Icons in Satellites */}
+        <path d="M48 54H64M216 54H232M45 162H59M221 162H235" stroke="#FFE3FF" strokeWidth="3" strokeLinecap="round" />
+
+        {/* Central Authority Shield */}
+        <circle cx="140" cy="110" r="46" fill="#CA7AFF" fillOpacity="0.18" />
+        <path
+          d="M140 58L182 74V112C182 140 164 160 140 170C116 160 98 140 98 112V74L140 58Z"
+          fill="#FFFCFF"
+          stroke="#F472B6"
+          strokeWidth="3"
+        />
+        <path d="M124 114L135 125L158 98" stroke="#572F88" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     no: "05",
@@ -125,8 +237,6 @@ const seoPillars: PillarCard[] = [
     drop: "lg:mt-5",
     accentFrom: "#34D399",
     accentTo: "#A855F7",
-    icon: Bot,
-    frontTag: "ChatGPT · Perplexity · Gemini",
     deliverables: [
       "ChatGPT, Perplexity & Gemini citations",
       "Google AI Overviews answer optimization",
@@ -135,6 +245,36 @@ const seoPillars: PillarCard[] = [
       "AI-readable comparison & proof tables",
       "Zero-click & LLM prompt visibility tracking",
     ],
+    renderArtwork: () => (
+      <svg viewBox="0 0 280 220" className="w-full h-full" fill="none">
+        {/* Neural Orbit Rings */}
+        <ellipse cx="140" cy="110" rx="86" ry="34" transform="rotate(-18 140 110)" stroke="#34D399" strokeOpacity="0.4" strokeWidth="2" />
+        <ellipse cx="140" cy="110" rx="86" ry="34" transform="rotate(18 140 110)" stroke="#CA7AFF" strokeOpacity="0.4" strokeWidth="2" />
+
+        {/* Central AI Spark Core */}
+        <circle cx="140" cy="110" r="44" fill="#170633" stroke="#34D399" strokeWidth="2.5" />
+        <path
+          d="M140 78L147 103L172 110L147 117L140 142L133 117L108 110L133 103L140 78Z"
+          fill="#FFFCFF"
+        />
+
+        {/* AI Citation Chips */}
+        <rect x="24" y="30" width="76" height="24" rx="12" fill="#0B031B" stroke="#34D399" strokeOpacity="0.6" />
+        <text x="62" y="46" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          ChatGPT
+        </text>
+
+        <rect x="180" y="30" width="78" height="24" rx="12" fill="#0B031B" stroke="#CA7AFF" strokeOpacity="0.6" />
+        <text x="219" y="46" textAnchor="middle" fill="#FFE3FF" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          Perplexity
+        </text>
+
+        <rect x="86" y="168" width="108" height="26" rx="13" fill="#0B031B" stroke="#38BDF8" strokeOpacity="0.6" />
+        <text x="140" y="185" textAnchor="middle" fill="#7DD3FC" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          AI OVERVIEWS
+        </text>
+      </svg>
+    ),
   },
 ];
 
@@ -348,7 +488,6 @@ export default function SeoGeoPage() {
 
             <div className="seo-marquee-track flex w-max items-start gap-6 sm:gap-8 px-4 will-change-transform">
               {[...seoPillars, ...seoPillars].map((pillar, idx) => {
-                const Icon = pillar.icon;
                 const key = `${pillar.id}-${idx}`;
                 const isFlipped = flippedId === key;
 
@@ -386,11 +525,11 @@ export default function SeoGeoPage() {
                             </span>
                           </div>
 
-                          {/* Visual Illustration Frame */}
+                          {/* Full-Frame Visual Illustration Box */}
                           <div
-                            className="relative my-4 flex-1 rounded-2xl border border-white/10 overflow-hidden flex flex-col items-center justify-center p-6"
+                            className="relative my-4 flex-1 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center p-2"
                             style={{
-                              background: `radial-gradient(circle at 30% 25%, ${pillar.accentFrom}38 0%, ${pillar.accentTo}26 48%, rgba(8,2,18,0.92) 100%)`,
+                              background: `radial-gradient(circle at 30% 25%, ${pillar.accentFrom}38 0%, ${pillar.accentTo}26 48%, rgba(8,2,18,0.94) 100%)`,
                             }}
                           >
                             <div
@@ -401,20 +540,9 @@ export default function SeoGeoPage() {
                                 backgroundSize: "18px 18px",
                               }}
                             />
-
-                            {/* Glowing Icon Medallion */}
-                            <div
-                              className="relative h-24 w-24 rounded-2xl bg-[#FFFCFF] flex items-center justify-center"
-                              style={{
-                                boxShadow: `0 16px 40px rgba(4,1,10,0.55), 0 0 36px ${pillar.accentFrom}55`,
-                              }}
-                            >
-                              <Icon size={42} className="text-[#4C1D95]" strokeWidth={2} />
+                            <div className="relative z-10 w-full h-full">
+                              {pillar.renderArtwork()}
                             </div>
-
-                            <span className="relative mt-5 px-3.5 py-1 rounded-full bg-[#090214]/75 border border-white/15 text-xs font-medium text-[#FFE3FF]/90 text-center">
-                              {pillar.frontTag}
-                            </span>
                           </div>
 
                           {/* Title + Footer */}
