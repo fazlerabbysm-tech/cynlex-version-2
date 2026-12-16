@@ -228,10 +228,13 @@ export default function Services({ onServiceClick }: Props) {
 
   const [maxTranslate, setMaxTranslate] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const activeIndexRef = useRef(0);
 
   // Measure horizontal overflow dynamically so right-to-left travel fits any screen width cleanly
   useEffect(() => {
     const measure = () => {
+      setIsMobile(window.innerWidth < 768);
       if (!viewportRef.current || !trackRef.current) return;
       const overflow = Math.max(
         0,
@@ -244,7 +247,7 @@ export default function Services({ onServiceClick }: Props) {
     const ro = new ResizeObserver(measure);
     if (viewportRef.current) ro.observe(viewportRef.current);
     if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", measure, { passive: true });
 
     return () => {
       ro.disconnect();
@@ -263,16 +266,19 @@ export default function Services({ onServiceClick }: Props) {
     mass: 0.35,
   });
 
-  const HOLD_START = 0.18;
+  // On mobile touch scroll, direct 1:1 scrollYProgress stays glued to native momentum without spring lag
+  const drivenProgress = isMobile ? scrollYProgress : smoothProgress;
+
+  const HOLD_START = 0.14;
   const HOLD_END = 0.92;
 
   const trackX = useTransform(
-    smoothProgress,
+    drivenProgress,
     [0, HOLD_START, HOLD_END, 1],
     [0, 0, -maxTranslate, -maxTranslate]
   );
 
-  const barProgress = useTransform(smoothProgress, [HOLD_START, HOLD_END], [0, 1]);
+  const barProgress = useTransform(drivenProgress, [HOLD_START, HOLD_END], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const travel = Math.max(0, Math.min(1, (latest - HOLD_START) / (HOLD_END - HOLD_START)));
@@ -280,7 +286,10 @@ export default function Services({ onServiceClick }: Props) {
       services.length - 1,
       Math.round(travel * (services.length - 1))
     );
-    setActiveIndex(idx);
+    if (idx !== activeIndexRef.current) {
+      activeIndexRef.current = idx;
+      setActiveIndex(idx);
+    }
   });
 
   const scrollToService = (index: number) => {
@@ -335,13 +344,13 @@ export default function Services({ onServiceClick }: Props) {
       {/* ============ STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
       <div
         ref={runwayRef}
-        className="relative h-[300vh] sm:h-[340vh] lg:h-[380vh]"
+        className="relative h-[230vh] sm:h-[300vh] lg:h-[360vh]"
       >
         <div className="sticky top-0 h-[100svh] flex flex-col pt-[104px] sm:pt-[116px] md:pt-[122px] pb-5 sm:pb-7 overflow-hidden">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 flex-1 min-h-0 flex flex-col">
             <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#CA7AFF]/20 overflow-hidden bg-[#070212]/95 shadow-[0_24px_80px_rgba(4,1,10,0.75)]">
               {/* TOP SEGMENTED TAB BAR (contained to site width) */}
-              <div className="relative z-20 w-full border-b border-[#CA7AFF]/20 bg-[#080213]/95 backdrop-blur-xl">
+              <div className="relative z-20 w-full border-b border-[#CA7AFF]/20 bg-[#080213]/95 md:backdrop-blur-xl">
                 <div className="grid grid-cols-4 divide-x divide-[#CA7AFF]/15">
                   {services.map((s, idx) => {
                     const isActive = idx === activeIndex;
@@ -351,7 +360,7 @@ export default function Services({ onServiceClick }: Props) {
                         type="button"
                         onClick={() => scrollToService(idx)}
                         aria-pressed={isActive}
-                        className={`relative px-2 sm:px-4 md:px-6 py-3.5 sm:py-4 md:py-5 text-center transition-all duration-300 cursor-pointer overflow-hidden ${
+                        className={`relative px-2 sm:px-4 md:px-6 py-3.5 sm:py-4 md:py-5 text-center transition-colors duration-200 cursor-pointer overflow-hidden ${
                           isActive
                             ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#CA7AFF] text-[#FFFCFF] shadow-[inset_0_1px_0_rgba(255,227,255,0.4)]"
                             : "text-white/65 hover:text-[#FFFCFF] hover:bg-[#170034]/75"
@@ -359,11 +368,7 @@ export default function Services({ onServiceClick }: Props) {
                       >
                         {/* Top active accent hairline */}
                         {isActive && (
-                          <motion.span
-                            layoutId="services-tab-indicator"
-                            transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                            className="absolute inset-x-0 top-0 h-[2.5px] bg-[#FFE3FF]"
-                          />
+                          <span className="absolute inset-x-0 top-0 h-[2.5px] bg-[#FFE3FF]" />
                         )}
                         <span className="flex items-center justify-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs md:text-[13px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase">
                           <span
@@ -401,7 +406,7 @@ export default function Services({ onServiceClick }: Props) {
                           if (!isActive) scrollToService(idx);
                         }}
                         style={s.cardBg ? { background: s.cardBg } : undefined}
-                        className={`group relative h-full w-[82vw] sm:w-[460px] md:w-[500px] lg:w-[560px] xl:w-[600px] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] transition-colors duration-500 ${
+                        className={`group relative h-full w-[82vw] sm:w-[460px] md:w-[500px] lg:w-[560px] xl:w-[600px] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] ${
                           isActive ? "cursor-default" : "cursor-pointer"
                         }`}
                       >
@@ -435,10 +440,10 @@ export default function Services({ onServiceClick }: Props) {
                                     }
                                   : undefined
                               }
-                              className={`max-h-full max-w-full w-full object-contain transition-all duration-700 ease-out ${
+                              className={`max-h-full max-w-full w-full object-contain transition-transform duration-500 ease-out ${
                                 isActive
-                                  ? "scale-[1.03] brightness-100 saturate-105"
-                                  : "scale-100 brightness-[0.82] saturate-90 group-hover:brightness-100 group-hover:scale-[1.02]"
+                                  ? "scale-[1.02]"
+                                  : "scale-100 md:brightness-[0.82] md:group-hover:brightness-100 md:group-hover:scale-[1.02]"
                               }`}
                             />
                           </div>
@@ -447,10 +452,10 @@ export default function Services({ onServiceClick }: Props) {
                             src={s.image}
                             alt={s.title}
                             loading="eager"
-                            className={`relative z-10 h-full w-full object-cover object-center transition-all duration-700 ease-out ${
+                            className={`relative z-10 h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
                               isActive
-                                ? "scale-[1.03] brightness-95 saturate-110"
-                                : "scale-100 brightness-[0.65] saturate-75 group-hover:brightness-90 group-hover:scale-[1.02]"
+                                ? "scale-[1.02]"
+                                : "scale-100 md:brightness-[0.68] md:group-hover:brightness-90 md:group-hover:scale-[1.02]"
                             }`}
                           />
                         )}
@@ -458,7 +463,7 @@ export default function Services({ onServiceClick }: Props) {
                         {/* Cynlex Brand Ultraviolet Color-Grading Wash */}
                         {s.brandTint && (
                           <div
-                            className={`pointer-events-none absolute inset-0 z-10 mix-blend-color transition-opacity duration-500 ${
+                            className={`pointer-events-none absolute inset-0 z-10 mix-blend-color ${
                               s.brandTintOpacity ?? "opacity-55"
                             }`}
                             style={{ background: s.brandTint }}
@@ -479,7 +484,7 @@ export default function Services({ onServiceClick }: Props) {
 
                         {/* Luminous Active Top Edge Rim */}
                         <div
-                          className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-500 ${
+                          className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300 ${
                             isActive ? "opacity-100" : "opacity-0"
                           }`}
                           style={{
@@ -490,14 +495,14 @@ export default function Services({ onServiceClick }: Props) {
 
                         {/* Top Metadata Row: Platform Icon + Index & Capability Badge */}
                         <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-2 sm:gap-3">
-                          <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-full bg-[#06010F]/75 backdrop-blur-md border border-[#CA7AFF]/35 whitespace-nowrap shrink-0">
+                          <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-full bg-[#06010F]/88 md:bg-[#06010F]/75 md:backdrop-blur-md border border-[#CA7AFF]/35 whitespace-nowrap shrink-0">
                             <MiniBrandIcon visualType={s.visualType} idPrefix={`card-${s.slug}`} />
                             <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.16em] text-[#FFE3FF]">
                               {s.no} / 04
                             </span>
                           </div>
 
-                          <span className="font-mono text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#170034]/80 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]/90 whitespace-nowrap shrink-0">
+                          <span className="font-mono text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#170034]/90 md:bg-[#170034]/80 md:backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]/90 whitespace-nowrap shrink-0">
                             {s.badge}
                           </span>
                         </div>
@@ -514,7 +519,7 @@ export default function Services({ onServiceClick }: Props) {
                               {s.pills.map((pill) => (
                                 <span
                                   key={pill}
-                                  className="px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-white/95 transition-colors"
+                                  className="px-3.5 py-1.5 rounded-full bg-[#14072A]/85 md:bg-white/12 hover:bg-white/20 md:backdrop-blur-md border border-white/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-white/95 transition-colors"
                                 >
                                   {pill}
                                 </span>
@@ -528,10 +533,10 @@ export default function Services({ onServiceClick }: Props) {
                                   e.stopPropagation();
                                   onServiceClick(s.slug);
                                 }}
-                                className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer shrink-0 ${
+                                className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer shrink-0 ${
                                   isActive
                                     ? "violet-btn-primary"
-                                    : "bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 backdrop-blur-md"
+                                    : "bg-[#06010F]/88 md:bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 md:backdrop-blur-md"
                                 }`}
                               >
                                 <span>Explore</span>
@@ -541,10 +546,10 @@ export default function Services({ onServiceClick }: Props) {
                               <Link
                                 href={`/services/${s.slug}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shrink-0 ${
+                                className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 shrink-0 ${
                                   isActive
                                     ? "violet-btn-primary"
-                                    : "bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 backdrop-blur-md"
+                                    : "bg-[#06010F]/88 md:bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 md:backdrop-blur-md"
                                 }`}
                               >
                                 <span>Explore</span>
@@ -560,7 +565,7 @@ export default function Services({ onServiceClick }: Props) {
               </div>
 
               {/* BOTTOM INTERACTIVE CONTROLS + CONTINUOUS SCROLL PROGRESS BAR */}
-              <div className="relative z-20 border-t border-[#CA7AFF]/20 bg-[#070212]/95 backdrop-blur-xl px-4 sm:px-6 md:px-8 py-3 sm:py-3.5">
+              <div className="relative z-20 border-t border-[#CA7AFF]/20 bg-[#070212]/95 md:backdrop-blur-xl px-4 sm:px-6 md:px-8 py-3 sm:py-3.5">
                 <div className="flex items-center justify-between gap-4">
                   {/* Prev / Next quick-step buttons */}
                   <div className="flex items-center gap-2">

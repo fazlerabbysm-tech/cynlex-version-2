@@ -122,12 +122,12 @@
     @apply border-border;
   }
   html {
-    scroll-behavior: smooth;
     background-color: #04010A;
     font-size: 16.5px;
   }
   @media (min-width: 768px) {
     html {
+      scroll-behavior: smooth;
       font-size: 17.5px;
     }
   }
@@ -137,6 +137,8 @@
     font-feature-settings: "ss01", "ss02", "cv01", "cv03";
     line-height: 1.65;
     overflow-x: clip;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -148,7 +150,12 @@
       radial-gradient(ellipse 58% 42% at 6% 4%, rgba(202, 122, 255, 0.22) 0%, rgba(125, 83, 195, 0.11) 36%, transparent 70%),
       radial-gradient(ellipse 52% 40% at 94% 96%, rgba(219, 132, 249, 0.20) 0%, rgba(87, 47, 136, 0.12) 38%, transparent 72%),
       radial-gradient(ellipse 70% 55% at 50% 50%, rgba(23, 0, 52, 0.52) 0%, #04010A 78%);
-    background-attachment: fixed;
+    background-attachment: scroll;
+  }
+  @media (min-width: 1024px) {
+    .violet-canvas {
+      background-attachment: fixed;
+    }
   }
 
   .violet-section-dark {
@@ -204,6 +211,24 @@
       inset 0 1px 2px rgba(255, 252, 255, 0.55);
   }
 
+  /* Mobile GPU fast-path: skip expensive per-frame backdrop blur during touch scrolling */
+  @media (max-width: 767px) {
+    .violet-glass-card,
+    .violet-luminous-tile,
+    .kd-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .violet-glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(30, 10, 58, 0.92) 0%,
+        rgba(15, 4, 34, 0.95) 55%,
+        rgba(6, 1, 15, 0.97) 100%
+      );
+    }
+  }
+
   .violet-text-gradient {
     background: linear-gradient(110deg, #FFFCFF 0%, #E7B8FF 45%, #CA7AFF 78%, #A855F7 100%);
     -webkit-background-clip: text;
@@ -249,6 +274,11 @@
 
 .animate-violet-bloom {
   animation: violet-pulse-slow 9s ease-in-out infinite;
+}
+@media (max-width: 767px) {
+  .animate-violet-bloom {
+    animation: none;
+  }
 }
 
 /* ============== MARQUEE ANIMATIONS ============== */

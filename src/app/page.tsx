@@ -17,8 +17,8 @@ import WaterEffect from "@/components/site/water-effect";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col text-white relative violet-canvas overflow-x-clip">
-      {/* Persistent ambient obsidian-violet corner light blooms */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      {/* Persistent ambient obsidian-violet corner light blooms (desktop only — mobile uses lightweight CSS radial background) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden hidden md:block" aria-hidden="true">
         <div
           className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full blur-[130px] opacity-40 animate-violet-bloom"
           style={{

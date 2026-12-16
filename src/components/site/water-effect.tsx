@@ -59,24 +59,22 @@ export default function WaterEffect() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Keep canvas at 1x resolution on mobile to minimize GPU fill-rate during touch scrolling
     let width = window.innerWidth;
     let height = window.innerHeight;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = width;
+      canvas.height = height;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
 
     const ripples: Ripple[] = [];
-    const MAX_RIPPLES = 10;
+    const MAX_RIPPLES = 6;
 
     let rafId = 0;
     let isRunning = false;

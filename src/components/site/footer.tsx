@@ -45,13 +45,13 @@ export default function Footer({ className = "" }: { className?: string }) {
       {/* Ambient diagonal violet/lavender corner light blooms */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full blur-[120px] opacity-35"
+          className="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full md:blur-[120px] opacity-25 md:opacity-35"
           style={{
             background: "radial-gradient(circle, #CA7CF4 0%, #7D53C3 45%, transparent 72%)",
           }}
         />
         <div
-          className="absolute -bottom-24 -right-24 h-[460px] w-[460px] rounded-full blur-[130px] opacity-35"
+          className="absolute -bottom-24 -right-24 h-[460px] w-[460px] rounded-full md:blur-[130px] opacity-25 md:opacity-35"
           style={{
             background: "radial-gradient(circle, #DB84F9 0%, #572F88 45%, transparent 72%)",
           }}
