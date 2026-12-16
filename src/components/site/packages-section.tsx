@@ -89,7 +89,7 @@ export default function PackagesSection() {
   return (
     <section
       id="packages"
-      className="relative violet-section-dark text-white py-16 sm:py-20 md:py-28 border-t border-[#CA7AFF]/20 overflow-hidden"
+      className="hidden md:block relative violet-section-dark text-white py-16 sm:py-20 md:py-28 border-t border-[#CA7AFF]/20 overflow-hidden"
     >
       {/* Subtle ambient violet bloom behind center featured card */}
       <div

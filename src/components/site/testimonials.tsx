@@ -101,7 +101,7 @@ function PortraitVideoCard({
           handleCardClick();
         }
       }}
-      className="group relative aspect-[9/16] w-full max-w-[360px] mx-auto rounded-[28px] overflow-hidden violet-glass-card cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-[#DB84F9]/75 hover:shadow-[0_0_55px_rgba(168,85,247,0.38)]"
+      className="group relative aspect-[9/16] w-[72vw] max-w-[290px] sm:w-[290px] md:w-full md:max-w-[360px] shrink-0 snap-center md:mx-auto rounded-[28px] overflow-hidden violet-glass-card cursor-pointer transition-transform duration-500 md:hover:-translate-y-2 hover:border-[#DB84F9]/75 hover:shadow-[0_0_55px_rgba(168,85,247,0.38)]"
     >
       {/* Top specular highlight */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent z-30" />
@@ -257,12 +257,16 @@ export default function Testimonials() {
           </div>
 
           <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/50">
-            Tap any reel to watch
+            <span className="md:hidden">Swipe &amp; tap any reel to watch</span>
+            <span className="hidden md:inline">Tap any reel to watch</span>
           </span>
         </div>
 
-        {/* 3 Portrait 9:16 Interactive Video Cards */}
-        <div className="mx-auto max-w-[1160px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-9">
+        {/* 3 Portrait 9:16 Interactive Video Cards — side-by-side horizontal scroll on mobile, 3-col grid on desktop */}
+        <div
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-9 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 md:max-w-[1160px] pb-2 md:pb-0"
+          style={{ touchAction: "pan-x pan-y", WebkitOverflowScrolling: "touch" }}
+        >
           {videoReviews.map((review, i) => (
             <PortraitVideoCard
               key={review.id}
