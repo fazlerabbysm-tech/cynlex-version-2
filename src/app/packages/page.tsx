@@ -212,6 +212,11 @@ export default function PackagesPage() {
     setMathQ({ a, b, answer: "" });
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathVerified(false);
+
+    const planParam = new URLSearchParams(window.location.search).get("plan");
+    if (planParam && inquiryOptions.some((o) => o.id === planParam)) {
+      setSelectedPkg(planParam);
+    }
   }, []);
 
   const handleSelectPackage = (pkgId: string) => {
@@ -536,7 +541,7 @@ export default function PackagesPage() {
           </div>
 
           {/* ============ AT-A-GLANCE COMPARISON MATRIX ============ */}
-          <div className="mt-16 md:mt-24">
+          <div id="comparison" className="mt-16 md:mt-24 scroll-mt-24">
             <div className="text-center mb-10">
               <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
                 Quick Comparison

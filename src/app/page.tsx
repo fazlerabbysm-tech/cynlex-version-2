@@ -5,6 +5,7 @@ import Hero from "@/components/site/hero";
 import BrandMarquee from "@/components/site/marquee";
 import StatsValues from "@/components/site/stats-values";
 import Services from "@/components/site/services";
+import PackagesSection from "@/components/site/packages-section";
 import WorkShowcase from "@/components/site/work-showcase";
 import Testimonials from "@/components/site/testimonials";
 import FinalCTA from "@/components/site/final-cta";
@@ -49,7 +50,10 @@ export default function Home() {
         {/* 04 — Services — links to /services/<slug> */}
         <Services />
 
-        {/* 05 — Work showcase — links to /portfolio/<slug> */}
+        {/* 05 — Growth Packages */}
+        <PackagesSection />
+
+        {/* 06 — Work showcase — links to /portfolio/<slug> */}
         <WorkShowcase />
 
         {/* 06 — Testimonials — client video reviews */}
