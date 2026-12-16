@@ -510,18 +510,20 @@ export default function SeoGeoPage() {
           </div>
         </div>
 
-        {/* Hanging Wire + 5 Larger Interactive 3D Flip Cards Scrolling Right-to-Left */}
+        {/* Hanging Wire + 5 Larger Interactive 3D Flip Cards (Swipeable on mobile, RTL marquee on desktop) */}
         <div className="relative pt-6 lg:pt-10 overflow-hidden">
           <style>{`
             @keyframes seo-marquee-rtl {
               0% { transform: translate3d(0, 0, 0); }
               100% { transform: translate3d(-50%, 0, 0); }
             }
-            .seo-marquee-track {
-              animation: seo-marquee-rtl 36s linear infinite;
-            }
-            .seo-marquee-wrap:hover .seo-marquee-track {
-              animation-play-state: paused;
+            @media (min-width: 1024px) {
+              .seo-marquee-track {
+                animation: seo-marquee-rtl 36s linear infinite;
+              }
+              .seo-marquee-wrap:hover .seo-marquee-track {
+                animation-play-state: paused;
+              }
             }
           `}</style>
 
@@ -531,20 +533,23 @@ export default function SeoGeoPage() {
             className="hidden lg:block pointer-events-none absolute top-[26px] inset-x-0 h-px bg-gradient-to-r from-transparent via-[#CA7AFF]/50 to-transparent z-0"
           />
 
-          <div className="seo-marquee-wrap relative w-full overflow-hidden py-4">
-            {/* Soft edge fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#04010A] to-transparent z-20" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#04010A] to-transparent z-20" />
+          <div className="seo-marquee-wrap relative w-full overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-4">
+            {/* Soft edge fades (Desktop) */}
+            <div className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#04010A] to-transparent z-20" />
+            <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#04010A] to-transparent z-20" />
 
-            <div className="seo-marquee-track flex w-max items-start gap-6 sm:gap-8 px-4 will-change-transform">
+            <div className="seo-marquee-track flex w-max items-start gap-5 sm:gap-7 lg:gap-8 px-5 lg:px-4 will-change-transform">
               {[...seoPillars, ...seoPillars].map((pillar, idx) => {
                 const key = `${pillar.id}-${idx}`;
                 const isFlipped = flippedId === key;
+                const isDuplicate = idx >= seoPillars.length;
 
                 return (
                   <div
                     key={key}
-                    className={`relative flex flex-col items-center shrink-0 ${pillar.drop}`}
+                    className={`relative flex-col items-center shrink-0 snap-center ${
+                      isDuplicate ? "hidden lg:flex" : "flex"
+                    } ${pillar.drop}`}
                   >
                     {/* Vertical Lanyard String + Clip (Desktop) */}
                     <div className="hidden lg:flex flex-col items-center pointer-events-none -mb-2 z-10">
