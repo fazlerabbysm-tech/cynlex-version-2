@@ -483,7 +483,7 @@ export default function WebDevSphere() {
             stateRef.current.isHovering = false;
             setHovered(null);
           }}
-          className="pointer-events-auto relative w-[310px] h-[310px] sm:w-[420px] sm:h-[420px] lg:w-[780px] lg:h-[780px] xl:w-[920px] xl:h-[920px] 2xl:w-[1000px] 2xl:h-[1000px] lg:translate-x-[38%] xl:translate-x-[36%] flex items-center justify-center shrink-0"
+          className="pointer-events-auto relative w-[310px] h-[310px] sm:w-[420px] sm:h-[420px] lg:w-[660px] lg:h-[660px] xl:w-[760px] xl:h-[760px] 2xl:w-[820px] 2xl:h-[820px] lg:translate-x-[14%] xl:translate-x-[12%] flex items-center justify-center shrink-0"
           aria-label="Auto-rotating web development tech stack orbit — click any icon for details"
         >
           {/* Ambient Violet Glow behind the Orbital Core */}
@@ -529,7 +529,7 @@ export default function WebDevSphere() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.88 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 flex flex-col items-center justify-center text-center px-4 lg:-translate-x-[10%]"
+                className="relative z-10 flex flex-col items-center justify-center text-center px-4"
               >
                 <div className="h-16 w-16 sm:h-20 sm:w-20 lg:h-28 lg:w-28 xl:h-32 xl:w-32 rounded-3xl bg-[#FFFCFF] flex items-center justify-center shadow-[0_18px_45px_rgba(4,1,10,0.55),0_0_40px_rgba(202,122,255,0.55)] group-hover:scale-105 transition-transform duration-300">
                   <div className="scale-125 sm:scale-150 lg:scale-[2.1] xl:scale-[2.35]">
