@@ -223,7 +223,7 @@ export default function WebDevelopmentPage() {
                 Bangladesh and worldwide.
               </motion.p>
 
-              {/* Dual Action Buttons — Custom Quote Only */}
+              {/* Action Button — Custom Quote Only */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -242,25 +242,15 @@ export default function WebDevelopmentPage() {
                     <ArrowUpRight size={18} strokeWidth={2.3} />
                   </span>
                 </button>
-
-                <a
-                  href="https://wa.me/8801792112950"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/85 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300"
-                >
-                  <MessageCircle size={16} className="text-emerald-400" />
-                  <span>Free Audit on WhatsApp</span>
-                </a>
               </motion.div>
             </div>
 
-            {/* RIGHT: Homepage-Sized Auto-Rotating Orbital Tech Wheel */}
+            {/* RIGHT: Homepage-Sized Auto-Rotating Orbital Tech Wheel (Hidden on Mobile) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 flex items-center justify-center lg:justify-end"
+              className="hidden lg:flex lg:col-span-7 items-center justify-end"
             >
               <WebDevSphere />
             </motion.div>
