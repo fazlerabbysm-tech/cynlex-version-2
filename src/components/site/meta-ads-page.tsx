@@ -7,7 +7,6 @@ import {
   Activity,
   ArrowUpRight,
   Bot,
-  CheckCircle2,
   DollarSign,
   Layers,
   MessageCircle,
@@ -225,28 +224,11 @@ export default function MetaAdsPage() {
                 Bot automation at a flexible dollar rate with minimal service charge.
               </motion.p>
 
-              {/* Flexible Rate & Minimal Fee Highlight Strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.19 }}
-                className="mt-6 flex flex-wrap gap-2.5"
-              >
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-xs sm:text-sm font-medium text-emerald-200">
-                  <DollarSign size={14} className="text-emerald-300" />
-                  <span>Flexible Dollar Rate</span>
-                </span>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#CA7AFF]/12 border border-[#CA7AFF]/35 text-xs sm:text-sm font-medium text-[#FFE3FF]">
-                  <CheckCircle2 size={14} className="text-[#CA7AFF]" />
-                  <span>Minimal Service Charge</span>
-                </span>
-              </motion.div>
-
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24 }}
-                className="mt-8 flex flex-wrap items-center gap-3.5"
+                transition={{ duration: 0.65, delay: 0.2 }}
+                className="mt-9 flex flex-wrap items-center gap-3.5"
               >
                 <button
                   type="button"
@@ -263,19 +245,19 @@ export default function MetaAdsPage() {
               </motion.div>
             </div>
 
-            {/* RIGHT: Meta Ads 3D Icon Visual */}
+            {/* RIGHT: Meta Ads 3D Icon Visual (Square / Portrait balanced with left column) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 flex items-center justify-center lg:justify-end"
             >
-              <div className="relative w-full max-w-[540px] rounded-3xl border border-[#CA7AFF]/40 bg-[#0A0316] p-2 shadow-[0_24px_80px_rgba(168,85,247,0.28)] overflow-hidden">
+              <div className="relative w-full max-w-[480px] lg:max-w-[520px] aspect-square sm:aspect-[10/11] rounded-3xl border border-[#CA7AFF]/40 bg-[#041432] p-2 shadow-[0_24px_80px_rgba(168,85,247,0.28)] overflow-hidden">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/70 to-transparent" />
                 <img
                   src="/images/meta-hero-icon.png"
                   alt="Meta Ads"
-                  className="w-full h-auto rounded-2xl object-cover"
+                  className="w-full h-full rounded-2xl object-cover object-center"
                 />
               </div>
             </motion.div>
