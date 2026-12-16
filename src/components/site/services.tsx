@@ -25,6 +25,9 @@ interface ServiceItem {
   cardBg?: string;
   featherMask?: boolean;
   imagePadding?: string;
+  brandTint?: string;
+  brandTintOpacity?: string;
+  centerGlow?: string;
   pills: string[];
   visualType: "nextjs-logo" | "meta-logo" | "google-ads-logo" | "gsc-logo";
 }
@@ -41,6 +44,10 @@ const services: ServiceItem[] = [
     badge: "Under 2s Load",
     image: "/images/service-web-dev.jpg",
     imageFit: "cover",
+    brandTint: "linear-gradient(155deg, #7C3AED 0%, #A855F7 55%, #CA7AFF 100%)",
+    brandTintOpacity: "opacity-30 group-hover:opacity-20",
+    centerGlow:
+      "radial-gradient(circle at 50% 38%, rgba(202, 122, 255, 0.22) 0%, rgba(125, 83, 195, 0.12) 48%, transparent 74%)",
     pills: ["Next.js", "WordPress", "bKash / Nagad"],
     visualType: "nextjs-logo",
   },
@@ -55,9 +62,13 @@ const services: ServiceItem[] = [
     badge: "FB · IG · CAPI",
     image: "/images/service-meta-ads-custom.png",
     imageFit: "contain",
-    cardBg: "linear-gradient(180deg, #011F3B 0%, #002144 48%, #003561 76%, #04010A 100%)",
+    cardBg: "linear-gradient(180deg, #0D0422 0%, #19073B 45%, #110428 74%, #04010A 100%)",
     featherMask: true,
     imagePadding: "pt-12 pb-28 sm:pb-32 px-2 sm:px-4",
+    brandTint: "linear-gradient(150deg, #7C3AED 0%, #A855F7 52%, #DB84F9 100%)",
+    brandTintOpacity: "opacity-75 group-hover:opacity-60",
+    centerGlow:
+      "radial-gradient(ellipse 68% 50% at 50% 42%, rgba(202, 122, 255, 0.28) 0%, rgba(124, 58, 237, 0.16) 52%, transparent 78%)",
     pills: ["Facebook Ads", "Instagram", "CAPI Tracking"],
     visualType: "meta-logo",
   },
@@ -72,9 +83,13 @@ const services: ServiceItem[] = [
     badge: "Search · YT · PMax",
     image: "/images/service-google-ads-custom.png",
     imageFit: "contain",
-    cardBg: "linear-gradient(180deg, #FFFFFF 0%, #F7F5FC 62%, #190B2E 88%, #04010A 100%)",
+    cardBg: "linear-gradient(180deg, #13042B 0%, #240A4E 42%, #120429 74%, #04010A 100%)",
     featherMask: false,
     imagePadding: "pt-16 pb-32 sm:pb-36 px-8 sm:px-14",
+    brandTint: "linear-gradient(150deg, #8B3DFF 0%, #CA7AFF 55%, #DB84F9 100%)",
+    brandTintOpacity: "opacity-25 group-hover:opacity-15",
+    centerGlow:
+      "radial-gradient(ellipse 70% 50% at 50% 41%, rgba(248, 242, 255, 0.94) 0%, rgba(226, 198, 255, 0.68) 40%, rgba(168, 85, 247, 0.28) 66%, transparent 86%)",
     pills: ["Search", "YouTube", "Performance Max"],
     visualType: "google-ads-logo",
   },
@@ -89,9 +104,13 @@ const services: ServiceItem[] = [
     badge: "Organic · AI Search",
     image: "/images/service-seo-custom.png",
     imageFit: "contain",
-    cardBg: "linear-gradient(135deg, #CD6F0F 0%, #DD8917 45%, #F2A525 85%, #DD9328 100%)",
+    cardBg: "linear-gradient(180deg, #180638 0%, #2A0C5A 46%, #14052E 76%, #04010A 100%)",
     featherMask: true,
     imagePadding: "pt-12 pb-28 sm:pb-32 px-2 sm:px-4",
+    brandTint: "linear-gradient(135deg, #6D28D9 0%, #9333EA 48%, #CA7AFF 100%)",
+    brandTintOpacity: "opacity-95 group-hover:opacity-85",
+    centerGlow:
+      "radial-gradient(ellipse 68% 50% at 50% 42%, rgba(202, 122, 255, 0.28) 0%, rgba(109, 40, 217, 0.18) 54%, transparent 78%)",
     pills: ["Technical SEO", "Local Dhaka", "AI Search (GEO)"],
     visualType: "gsc-logo",
   },
@@ -318,7 +337,7 @@ export default function Services({ onServiceClick }: Props) {
         ref={runwayRef}
         className="relative h-[300vh] sm:h-[340vh] lg:h-[380vh]"
       >
-        <div className="sticky top-0 h-[100svh] flex flex-col pt-[84px] sm:pt-[92px] pb-4 sm:pb-6 overflow-hidden">
+        <div className="sticky top-0 h-[100svh] flex flex-col pt-[104px] sm:pt-[116px] md:pt-[122px] pb-5 sm:pb-7 overflow-hidden">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 flex-1 min-h-0 flex flex-col">
             <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#CA7AFF]/20 overflow-hidden bg-[#070212]/95 shadow-[0_24px_80px_rgba(4,1,10,0.75)]">
               {/* TOP SEGMENTED TAB BAR (contained to site width) */}
@@ -386,10 +405,19 @@ export default function Services({ onServiceClick }: Props) {
                           isActive ? "cursor-default" : "cursor-pointer"
                         }`}
                       >
+                        {/* Ambient Brand Spotlight Glow behind artwork */}
+                        {s.centerGlow && (
+                          <div
+                            className="pointer-events-none absolute inset-0 z-0"
+                            style={{ background: s.centerGlow }}
+                            aria-hidden="true"
+                          />
+                        )}
+
                         {/* Relevant Service Image (cover for portrait art, seamless uncropped contain for landscape visuals) */}
                         {s.imageFit === "contain" ? (
                           <div
-                            className={`h-full w-full flex items-center justify-center ${
+                            className={`relative z-10 h-full w-full flex items-center justify-center ${
                               s.imagePadding ?? "pt-12 pb-28 px-4"
                             }`}
                           >
@@ -401,9 +429,9 @@ export default function Services({ onServiceClick }: Props) {
                                 s.featherMask
                                   ? {
                                       maskImage:
-                                        "linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+                                        "radial-gradient(ellipse 84% 78% at 50% 50%, black 52%, transparent 100%)",
                                       WebkitMaskImage:
-                                        "linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%)",
+                                        "radial-gradient(ellipse 84% 78% at 50% 50%, black 52%, transparent 100%)",
                                     }
                                   : undefined
                               }
@@ -419,7 +447,7 @@ export default function Services({ onServiceClick }: Props) {
                             src={s.image}
                             alt={s.title}
                             loading="eager"
-                            className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
+                            className={`relative z-10 h-full w-full object-cover object-center transition-all duration-700 ease-out ${
                               isActive
                                 ? "scale-[1.03] brightness-95 saturate-110"
                                 : "scale-100 brightness-[0.65] saturate-75 group-hover:brightness-90 group-hover:scale-[1.02]"
@@ -427,13 +455,24 @@ export default function Services({ onServiceClick }: Props) {
                           />
                         )}
 
-                        {/* Clean Bottom Readability Scrim (preserves full vibrancy of bright upper visuals) */}
+                        {/* Cynlex Brand Ultraviolet Color-Grading Wash */}
+                        {s.brandTint && (
+                          <div
+                            className={`pointer-events-none absolute inset-0 z-10 mix-blend-color transition-opacity duration-500 ${
+                              s.brandTintOpacity ?? "opacity-55"
+                            }`}
+                            style={{ background: s.brandTint }}
+                            aria-hidden="true"
+                          />
+                        )}
+
+                        {/* Clean Bottom Readability Scrim */}
                         <div
-                          className="pointer-events-none absolute inset-0"
+                          className="pointer-events-none absolute inset-0 z-10"
                           style={{
                             background:
                               s.imageFit === "contain"
-                                ? "linear-gradient(180deg, rgba(4,1,10,0) 0%, rgba(4,1,10,0) 52%, rgba(4,1,10,0.72) 76%, rgba(4,1,10,0.96) 100%)"
+                                ? "linear-gradient(180deg, rgba(4,1,10,0.35) 0%, rgba(4,1,10,0) 26%, rgba(4,1,10,0.22) 56%, rgba(4,1,10,0.84) 80%, rgba(4,1,10,0.97) 100%)"
                                 : "linear-gradient(180deg, rgba(4,1,10,0.62) 0%, rgba(4,1,10,0.08) 32%, rgba(4,1,10,0.52) 64%, rgba(4,1,10,0.95) 100%)",
                           }}
                         />
