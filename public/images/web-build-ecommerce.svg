@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A0218"/>
+      <stop offset="1" stop-color="#190734"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CA7AFF"/>
+      <stop offset="1" stop-color="#7D53C3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="960" cy="180" r="280" fill="#A855F7" fill-opacity="0.16"/>
+  <circle cx="220" cy="760" r="240" fill="#34D399" fill-opacity="0.1"/>
+
+  <!-- Browser Shell -->
+  <rect x="70" y="65" width="1060" height="770" rx="28" fill="#0F0521" stroke="#CA7AFF" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="70" y="65" width="1060" height="58" rx="28" fill="#170833"/>
+  <circle cx="114" cy="94" r="7" fill="#F472B6"/>
+  <circle cx="138" cy="94" r="7" fill="#FBBF24"/>
+  <circle cx="162" cy="94" r="7" fill="#34D399"/>
+  <rect x="380" y="80" width="440" height="28" rx="14" fill="#090214" stroke="#CA7AFF" stroke-opacity="0.25"/>
+  <text x="600" y="99" text-anchor="middle" fill="#FFE3FF" fill-opacity="0.7" font-size="13" font-family="sans-serif">store.yourbrand.com</text>
+
+  <!-- Store Nav -->
+  <text x="115" y="168" fill="#FFFCFF" font-size="22" font-weight="800" font-family="sans-serif">LUXE STORE</text>
+  <rect x="860" y="146" width="225" height="36" rx="18" fill="url(#accent)"/>
+  <text x="972" y="169" text-anchor="middle" fill="#FFFCFF" font-size="14" font-weight="700" font-family="sans-serif">Checkout · ৳4,850</text>
+
+  <!-- Product Grid Left (3 Cards) -->
+  <rect x="115" y="215" width="215" height="280" rx="20" fill="#190836" stroke="#CA7AFF" stroke-opacity="0.28"/>
+  <rect x="133" y="233" width="179" height="150" rx="14" fill="#2A0F56"/>
+  <circle cx="222" cy="308" r="44" fill="#CA7AFF" fill-opacity="0.25"/>
+  <rect x="133" y="400" width="130" height="14" rx="7" fill="#FFFCFF" fill-opacity="0.85"/>
+  <rect x="133" y="424" width="80" height="11" rx="5.5" fill="#CA7AFF"/>
+  <rect x="133" y="452" width="179" height="28" rx="10" fill="#CA7AFF" fill-opacity="0.2" stroke="#CA7AFF" stroke-opacity="0.5"/>
+
+  <rect x="352" y="215" width="215" height="280" rx="20" fill="#190836" stroke="#CA7AFF" stroke-opacity="0.28"/>
+  <rect x="370" y="233" width="179" height="150" rx="14" fill="#23124A"/>
+  <rect x="415" y="268" width="90" height="80" rx="16" fill="#34D399" fill-opacity="0.25"/>
+  <rect x="370" y="400" width="140" height="14" rx="7" fill="#FFFCFF" fill-opacity="0.85"/>
+  <rect x="370" y="424" width="90" height="11" rx="5.5" fill="#34D399"/>
+  <rect x="370" y="452" width="179" height="28" rx="10" fill="#CA7AFF" fill-opacity="0.2" stroke="#CA7AFF" stroke-opacity="0.5"/>
+
+  <rect x="115" y="518" width="452" height="140" rx="20" fill="#15062D" stroke="#CA7AFF" stroke-opacity="0.22"/>
+  <text x="145" y="562" fill="#6EE7B7" font-size="14" font-weight="700" font-family="sans-serif">MOBILE CHECKOUT SPEED</text>
+  <text x="145" y="608" fill="#FFFCFF" font-size="38" font-weight="800" font-family="sans-serif">1.4s Load · +42% Orders</text>
+
+  <!-- Right Checkout Drawer -->
+  <rect x="598" y="215" width="487" height="443" rx="24" fill="#160731" stroke="#CA7AFF" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="636" y="264" fill="#FFFCFF" font-size="22" font-weight="800" font-family="sans-serif">1-Page Express Checkout</text>
+  <rect x="636" y="290" width="411" height="58" rx="14" fill="#0B031A" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="660" y="325" fill="#FFFFFF" fill-opacity="0.8" font-size="15" font-family="sans-serif">Delivery: Dhaka Express (COD / Prepaid)</text>
+
+  <!-- Payment Pills -->
+  <rect x="636" y="370" width="128" height="54" rx="14" fill="#E2136E" fill-opacity="0.2" stroke="#E2136E"/>
+  <text x="700" y="402" text-anchor="middle" fill="#FFFCFF" font-size="15" font-weight="700" font-family="sans-serif">bKash</text>
+
+  <rect x="778" y="370" width="128" height="54" rx="14" fill="#F97316" fill-opacity="0.2" stroke="#F97316"/>
+  <text x="842" y="402" text-anchor="middle" fill="#FFFCFF" font-size="15" font-weight="700" font-family="sans-serif">Nagad</text>
+
+  <rect x="920" y="370" width="127" height="54" rx="14" fill="#635BFF" fill-opacity="0.25" stroke="#635BFF"/>
+  <text x="983" y="402" text-anchor="middle" fill="#FFFCFF" font-size="15" font-weight="700" font-family="sans-serif">Stripe</text>
+
+  <rect x="636" y="452" width="411" height="56" rx="14" fill="#0B031A" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="660" y="486" fill="#6EE7B7" font-size="15" font-weight="600" font-family="sans-serif">Meta Pixel + CAPI Purchase Synced</text>
+
+  <rect x="636" y="538" width="411" height="66" rx="18" fill="url(#accent)"/>
+  <text x="841" y="578" text-anchor="middle" fill="#FFFCFF" font-size="18" font-weight="800" font-family="sans-serif">Complete Order · ৳4,850</text>
+</svg>

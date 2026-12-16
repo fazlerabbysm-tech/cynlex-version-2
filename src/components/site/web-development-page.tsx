@@ -18,31 +18,31 @@ const websiteTypes = [
     no: "01",
     title: "Lead-Generation Business Websites",
     badge: "Conversion-First",
-    image: "/images/portfolio-agency-1.jpg",
+    image: "/images/web-build-business.jpg",
   },
   {
     no: "02",
     title: "E-Commerce Stores (Local & Global)",
     badge: "bKash · Nagad · Stripe",
-    image: "/images/svc-ecommerce.jpg",
+    image: "/images/web-build-ecommerce.svg",
   },
   {
     no: "03",
     title: "High-Converting Ad Landing Pages",
     badge: "Meta & Google Ads Ready",
-    image: "/images/portfolio-aurora-1.jpg",
+    image: "/images/web-build-landing.svg",
   },
   {
     no: "04",
     title: "Custom Web Apps, Portals & SaaS",
     badge: "Next.js · React · Node · Laravel",
-    image: "/images/portfolio-echo-1.jpg",
+    image: "/images/web-build-saas.svg",
   },
   {
     no: "05",
     title: "Website Redesign & Migration",
     badge: "Speed & SEO Upgrade",
-    image: "/images/portfolio-maison-1.jpg",
+    image: "/images/web-build-redesign.svg",
   },
 ];
 
@@ -132,18 +132,9 @@ const otherServices = [
 
 export default function WebDevelopmentPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeStep, setActiveStep] = useState(0);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const [activePano, setActivePano] = useState(0);
   const [panoPaused, setPanoPaused] = useState(false);
-
-  useEffect(() => {
-    if (hoveredStep !== null) return;
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % processSteps.length);
-    }, 2600);
-    return () => clearInterval(timer);
-  }, [hoveredStep]);
 
   useEffect(() => {
     if (panoPaused) return;
@@ -394,7 +385,7 @@ export default function WebDevelopmentPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((step, idx) => {
-              const isFlipped = hoveredStep !== null ? hoveredStep === idx : activeStep === idx;
+              const isFlipped = hoveredStep === idx;
 
               return (
                 <div

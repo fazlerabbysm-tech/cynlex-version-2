@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#05010E"/>
+      <stop offset="1" stop-color="#170632"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CA7AFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#CA7AFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="65" y="65" width="1070" height="770" rx="28" fill="#0E0420" stroke="#CA7AFF" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Left Sidebar -->
+  <rect x="65" y="65" width="230" height="770" rx="28" fill="#14062C"/>
+  <text x="105" y="128" fill="#FFFCFF" font-size="22" font-weight="800" font-family="sans-serif">CYNLEX OS</text>
+  <rect x="95" y="175" width="170" height="44" rx="12" fill="#CA7AFF" fill-opacity="0.22" stroke="#CA7AFF" stroke-opacity="0.5"/>
+  <text x="120" y="203" fill="#FFE3FF" font-size="14" font-weight="700" font-family="sans-serif">Overview</text>
+  <rect x="95" y="238" width="140" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="95" y="280" width="120" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+  <rect x="95" y="322" width="150" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+  <rect x="95" y="364" width="110" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+
+  <!-- Top KPI Cards -->
+  <rect x="330" y="105" width="240" height="145" rx="20" fill="#170834" stroke="#CA7AFF" stroke-opacity="0.3"/>
+  <text x="358" y="146" fill="#CA7AFF" font-size="13" font-weight="700" font-family="sans-serif">MONTHLY REVENUE</text>
+  <text x="358" y="198" fill="#FFFCFF" font-size="36" font-weight="800" font-family="sans-serif">$84,290</text>
+  <text x="358" y="226" fill="#6EE7B7" font-size="13" font-weight="700" font-family="sans-serif">+38.4% vs last mo</text>
+
+  <rect x="592" y="105" width="240" height="145" rx="20" fill="#170834" stroke="#CA7AFF" stroke-opacity="0.3"/>
+  <text x="620" y="146" fill="#38BDF8" font-size="13" font-weight="700" font-family="sans-serif">ACTIVE USERS</text>
+  <text x="620" y="198" fill="#FFFCFF" font-size="36" font-weight="800" font-family="sans-serif">14,820</text>
+  <text x="620" y="226" fill="#6EE7B7" font-size="13" font-weight="700" font-family="sans-serif">99.98% Uptime</text>
+
+  <rect x="854" y="105" width="240" height="145" rx="20" fill="#170834" stroke="#CA7AFF" stroke-opacity="0.3"/>
+  <text x="882" y="146" fill="#34D399" font-size="13" font-weight="700" font-family="sans-serif">API LATENCY</text>
+  <text x="882" y="198" fill="#FFFCFF" font-size="36" font-weight="800" font-family="sans-serif">42ms</text>
+  <text x="882" y="226" fill="#FFE3FF" font-size="13" font-weight="700" font-family="sans-serif">Next.js + Node.js</text>
+
+  <!-- Main Revenue Chart -->
+  <rect x="330" y="278" width="764" height="310" rx="22" fill="#14062C" stroke="#CA7AFF" stroke-opacity="0.28"/>
+  <text x="364" y="324" fill="#FFFCFF" font-size="18" font-weight="700" font-family="sans-serif">Real-Time Conversion Pipeline</text>
+  <path d="M364 520 C450 510 500 440 580 450 C660 460 720 370 810 385 C900 400 970 325 1055 315 L1055 550 L364 550 Z" fill="url(#area)"/>
+  <path d="M364 520 C450 510 500 440 580 450 C660 460 720 370 810 385 C900 400 970 325 1055 315" stroke="#CA7AFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bottom Table Rows -->
+  <rect x="330" y="612" width="764" height="182" rx="22" fill="#14062C" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="360" y="646" width="704" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+  <text x="384" y="673" fill="#FFFCFF" font-size="14" font-weight="600" font-family="sans-serif">Enterprise Portal · Laravel + React</text>
+  <text x="1038" y="673" text-anchor="end" fill="#6EE7B7" font-size="14" font-weight="700" font-family="sans-serif">LIVE</text>
+
+  <rect x="360" y="706" width="704" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+  <text x="384" y="733" fill="#FFFCFF" font-size="14" font-weight="600" font-family="sans-serif">Multi-Vendor Marketplace · Next.js + Stripe</text>
+  <text x="1038" y="733" text-anchor="end" fill="#CA7AFF" font-size="14" font-weight="700" font-family="sans-serif">SYNCED</text>
+</svg>
