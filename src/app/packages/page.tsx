@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
@@ -659,25 +660,29 @@ export default function PackagesPage() {
           </motion.div>
         </div>
 
-        {/* Popup Modal for Package Selector + Query Form */}
-        <AnimatePresence>
-          {showInquiryForm && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#04010A]/80 md:backdrop-blur-md"
-              onClick={() => setShowInquiryForm(false)}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 14 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 14 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto text-left rounded-3xl p-5 sm:p-8 bg-[#090216] border border-[#CA7AFF]/40 shadow-[0_24px_80px_rgba(4,1,10,0.9),0_0_60px_rgba(168,85,247,0.28)]"
-              >
+        {/* Popup Modal for Package Selector + Query Form (portaled to body above navbar) */}
+        {typeof document !== "undefined" &&
+          createPortal(
+            <AnimatePresence>
+              {showInquiryForm && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  data-lenis-prevent
+                  className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-6 bg-[#04010A]/82 md:backdrop-blur-md"
+                  onClick={() => setShowInquiryForm(false)}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: 14 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={(e) => e.stopPropagation()}
+                    data-lenis-prevent
+                    className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto text-left rounded-3xl p-5 sm:p-8 bg-[#090216] border border-[#CA7AFF]/40 shadow-[0_24px_80px_rgba(4,1,10,0.9),0_0_60px_rgba(168,85,247,0.28)]"
+                  >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
 
                 <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#CA7AFF]/20">
@@ -888,7 +893,9 @@ export default function PackagesPage() {
               </motion.div>
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence>,
+            document.body
+          )}
       </section>
     </PageShell>
   );

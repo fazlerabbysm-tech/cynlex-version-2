@@ -111,7 +111,8 @@ export default function ContactModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+          data-lenis-prevent
+          className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4"
           style={{
             background: "rgba(4, 1, 10, 0.78)",
             backdropFilter: "blur(12px)",
@@ -123,7 +124,8 @@ export default function ContactModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.92, opacity: 0, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg rounded-2xl overflow-hidden"
+            data-lenis-prevent
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl"
             style={{
               background:
                 "linear-gradient(145deg, rgba(31, 8, 66, 0.94) 0%, rgba(13, 3, 30, 0.96) 55%, rgba(4, 1, 10, 0.98) 100%)",
