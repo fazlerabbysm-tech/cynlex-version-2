@@ -295,6 +295,39 @@ function computeFibonacciPoints(count: number) {
 
 const basePoints = computeFibonacciPoints(platforms.length);
 
+const INITIAL_SIZE = 600;
+const INITIAL_RADIUS = INITIAL_SIZE * 0.42;
+const INITIAL_PERSPECTIVE = INITIAL_SIZE * 1.65;
+const INITIAL_ROT_X = 0.22;
+const INITIAL_ROT_Y = 0;
+
+const initialOrbStyles = basePoints.map((p) => {
+  const cosY = Math.cos(INITIAL_ROT_Y);
+  const sinY = Math.sin(INITIAL_ROT_Y);
+  const cosX = Math.cos(INITIAL_ROT_X);
+  const sinX = Math.sin(INITIAL_ROT_X);
+
+  const x1 = p.x * cosY - p.z * sinY;
+  const z1 = p.z * cosY + p.x * sinY;
+  const y2 = p.y * cosX - z1 * sinX;
+  const z2 = z1 * cosX + p.y * sinX;
+
+  const depth = INITIAL_PERSPECTIVE / (INITIAL_PERSPECTIVE - z2 * INITIAL_RADIUS);
+  const x2d = +(x1 * INITIAL_RADIUS * depth).toFixed(2);
+  const y2d = +(y2 * INITIAL_RADIUS * depth).toFixed(2);
+
+  const norm = (z2 + 1) / 2;
+  const scale = +(0.56 + norm * 0.62).toFixed(3);
+  const opacity = +(0.25 + norm * 0.75).toFixed(3);
+  const zIndex = Math.round(norm * 100);
+
+  return {
+    transform: `translate3d(calc(-50% + ${x2d}px), calc(-50% + ${y2d}px), 0) scale(${scale})`,
+    opacity,
+    zIndex,
+  } as const;
+});
+
 export default function TechSphere() {
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -440,7 +473,7 @@ export default function TechSphere() {
       >
         {/* Volumetric Obsidian-Violet Ambient Aura behind the Globe */}
         <div
-          className="pointer-events-none absolute inset-[8%] rounded-full blur-[70px] opacity-80"
+          className="pointer-events-none absolute inset-[8%] rounded-full opacity-80"
           style={{
             background:
               "radial-gradient(circle, rgba(202,122,255,0.42) 0%, rgba(125,83,195,0.22) 45%, rgba(23,0,52,0) 75%)",
@@ -458,6 +491,7 @@ export default function TechSphere() {
             ref={(el) => {
               itemRefs.current[idx] = el;
             }}
+            style={initialOrbStyles[idx]}
             onMouseEnter={() => setHovered(platform)}
             onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
             className="absolute top-1/2 left-1/2 will-change-transform"

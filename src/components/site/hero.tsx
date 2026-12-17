@@ -1,12 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Sparkles } from "lucide-react";
-
-const TechSphere = dynamic(() => import("@/components/site/tech-sphere"), {
-  ssr: false,
-});
+import TechSphere from "@/components/site/tech-sphere";
 
 export default function Hero() {
   const openContact = () =>
