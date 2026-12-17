@@ -14,8 +14,8 @@ import {
   ShieldCheck,
   Loader2,
   UserCheck,
-  ChevronDown,
   Star,
+  X,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 
@@ -223,9 +223,6 @@ export default function PackagesPage() {
     setShowInquiryForm(true);
     setStatus("idle");
     setErrorMsg("");
-    setTimeout(() => {
-      inquiryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 60);
   };
 
   const checkMath = (val: string) => {
@@ -646,34 +643,61 @@ export default function PackagesPage() {
             <div className="mt-7">
               <button
                 type="button"
-                onClick={() => setShowInquiryForm((v) => !v)}
+                onClick={() => {
+                  setStatus("idle");
+                  setErrorMsg("");
+                  setShowInquiryForm(true);
+                }}
                 className="group inline-flex items-center gap-3 bg-[#04010A]/85 hover:bg-[#FFFCFF] text-[#FFFCFF] hover:text-[#04010A] border border-[#FFE3FF]/50 pl-6 pr-2.5 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_0_32px_rgba(4,1,10,0.45)]"
               >
-                <span>
-                  {showInquiryForm ? "Hide Package Form" : "Get Package Quote Now"}
-                </span>
-                <span className="h-9 w-9 rounded-full bg-[#CA7AFF] text-[#04010A] flex items-center justify-center transition-transform duration-300">
-                  <ChevronDown
-                    size={16}
-                    className={`transition-transform duration-300 ${
-                      showInquiryForm ? "rotate-180" : ""
-                    }`}
-                  />
+                <span>Get Package Quote Now</span>
+                <span className="h-9 w-9 rounded-full bg-[#CA7AFF] text-[#04010A] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight size={16} />
                 </span>
               </button>
             </div>
+          </motion.div>
+        </div>
 
-            {/* Interactive Package Selector + Query Form inside CTA */}
-            <AnimatePresence initial={false}>
-              {showInquiryForm && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-8 text-left rounded-2xl p-5 sm:p-8 bg-[#04010A]/80 border border-[#FFE3FF]/20 overflow-hidden relative"
-                >
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
+        {/* Popup Modal for Package Selector + Query Form */}
+        <AnimatePresence>
+          {showInquiryForm && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#04010A]/80 md:backdrop-blur-md"
+              onClick={() => setShowInquiryForm(false)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94, y: 14 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto text-left rounded-3xl p-5 sm:p-8 bg-[#090216] border border-[#CA7AFF]/40 shadow-[0_24px_80px_rgba(4,1,10,0.9),0_0_60px_rgba(168,85,247,0.28)]"
+              >
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
+
+                <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#CA7AFF]/20">
+                  <div>
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
+                      Direct Package Inquiry
+                    </span>
+                    <h3 className="mt-1 font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
+                      Request Custom Package Quote
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowInquiryForm(false)}
+                    aria-label="Close popup"
+                    className="h-9 w-9 rounded-full bg-white/5 hover:bg-[#CA7AFF]/20 text-white/70 hover:text-[#FFE3FF] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
 
                 {status === "success" ? (
                   <div className="py-12 text-center">
@@ -861,11 +885,10 @@ export default function PackagesPage() {
                     )}
                   </form>
                 )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </motion.div>
             </motion.div>
-          </div>
+          )}
+        </AnimatePresence>
       </section>
     </PageShell>
   );
