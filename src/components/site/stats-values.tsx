@@ -45,7 +45,7 @@ export default function StatsValues() {
       {/* ============ WHAT WE BELIEVE ============ */}
       <section className="relative violet-section-deep py-20 md:py-32 border-t border-[#CA7AFF]/20 overflow-hidden">
         <div
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[620px] rounded-full blur-[120px] opacity-30"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[620px] rounded-full opacity-35"
           style={{
             background: "radial-gradient(circle, #CA7AFF 0%, #572F88 48%, transparent 72%)",
           }}

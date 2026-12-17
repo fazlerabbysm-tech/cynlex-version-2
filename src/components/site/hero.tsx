@@ -16,13 +16,13 @@ export default function Hero() {
       {/* Atmospheric Obsidian + Luminous Violet Corner Blooms */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-36 -left-32 h-[540px] w-[540px] rounded-full md:blur-[140px] opacity-35 md:opacity-45"
+          className="absolute -top-36 -left-32 h-[540px] w-[540px] rounded-full opacity-35 md:opacity-45"
           style={{
             background: "radial-gradient(circle, #CA7CF4 0%, #7D53C3 42%, transparent 72%)",
           }}
         />
         <div
-          className="absolute top-1/2 right-[-6%] -translate-y-1/2 h-[680px] w-[680px] rounded-full md:blur-[150px] opacity-30 md:opacity-45"
+          className="absolute top-1/2 right-[-6%] -translate-y-1/2 h-[680px] w-[680px] rounded-full opacity-30 md:opacity-45"
           style={{
             background: "radial-gradient(circle, #A855F7 0%, #572F88 45%, transparent 72%)",
           }}

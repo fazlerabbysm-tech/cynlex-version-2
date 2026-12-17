@@ -22,9 +22,9 @@ export default function SmoothScroll() {
     if (!isDesktopFine) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.14,
       smoothWheel: true,
-      wheelMultiplier: 1.45,
+      wheelMultiplier: 1.15,
     });
     if (!window.location.hash) {
       lenis.scrollTo(0, { immediate: true });

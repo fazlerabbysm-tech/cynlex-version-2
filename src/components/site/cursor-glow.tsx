@@ -85,6 +85,17 @@ export default function CursorGlow() {
 
     let trailIdx = 0;
 
+    let isRunning = false;
+    let settledFrames = 0;
+
+    const ensureLoop = () => {
+      settledFrames = 0;
+      if (!isRunning) {
+        isRunning = true;
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -98,60 +109,84 @@ export default function CursorGlow() {
         lastY = mouseY;
         dot.style.opacity = "1";
       }
-      dot.style.transform = `translate(${mouseX - 3}px, ${mouseY - 3}px)`;
+      dot.style.transform = `translate3d(${mouseX - 3}px, ${mouseY - 3}px, 0)`;
+      ensureLoop();
     };
 
     const onClick = () => {
       if (!hasMoved) return;
       clickPulse = 1;
+      ensureLoop();
     };
 
     const animate = () => {
-      if (hasMoved) {
-        const dx = mouseX - lastX;
-        const dy = mouseY - lastY;
-        const speed = Math.sqrt(dx * dx + dy * dy);
-        velocity = velocity * 0.88 + Math.min(1, speed / 40) * 0.12;
-        lastX = mouseX;
-        lastY = mouseY;
+      if (!hasMoved) {
+        isRunning = false;
+        return;
+      }
 
-        glowX += (mouseX - glowX) * 0.15;
-        glowY += (mouseY - glowY) * 0.15;
+      const dx = mouseX - lastX;
+      const dy = mouseY - lastY;
+      const speed = Math.sqrt(dx * dx + dy * dy);
+      velocity = velocity * 0.85 + Math.min(1, speed / 40) * 0.15;
+      lastX = mouseX;
+      lastY = mouseY;
 
-        ringX += (mouseX - ringX) * 0.08;
-        ringY += (mouseY - ringY) * 0.08;
+      glowX += (mouseX - glowX) * 0.18;
+      glowY += (mouseY - glowY) * 0.18;
 
-        clickPulse *= 0.92;
+      ringX += (mouseX - ringX) * 0.1;
+      ringY += (mouseY - ringY) * 0.1;
 
-        const glowScale = 1 + velocity * 0.5 + clickPulse * 0.8;
-        const glowBlur = 15 + velocity * 20;
-        const glowOpacity = 0.2 + velocity * 0.15 + clickPulse * 0.3;
+      clickPulse *= 0.9;
 
-        glow.style.transform = `translate(${glowX - 50}px, ${glowY - 50}px) scale(${glowScale})`;
-        glow.style.filter = `blur(${glowBlur}px)`;
-        glow.style.opacity = glowOpacity.toString();
+      const glowScale = 1 + velocity * 0.45 + clickPulse * 0.7;
+      const glowOpacity = 0.22 + velocity * 0.15 + clickPulse * 0.28;
 
-        const ringScale = 1 + velocity * 0.3 + clickPulse * 0.5;
-        const ringOpacity = 0.3 + velocity * 0.2 + clickPulse * 0.3;
-        ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px) scale(${ringScale}) rotate(${Date.now() / 20}deg)`;
-        ring.style.opacity = ringOpacity.toString();
+      glow.style.transform = `translate3d(${(glowX - 60).toFixed(1)}px, ${(glowY - 60).toFixed(1)}px, 0) scale(${glowScale.toFixed(3)})`;
+      glow.style.opacity = glowOpacity.toFixed(3);
 
-        if (speed > 5) {
-          const tp = trailPoints[trailIdx];
-          tp.x = mouseX;
-          tp.y = mouseY;
-          tp.life = 1;
-          trailIdx = (trailIdx + 1) % maxTrail;
+      const ringScale = 1 + velocity * 0.28 + clickPulse * 0.45;
+      const ringOpacity = 0.3 + velocity * 0.2 + clickPulse * 0.3;
+      ring.style.transform = `translate3d(${(ringX - 18).toFixed(1)}px, ${(ringY - 18).toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
+      ring.style.opacity = ringOpacity.toFixed(3);
+
+      if (speed > 5) {
+        const tp = trailPoints[trailIdx];
+        tp.x = mouseX;
+        tp.y = mouseY;
+        tp.life = 1;
+        trailIdx = (trailIdx + 1) % maxTrail;
+      }
+
+      let anyTrailActive = false;
+      for (let i = 0; i < trailPoints.length; i++) {
+        const tp = trailPoints[i];
+        if (tp.life > 0) {
+          anyTrailActive = true;
+          tp.life = Math.max(0, tp.life - 0.05);
+          tp.el.style.transform = `translate3d(${(tp.x - 2).toFixed(1)}px, ${(tp.y - 2).toFixed(1)}px, 0) scale(${tp.life.toFixed(2)})`;
+          tp.el.style.opacity = (tp.life * 0.4).toFixed(3);
         }
+      }
 
-        trailPoints.forEach((tp) => {
-          if (tp.life > 0) {
-            tp.life -= 0.04;
-            const size = 4 * tp.life;
-            tp.el.style.transform = `translate(${tp.x - size / 2}px, ${tp.y - size / 2}px) scale(${tp.life})`;
-            tp.el.style.opacity = Math.max(0, tp.life * 0.4).toString();
-          }
-        });
+      const settled =
+        Math.abs(mouseX - glowX) < 0.25 &&
+        Math.abs(mouseY - glowY) < 0.25 &&
+        Math.abs(mouseX - ringX) < 0.25 &&
+        Math.abs(mouseY - ringY) < 0.25 &&
+        clickPulse < 0.01 &&
+        !anyTrailActive;
+
+      if (settled) {
+        settledFrames++;
+      } else {
+        settledFrames = 0;
+      }
+
+      if (settledFrames > 10) {
+        isRunning = false;
+        return;
       }
 
       rafId = requestAnimationFrame(animate);
@@ -159,7 +194,6 @@ export default function CursorGlow() {
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("click", onClick, { passive: true });
-    rafId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
@@ -179,8 +213,8 @@ export default function CursorGlow() {
         className="fixed top-0 left-0 w-[120px] h-[120px] rounded-full pointer-events-none z-[55] opacity-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(202,122,255,0.55) 0%, rgba(125,83,195,0.25) 45%, rgba(168,85,247,0) 72%)",
-          willChange: "transform, filter, opacity",
+            "radial-gradient(circle, rgba(202,122,255,0.45) 0%, rgba(125,83,195,0.2) 45%, rgba(168,85,247,0) 72%)",
+          willChange: "transform, opacity",
         }}
         aria-hidden="true"
       />

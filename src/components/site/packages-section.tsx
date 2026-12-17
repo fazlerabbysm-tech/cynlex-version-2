@@ -93,7 +93,7 @@ export default function PackagesSection() {
     >
       {/* Subtle ambient violet bloom behind center featured card */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[760px] rounded-full blur-[150px] opacity-25"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[760px] rounded-full opacity-30"
         style={{
           background:
             "radial-gradient(circle, #A855F7 0%, #572F88 45%, transparent 72%)",

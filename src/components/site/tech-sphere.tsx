@@ -347,8 +347,14 @@ export default function TechSphere() {
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
+    let isVisible = true;
 
     const animate = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 16.667, 2.5); // normalize to 60fps step
       lastTime = now;
 
@@ -409,8 +415,27 @@ export default function TechSphere() {
       rafId = requestAnimationFrame(animate);
     };
 
+    const stage = stageRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (stage && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !rafId) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(animate);
+          }
+        },
+        { rootMargin: "100px" }
+      );
+      observer.observe(stage);
+    }
+
     rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      observer?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

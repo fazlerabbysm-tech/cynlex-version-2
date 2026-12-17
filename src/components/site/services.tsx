@@ -7,7 +7,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -272,22 +271,16 @@ export default function Services({ onServiceClick }: Props) {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 420,
-    damping: 42,
-    mass: 0.15,
-  });
-
   const HOLD_START = 0.08;
   const HOLD_END = 0.94;
 
   const trackX = useTransform(
-    smoothProgress,
+    scrollYProgress,
     [0, HOLD_START, HOLD_END, 1],
     [0, 0, -maxTranslate, -maxTranslate]
   );
 
-  const barProgress = useTransform(smoothProgress, [HOLD_START, HOLD_END], [0, 1]);
+  const barProgress = useTransform(scrollYProgress, [HOLD_START, HOLD_END], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (isMobile) return;
