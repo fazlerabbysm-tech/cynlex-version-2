@@ -38,6 +38,7 @@ export interface PortfolioDetail {
   caseStudySlug?: string;
   results: { label: string; value: string }[];
   ctaTitle: string;
+  relatedTitle?: string;
   isNew?: boolean;
 }
 

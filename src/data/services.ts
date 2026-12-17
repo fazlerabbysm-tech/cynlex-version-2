@@ -1,6 +1,7 @@
 export interface SubService {
   title: string;
   desc: string;
+  image?: string;
 }
 
 export interface ProcessStep {
@@ -39,16 +40,20 @@ export interface ServiceDetail {
   heroImage: string;
   bestFor: string[];
   problemTitle: string;
+  problemImage?: string;
   problemPoints: string[];
   includedTitle: string;
   subServices: SubService[];
+  notSureText?: string;
   processTitle: string;
+  processImage?: string;
   processSteps: ProcessStep[];
   deliverablesTitle: string;
   deliverablesScope: string;
   deliverablesStarting: string;
   pricingModels: PricingModel[];
   caseStudyMetric: string;
+  caseStudyImage?: string;
   caseStudyQuote: string;
   caseStudyAuthor: string;
   caseStudySlug: string;

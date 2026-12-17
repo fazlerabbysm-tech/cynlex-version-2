@@ -1,7 +1,17 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, MapPin, Clock, Briefcase } from "lucide-react";
+import {
+  ArrowRight,
+  MapPin,
+  Clock,
+  Briefcase,
+  CheckCircle2,
+  Loader2,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 
 const jobs = [
@@ -28,6 +38,11 @@ const jobs = [
   },
 ];
 
+const roleOptions = [
+  ...jobs.map((j) => j.title),
+  "General / Portfolio Submission",
+];
+
 const benefits = [
   { title: "Flexible working", desc: "Office in Dhaka or remote anywhere in Bangladesh. We trust you to do your best work wherever you are." },
   { title: "Learning & growth", desc: "Access to courses, tools, and resources. We invest in your growth — what you learn makes us all better." },
@@ -45,6 +60,98 @@ const culture = [
 ];
 
 export default function CareersPage() {
+  const applyRef = useRef<HTMLElement>(null);
+  const [form, setForm] = useState({
+    role: jobs[0].title,
+    name: "",
+    email: "",
+    phone: "",
+    resumeUrl: "",
+    portfolioUrl: "",
+    coverLetter: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
+  const [mathVerified, setMathVerified] = useState(false);
+
+  useEffect(() => {
+    const a = Math.floor(Math.random() * 9) + 1;
+    const b = Math.floor(Math.random() * 9) + 1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMathQ({ a, b, answer: "" });
+    setMathVerified(false);
+  }, []);
+
+  const scrollToApply = (role: string) => {
+    setForm((prev) => ({ ...prev, role }));
+    setStatus("idle");
+    setErrorMsg("");
+    applyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const checkMath = (val: string) => {
+    const num = parseInt(val, 10);
+    setMathQ((prev) => ({ ...prev, answer: val }));
+    setMathVerified(num === mathQ.a + mathQ.b);
+  };
+
+  const canSubmit =
+    form.role.trim() &&
+    form.name.trim() &&
+    form.email.trim() &&
+    form.phone.trim() &&
+    form.coverLetter.trim() &&
+    mathVerified;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/careers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          mathAnswer: mathQ.answer,
+          mathExpected: mathQ.a + mathQ.b,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus("success");
+        setForm({
+          role: jobs[0].title,
+          name: "",
+          email: "",
+          phone: "",
+          resumeUrl: "",
+          portfolioUrl: "",
+          coverLetter: "",
+        });
+        const a = Math.floor(Math.random() * 9) + 1;
+        const b = Math.floor(Math.random() * 9) + 1;
+        setMathQ({ a, b, answer: "" });
+        setMathVerified(false);
+      } else {
+        setStatus("error");
+        setErrorMsg(data.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please try again.");
+    }
+  };
+
+  const inputClass =
+    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/30 focus:border-[#DB84F9] focus:shadow-[0_0_16px_rgba(202,122,255,0.22)] focus:outline-none transition-all";
+  const labelClass =
+    "text-[10px] font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/85 mb-1.5 block";
+
   return (
     <PageShell>
       {/* HERO */}
@@ -147,8 +254,8 @@ export default function CareersPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-                    className="group/btn inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-[#CA7AFF] border-b border-[#CA7AFF]/40 hover:border-[#CA7AFF] pb-1 transition-all shrink-0"
+                    onClick={() => scrollToApply(job.title)}
+                    className="group/btn inline-flex items-center gap-2 text-sm font-medium tracking-wide uppercase text-[#CA7AFF] border-b border-[#CA7AFF]/40 hover:border-[#CA7AFF] pb-1 transition-all shrink-0 cursor-pointer"
                   >
                     Apply Now
                     <ArrowRight size={14} className="transition-transform group-hover/btn:translate-x-1" />
@@ -168,8 +275,8 @@ export default function CareersPage() {
             Don&apos;t see a role that fits?{" "}
             <button
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-              className="underline underline-offset-4 hover:text-[#CA7AFF] font-medium transition-colors"
+              onClick={() => scrollToApply("General / Portfolio Submission")}
+              className="underline underline-offset-4 hover:text-[#CA7AFF] font-medium transition-colors cursor-pointer"
             >
               Send us your portfolio
             </button>
@@ -265,50 +372,208 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#04010A] py-20 md:py-32 relative overflow-hidden">
+      {/* APPLICATION FORM CTA */}
+      <section ref={applyRef} id="apply" className="bg-[#04010A] py-20 md:py-32 relative overflow-hidden">
         <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] opacity-20 blur-3xl pointer-events-none"
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] opacity-20 md:blur-3xl pointer-events-none"
           style={{ background: "radial-gradient(ellipse, #CA7AFF 0%, transparent 70%)" }}
         />
-        <div className="relative mx-auto max-w-[800px] px-6 md:px-10 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl lg:text-7xl"
-          >
-            Ready to <span className="text-[#CA7AFF]">apply?</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-5 text-base md:text-lg text-white/60"
-          >
-            Fill out the form and attach your resume, cover letter, and portfolio. We review
-            applications within 48 hours.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-10"
-          >
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-              className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full violet-btn-primary"
+        <div className="relative mx-auto max-w-[820px] px-6 md:px-10">
+          <div className="text-center mb-10">
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#CA7AFF] inline-flex items-center gap-3 mb-4"
             >
-              <span className="text-sm font-medium tracking-wide uppercase">Submit Application</span>
-              <span className="h-10 w-10 rounded-full bg-[#FFFCFF] text-[#572F88] flex items-center justify-center group-hover:bg-[#CA7AFF] group-hover:text-[#04010A] transition-colors">
-                <ArrowUpRight size={16} />
-              </span>
-            </button>
-          </motion.div>
+              <span className="h-px w-8 bg-[#CA7AFF]" />
+              Apply Online
+              <span className="h-px w-8 bg-[#CA7AFF]" />
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-4xl md:text-6xl"
+            >
+              Ready to <span className="text-[#CA7AFF]">apply?</span>
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="mt-4 text-base md:text-lg text-white/60 max-w-xl mx-auto"
+            >
+              Fill out your application below with your resume &amp; portfolio link. We review
+              every submission within 48 hours.
+            </motion.p>
+          </div>
+
+          <div className="rounded-3xl p-6 sm:p-8 md:p-10 violet-glass-card relative overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/50 to-transparent" />
+            {status === "success" ? (
+              <div className="py-12 text-center">
+                <div className="h-16 w-16 mx-auto rounded-2xl violet-luminous-tile flex items-center justify-center mb-5">
+                  <CheckCircle2 size={30} className="text-[#FFFCFF]" />
+                </div>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
+                  Application Received!
+                </h3>
+                <p className="mt-3 text-base text-white/75 max-w-md mx-auto leading-relaxed">
+                  Thank you for applying to Cynlex Digital. Our hiring team will review your profile
+                  and get back to you within 48 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
+                >
+                  Submit Another Application
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <label className={labelClass}>Position Applying For *</label>
+                  <select
+                    value={form.role}
+                    onChange={(e) => setForm({ ...form, role: e.target.value })}
+                    className={inputClass}
+                  >
+                    {roleOptions.map((opt) => (
+                      <option key={opt} value={opt} className="bg-[#0D031E] text-white">
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className={labelClass}>Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className={inputClass}
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Phone / WhatsApp *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className={inputClass}
+                      placeholder="+880 17XX-XXXXXX"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className={labelClass}>Email Address *</label>
+                    <input
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className={inputClass}
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>
+                      Resume / CV Link <span className="text-white/35 normal-case">(Google Drive / PDF)</span>
+                    </label>
+                    <input
+                      type="url"
+                      value={form.resumeUrl}
+                      onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })}
+                      className={inputClass}
+                      placeholder="https://drive.google.com/..."
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className={labelClass}>
+                    Portfolio / LinkedIn / GitHub <span className="text-white/35 normal-case">(optional)</span>
+                  </label>
+                  <input
+                    type="url"
+                    value={form.portfolioUrl}
+                    onChange={(e) => setForm({ ...form, portfolioUrl: e.target.value })}
+                    className={inputClass}
+                    placeholder="https://linkedin.com/in/... or your portfolio site"
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass}>Cover Letter / Why Cynlex Digital? *</label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={form.coverLetter}
+                    onChange={(e) => setForm({ ...form, coverLetter: e.target.value })}
+                    className={inputClass + " resize-none"}
+                    placeholder="Tell us about your experience, past results, and why you want to join our team..."
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3">
+                      <span className="text-white text-sm font-mono">
+                        {mathQ.a} + {mathQ.b} =
+                      </span>
+                      <input
+                        type="number"
+                        value={mathQ.answer}
+                        onChange={(e) => checkMath(e.target.value)}
+                        className="w-14 bg-transparent border-b border-[#CA7AFF]/35 text-white text-sm text-center focus:border-[#DB84F9] focus:outline-none"
+                        placeholder="?"
+                      />
+                      {mathVerified && <ShieldCheck size={16} className="text-emerald-300" />}
+                    </div>
+                    <span className="text-xs font-mono tracking-[0.12em] uppercase text-white/50">
+                      Quick verification
+                    </span>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={!canSubmit || status === "submitting"}
+                    className={`inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-sm tracking-wider uppercase transition-all duration-300 ${
+                      canSubmit && status !== "submitting"
+                        ? "violet-btn-primary cursor-pointer"
+                        : "bg-[#CA7AFF]/15 text-white/35 border border-[#CA7AFF]/15 cursor-not-allowed"
+                    }`}
+                  >
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" /> Submitting...
+                      </>
+                    ) : (
+                      <>
+                        Submit Application <Send size={15} />
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {status === "error" && (
+                  <p className="text-sm text-rose-400">{errorMsg}</p>
+                )}
+              </form>
+            )}
+          </div>
         </div>
       </section>
     </PageShell>

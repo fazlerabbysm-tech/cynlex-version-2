@@ -44,7 +44,6 @@ export default function ContactModal({
       const b = Math.floor(Math.random() * 9) + 1;
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMathQ({ a, b, answer: "" });
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMathVerified(false);
 
       if (!document.getElementById("cf-turnstile-script")) {
@@ -56,13 +55,10 @@ export default function ContactModal({
         script.onload = () => setTurnstileLoaded(true);
         document.head.appendChild(script);
       } else {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         setTurnstileLoaded(true);
       }
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus("idle");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setErrorMsg("");
     }
   }, [open]);
@@ -116,6 +112,8 @@ export default function ContactModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          type: "contact",
+          source: "contact-modal",
           phone: form.phone || "Not provided",
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,

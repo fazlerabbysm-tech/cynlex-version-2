@@ -60,9 +60,7 @@ export default function Navbar() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileOpen(false);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpenDropdown(null);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileSubmenu(null);
   }, [pathname]);
 

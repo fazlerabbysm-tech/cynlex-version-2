@@ -210,7 +210,6 @@ export default function PackagesPage() {
     const b = Math.floor(Math.random() * 9) + 1;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathQ({ a, b, answer: "" });
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathVerified(false);
 
     const planParam = new URLSearchParams(window.location.search).get("plan");
@@ -267,9 +266,12 @@ export default function PackagesPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          type: "packages",
+          source: "packages-page",
           name: form.name,
           email: form.email,
           phone: form.phone,
+          website: form.website,
           service: `Package Inquiry — ${selectedOption.label}`,
           details: compiledDetails,
           mathAnswer: mathQ.answer,
@@ -622,13 +624,13 @@ export default function PackagesPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1100px] px-5 sm:px-6 md:px-10">
-          {/* Separate luminous CTA Banner */}
+          {/* Luminous CTA Banner with embedded Package Inquiry Form */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7 }}
-            className="rounded-3xl p-8 sm:p-10 md:p-12 violet-luminous-tile text-center mb-10"
+            className="rounded-3xl p-6 sm:p-10 md:p-12 violet-luminous-tile text-center"
           >
             <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] uppercase text-[#FFE3FF]/90 mb-4">
               <Sparkles size={14} className="text-[#FFE3FF]" />
@@ -648,7 +650,7 @@ export default function PackagesPage() {
                 className="group inline-flex items-center gap-3 bg-[#04010A]/85 hover:bg-[#FFFCFF] text-[#FFFCFF] hover:text-[#04010A] border border-[#FFE3FF]/50 pl-6 pr-2.5 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-[0_0_32px_rgba(4,1,10,0.45)]"
               >
                 <span>
-                  {showInquiryForm ? "Select Package & Send Query Below" : "Get Package Quote Now"}
+                  {showInquiryForm ? "Hide Package Form" : "Get Package Quote Now"}
                 </span>
                 <span className="h-9 w-9 rounded-full bg-[#CA7AFF] text-[#04010A] flex items-center justify-center transition-transform duration-300">
                   <ChevronDown
@@ -660,19 +662,18 @@ export default function PackagesPage() {
                 </span>
               </button>
             </div>
-          </motion.div>
 
-          {/* Interactive Package Selector + Query Form */}
-          <AnimatePresence initial={false}>
-            {showInquiryForm && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-3xl p-6 sm:p-8 md:p-10 violet-glass-card overflow-hidden"
-              >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
+            {/* Interactive Package Selector + Query Form inside CTA */}
+            <AnimatePresence initial={false}>
+              {showInquiryForm && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-8 text-left rounded-2xl p-5 sm:p-8 bg-[#04010A]/80 border border-[#FFE3FF]/20 overflow-hidden relative"
+                >
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
 
                 {status === "success" ? (
                   <div className="py-12 text-center">
@@ -859,10 +860,11 @@ export default function PackagesPage() {
                     )}
                   </form>
                 )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </div>
       </section>
     </PageShell>
   );

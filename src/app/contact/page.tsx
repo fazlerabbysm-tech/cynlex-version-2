@@ -91,6 +91,7 @@ export default function ContactPage() {
   useEffect(() => {
     const a = Math.floor(Math.random() * 9) + 1;
     const b = Math.floor(Math.random() * 9) + 1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathQ({ a, b, answer: "" });
     setMathVerified(false);
 

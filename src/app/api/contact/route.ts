@@ -1,16 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createSubmission, SubmissionType } from "@/lib/submissions";
+import { escapeHtml, sendCynlexEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, service, details, mathAnswer, mathExpected, turnstileToken } = body;
+    const {
+      name,
+      email,
+      phone,
+      service,
+      details,
+      source,
+      type,
+      website,
+      mathAnswer,
+      mathExpected,
+      turnstileToken,
+    } = body;
 
-    // 1. Verify math captcha
-    if (parseInt(mathAnswer, 10) !== mathExpected) {
-      return NextResponse.json({ success: false, error: "Math verification failed." }, { status: 400 });
+    if (
+      mathExpected === undefined ||
+      mathAnswer === undefined ||
+      Number(mathAnswer) !== Number(mathExpected)
+    ) {
+      return NextResponse.json(
+        { success: false, error: "Incorrect verification answer. Please try again." },
+        { status: 400 }
+      );
     }
 
-    // 2. Verify Cloudflare Turnstile
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
     if (turnstileSecret && turnstileToken) {
       const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -23,146 +42,110 @@ export async function POST(req: NextRequest) {
       });
       const verifyData = await verifyRes.json();
       if (!verifyData.success) {
-        return NextResponse.json({ success: false, error: "Security verification failed." }, { status: 400 });
+        return NextResponse.json(
+          { success: false, error: "Security check failed. Please try again." },
+          { status: 400 }
+        );
       }
     }
 
-    // 3. Validate required fields
-    if (!name?.trim() || !email?.trim() || !phone?.trim() || !service?.trim() || !details?.trim()) {
-      return NextResponse.json({ success: false, error: "All fields are required." }, { status: 400 });
+    if (!name?.trim() || !email?.trim() || !details?.trim()) {
+      return NextResponse.json(
+        { success: false, error: "Please fill in all required fields." },
+        { status: 400 }
+      );
     }
 
-    // 4. Send emails via Brevo API
-    const brevoApiKey = process.env.BREVO_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL || "info@katella.digital";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      return NextResponse.json(
+        { success: false, error: "Please provide a valid email address." },
+        { status: 400 }
+      );
+    }
 
-    // --- EMAIL 1: To us (lead notification) ---
-    const leadHtml = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2 style="color: #CA7AFF; border-bottom: 2px solid #CA7AFF; padding-bottom: 10px;">
-          New Contact Form Submission — Katella Digital
-        </h2>
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanPhone = (phone || "").trim();
+    const cleanService = (service || "General Inquiry").trim();
+    const cleanDetails = details.trim();
+    const cleanWebsite = (website || "").trim();
+
+    const resolvedSource =
+      typeof source === "string" && source.trim()
+        ? source.trim()
+        : cleanService.toLowerCase().includes("package")
+        ? "packages-page"
+        : "contact-page";
+
+    const resolvedType: SubmissionType =
+      type === "packages" || resolvedSource === "packages-page" ? "packages" : "contact";
+
+    const record = await createSubmission({
+      type: resolvedType,
+      source: resolvedSource,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      subject: cleanService,
+      details: cleanDetails,
+      meta: cleanWebsite ? { website: cleanWebsite } : {},
+    });
+
+    const isPackage = resolvedType === "packages";
+    const badgeLabel = isPackage ? "New Package Inquiry" : "New Contact Inquiry";
+
+    const htmlContent = `
+      <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #04010A; color: #ffffff; padding: 32px; border-radius: 12px; border: 1px solid #3c1e66;">
+        <div style="border-bottom: 2px solid #CA7AFF; padding-bottom: 16px; margin-bottom: 24px;">
+          <h1 style="margin: 0; font-size: 22px; color: #ffffff; letter-spacing: -0.02em;">
+            Cynlex<span style="color: #CA7AFF;"> Digital</span> — ${badgeLabel}
+          </h1>
+        </div>
         <table style="width: 100%; border-collapse: collapse;">
-          <tr><td style="padding: 8px 0; font-weight: bold; width: 120px;">Name:</td><td style="padding: 8px 0;">${name}</td></tr>
-          <tr><td style="padding: 8px 0; font-weight: bold;">Email:</td><td style="padding: 8px 0;">${email}</td></tr>
-          <tr><td style="padding: 8px 0; font-weight: bold;">Phone:</td><td style="padding: 8px 0;">${phone}</td></tr>
-          <tr><td style="padding: 8px 0; font-weight: bold;">Service:</td><td style="padding: 8px 0;">${service}</td></tr>
+          <tr>
+            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; width: 130px;">Name</td>
+            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanName)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Email</td>
+            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #CA7AFF;">${escapeHtml(cleanEmail)}</a></td>
+          </tr>
+          ${cleanPhone ? `
+          <tr>
+            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Phone</td>
+            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanPhone)}</td>
+          </tr>` : ""}
+          <tr>
+            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">${isPackage ? "Package" : "Service"}</td>
+            <td style="padding: 10px 0; color: #CA7AFF; font-size: 15px; font-weight: 600;">${escapeHtml(cleanService)}</td>
+          </tr>
         </table>
-        <h3 style="color: #333; margin-top: 20px;">Project Details:</h3>
-        <p style="background: #f5f5f5; padding: 15px; border-radius: 8px; white-space: pre-wrap;">${details}</p>
-        <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
-        <p style="color: #888; font-size: 12px;">
-          Submitted: ${new Date().toISOString()}<br>
-          From: katelladigital.com contact form
+        <div style="margin-top: 20px; padding: 16px; background: #0D031E; border-radius: 8px; border-left: 3px solid #CA7AFF;">
+          <p style="margin: 0 0 8px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Details</p>
+          <p style="margin: 0; color: #e5e5e5; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(cleanDetails)}</p>
+        </div>
+        <p style="margin-top: 24px; font-size: 11px; color: #71717a;">
+          Source: ${escapeHtml(resolvedSource)} &middot; ID: ${escapeHtml(record.id)}
         </p>
       </div>
     `;
 
-    // --- EMAIL 2: Auto-reply to user (confirmation) ---
-    const autoReplyHtml = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #04010A;">
-        <div style="text-align: center; padding: 30px 0;">
-          <h1 style="color: #CA7AFF; font-size: 28px; margin: 0; letter-spacing: -1px;">KATELLA DIGITAL</h1>
-          <p style="color: #888; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-top: 5px;">Full-Service Marketing Agency</p>
-        </div>
-        <div style="background: #0D031E; border: 1px solid rgba(202, 122, 255, 0.22); border-radius: 12px; padding: 30px;">
-          <h2 style="color: #fff; font-size: 22px; margin: 0 0 15px 0;">Hi ${name},</h2>
-          <p style="color: #aaa; font-size: 15px; line-height: 1.7;">
-            Thank you for reaching out to Katella Digital! We've received your inquiry about
-            <strong style="color: #CA7AFF;">${service}</strong> and our team is already reviewing your project details.
-          </p>
-          <p style="color: #aaa; font-size: 15px; line-height: 1.7; margin-top: 15px;">
-            Here's what happens next:
-          </p>
-          <ul style="color: #aaa; font-size: 15px; line-height: 1.8; padding-left: 20px;">
-            <li>We'll review your project within 24 hours</li>
-            <li>A senior team member will reach out to schedule a discovery call</li>
-            <li>We'll prepare a tailored proposal based on your goals</li>
-          </ul>
-          <p style="color: #aaa; font-size: 15px; line-height: 1.7; margin-top: 15px;">
-            Need to talk sooner? Call us or reply to this email and we'll prioritize your inquiry.
-          </p>
-          <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(202, 122, 255, 0.22);">
-            <p style="color: #666; font-size: 13px; margin: 5px 0;">📞 ${phone}</p>
-            <p style="color: #666; font-size: 13px; margin: 5px 0;">✉️ info@katella.digital</p>
-            <p style="color: #666; font-size: 13px; margin: 5px 0;">📍 Anaheim, Orange County, CA</p>
-          </div>
-        </div>
-        <div style="text-align: center; padding: 20px 0;">
-          <p style="color: #555; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
-            Katella Digital — Driving Growth, Engineered.
-          </p>
-        </div>
-      </div>
-    `;
+    const textContent = `${badgeLabel} from ${cleanName} (${cleanEmail})\nPhone: ${cleanPhone || "Not provided"}\nService/Package: ${cleanService}\nSource: ${resolvedSource}\n\nDetails:\n${cleanDetails}`;
 
-    if (brevoApiKey) {
-      // Send Email 1: Lead notification to us
-      // Use katelladigital@gmail.com as sender (active in Brevo, no brevosend.com wrapper)
-      // To: katelladigital@gmail.com (direct Gmail delivery)
-      // BCC: info@katella.digital for backup
-      const leadRes = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": brevoApiKey,
-        },
-        body: JSON.stringify({
-          sender: { name: "Katella Digital", email: "katelladigital@gmail.com" },
-          to: [{ email: "katelladigital@gmail.com", name: "Katella Digital" }],
-          bcc: [{ email: contactEmail, name: "Katella Digital" }],
-          replyTo: { email: "info@katella.digital", name: "Katella Digital" },
-          subject: `New Lead: ${name} — ${service}`,
-          htmlContent: leadHtml,
-        }),
-      });
+    await sendCynlexEmail({
+      subject: `[Cynlex ${isPackage ? "Package" : "Inquiry"}] ${cleanService} — ${cleanName}`,
+      replyTo: { email: cleanEmail, name: cleanName },
+      htmlContent,
+      textContent,
+    });
 
-      if (!leadRes.ok) {
-        const errorText = await leadRes.text();
-        console.error("Brevo lead email error:", errorText);
-        return NextResponse.json(
-          { success: false, error: "Failed to send. Please email us directly at info@katella.digital" },
-          { status: 500 }
-        );
-      }
-
-      // Send Email 2: Auto-reply to user
-      // Use katelladigital@gmail.com as sender (Gmail-verified, won't go to spam)
-      // Reply-to: info@katella.digital (user replies to our official address)
-      const autoReplyRes = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": brevoApiKey,
-        },
-        body: JSON.stringify({
-          sender: { name: "Katella Digital", email: "katelladigital@gmail.com" },
-          to: [{ email: email, name: name }],
-          replyTo: { email: "info@katella.digital", name: "Katella Digital" },
-          subject: `We received your message, ${name}!`,
-          htmlContent: autoReplyHtml,
-        }),
-      });
-
-      if (!autoReplyRes.ok) {
-        const errorText = await autoReplyRes.text();
-        console.error("Brevo auto-reply error:", errorText);
-        // Don't fail the whole request — lead email was sent successfully
-      }
-    } else {
-      console.log("=== CONTACT FORM SUBMISSION ===");
-      console.log(`Name: ${name}, Email: ${email}, Phone: ${phone}, Service: ${service}`);
-      console.log(`Details: ${details}`);
-      console.log("==============================");
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Contact form error:", error);
+    return NextResponse.json({ success: true, id: record.id });
+  } catch (err) {
+    console.error("Contact API error:", err);
     return NextResponse.json(
-      { success: false, error: "Something went wrong. Please try again." },
+      { success: false, error: "An unexpected error occurred. Please try again." },
       { status: 500 }
     );
   }
 }
-// Contact form env vars updated
