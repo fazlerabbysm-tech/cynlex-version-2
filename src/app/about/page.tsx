@@ -11,6 +11,7 @@ import {
   Sparkles,
   Quote,
   Award,
+  Linkedin,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import { agencyStats } from "@/data/agencyStats";
@@ -47,6 +48,7 @@ interface TeamMember {
   name: string;
   role: string;
   photo: string;
+  linkedin?: string;
 }
 
 const teamMembers: TeamMember[] = [
@@ -55,12 +57,14 @@ const teamMembers: TeamMember[] = [
     name: "MD. Fazle Rabby",
     role: "Founder",
     photo: "/images/team-fazle.png",
+    linkedin: "https://www.linkedin.com/in/fazle-rabby-dm",
   },
   {
     id: "najmul",
     name: "Najmul Hossain",
     role: "Co-Founder & CEO",
     photo: "/images/team-najmul.jpg",
+    linkedin: "https://www.linkedin.com/in/imnajmulhossain",
   },
   {
     id: "parvez",
@@ -166,13 +170,26 @@ function TeamPortraitCard({ member, index }: { member: TeamMember; index: number
         </div>
 
         {/* Name & Designation overlay at bottom of portrait */}
-        <div className="absolute bottom-5 left-5 right-5 z-20">
-          <h3 className="font-display font-bold text-2xl sm:text-[26px] tracking-tight text-[#FFFCFF] leading-tight group-hover:text-[#DB84F9] transition-colors">
-            {member.name}
-          </h3>
-          <p className="mt-1.5 text-xs font-mono tracking-[0.18em] uppercase text-[#CA7AFF]">
-            {member.role}
-          </p>
+        <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-2xl sm:text-[26px] tracking-tight text-[#FFFCFF] leading-tight group-hover:text-[#DB84F9] transition-colors">
+              {member.name}
+            </h3>
+            <p className="mt-1.5 text-xs font-mono tracking-[0.18em] uppercase text-[#CA7AFF]">
+              {member.role}
+            </p>
+          </div>
+          {member.linkedin && (
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on LinkedIn`}
+              className="h-9 w-9 rounded-full bg-[#04010A]/80 border border-[#CA7AFF]/40 text-[#FFE3FF] hover:bg-[#CA7AFF] hover:text-[#04010A] hover:border-[#CA7AFF] flex items-center justify-center shrink-0 transition-all"
+            >
+              <Linkedin size={15} />
+            </a>
+          )}
         </div>
       </div>
     </motion.div>
