@@ -172,7 +172,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
     >
       {/* Ambient right-side violet glow */}
       <div
-        className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 h-[540px] w-[540px] rounded-full blur-[150px] opacity-30"
+        className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 h-[540px] w-[540px] rounded-full opacity-35"
         style={{
           background: "radial-gradient(circle, #A855F7 0%, #572F88 48%, transparent 72%)",
         }}
@@ -233,7 +233,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
               <button
                 type="button"
                 onClick={openContact}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/75 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 cursor-pointer backdrop-blur-md"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#120524]/90 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 cursor-pointer"
               >
                 <span>Book a Call</span>
                 <ArrowUpRight
@@ -419,7 +419,7 @@ function BentoWorkCard({
     >
       {/* Brand-color ambient radial glow + subtle geometric halo behind logo */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-44 w-44 rounded-full blur-[50px] opacity-55 transition-opacity duration-500 group-hover:opacity-85"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-44 w-44 rounded-full opacity-55 transition-opacity duration-500 group-hover:opacity-85"
         style={{
           background:
             card.variant === "pearl"

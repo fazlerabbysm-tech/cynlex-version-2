@@ -140,7 +140,7 @@ function PortraitVideoCard({
 
       {/* Top Row: Duration Pill + Stars / Controls */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider px-3 py-1.5 rounded-full bg-[#06010F]/75 backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider px-3 py-1.5 rounded-full bg-[#06010F]/90 border border-[#CA7AFF]/30 text-[#FFE3FF]">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           {review.duration}
         </span>
@@ -151,12 +151,12 @@ function PortraitVideoCard({
               type="button"
               onClick={toggleMute}
               aria-label={muted ? "Unmute video" : "Mute video"}
-              className="h-8 w-8 rounded-full bg-[#06010F]/75 backdrop-blur-md border border-[#CA7AFF]/35 flex items-center justify-center text-white hover:border-[#DB84F9] cursor-pointer"
+              className="h-8 w-8 rounded-full bg-[#06010F]/90 border border-[#CA7AFF]/35 flex items-center justify-center text-white hover:border-[#DB84F9] cursor-pointer"
             >
               {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
             </button>
           )}
-          <div className="flex items-center gap-0.5 bg-[#06010F]/75 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-[#CA7AFF]/30">
+          <div className="flex items-center gap-0.5 bg-[#06010F]/90 px-2.5 py-1.5 rounded-full border border-[#CA7AFF]/30">
             {Array.from({ length: review.rating }).map((_, idx) => (
               <Star key={idx} size={11} className="text-[#DB84F9]" fill="currentColor" />
             ))}
@@ -171,7 +171,7 @@ function PortraitVideoCard({
         }`}
       >
         <div className="relative flex items-center justify-center">
-          <span className="pointer-events-none absolute h-24 w-24 rounded-full bg-[#CA7AFF]/25 blur-xl group-hover:scale-125 transition-transform duration-500" />
+          <span className="pointer-events-none absolute h-24 w-24 rounded-full bg-[#CA7AFF]/20 group-hover:scale-125 transition-transform duration-500" />
           <div className="relative h-18 w-18 rounded-full violet-luminous-tile flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
             {isPlaying ? (
               <Pause size={24} className="text-[#FFFCFF]" fill="currentColor" />
@@ -187,7 +187,7 @@ function PortraitVideoCard({
       </div>
 
       {/* Bottom Minimal Glass Overlay: ONLY Brand Name + Designation */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-2xl bg-[#090216]/78 backdrop-blur-xl border border-[#CA7AFF]/28 flex items-center justify-between gap-3">
+      <div className="absolute bottom-4 left-4 right-4 z-20 p-4 rounded-2xl bg-[#090216]/90 border border-[#CA7AFF]/28 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display font-bold text-lg sm:text-xl text-[#FFFCFF] truncate leading-tight group-hover:text-[#DB84F9] transition-colors">
             {review.brand}

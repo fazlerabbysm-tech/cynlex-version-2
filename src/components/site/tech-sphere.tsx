@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 interface PlatformItem {
   id: string;
@@ -344,18 +344,68 @@ export default function TechSphere() {
     lastY: 0,
   });
 
+  const projectOrbs = () => {
+    const stage = stageRef.current;
+    if (!stage || stage.clientWidth <= 0) return;
+    const s = stateRef.current;
+
+    const size = Math.min(stage.clientWidth, stage.clientHeight);
+    const radius = size * 0.42;
+    const perspective = size * 1.65;
+
+    const cosY = Math.cos(s.rotY);
+    const sinY = Math.sin(s.rotY);
+    const cosX = Math.cos(s.rotX);
+    const sinX = Math.sin(s.rotX);
+
+    for (let i = 0; i < basePoints.length; i++) {
+      const el = itemRefs.current[i];
+      if (!el) continue;
+
+      const p = basePoints[i];
+      const x1 = p.x * cosY - p.z * sinY;
+      const z1 = p.z * cosY + p.x * sinY;
+      const y2 = p.y * cosX - z1 * sinX;
+      const z2 = z1 * cosX + p.y * sinX;
+
+      const depth = perspective / (perspective - z2 * radius);
+      const x2d = x1 * radius * depth;
+      const y2d = y2 * radius * depth;
+
+      const norm = (z2 + 1) / 2;
+      const scale = 0.56 + norm * 0.62;
+      const opacity = 0.25 + norm * 0.75;
+      const zIndex = Math.round(norm * 100);
+
+      el.style.transform = `translate3d(${x2d.toFixed(2)}px, ${y2d.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(zIndex);
+    }
+  };
+
+  useLayoutEffect(() => {
+    projectOrbs();
+  }, []);
+
   useEffect(() => {
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
     let isVisible = true;
 
     const animate = (now: number) => {
       if (!isVisible) {
         rafId = 0;
+        lastTime = 0;
         return;
       }
 
-      const dt = Math.min((now - lastTime) / 16.667, 2.5); // normalize to 60fps step
+      if (lastTime === 0) {
+        lastTime = now;
+        rafId = requestAnimationFrame(animate);
+        return;
+      }
+
+      const dt = Math.min((now - lastTime) / 16.667, 2); // normalize to 60fps step
       lastTime = now;
 
       const s = stateRef.current;
@@ -371,45 +421,7 @@ export default function TechSphere() {
           s.rotY += s.velY * dt;
           s.rotX += s.velX * dt;
         }
-
-        const size = Math.min(stage.clientWidth, stage.clientHeight);
-        const radius = size * 0.42;
-        const perspective = size * 1.65;
-
-        const cosY = Math.cos(s.rotY);
-        const sinY = Math.sin(s.rotY);
-        const cosX = Math.cos(s.rotX);
-        const sinX = Math.sin(s.rotX);
-
-        for (let i = 0; i < basePoints.length; i++) {
-          const el = itemRefs.current[i];
-          if (!el) continue;
-
-          const p = basePoints[i];
-
-          // Rotate around Y axis
-          const x1 = p.x * cosY - p.z * sinY;
-          const z1 = p.z * cosY + p.x * sinY;
-
-          // Rotate around X axis
-          const y2 = p.y * cosX - z1 * sinX;
-          const z2 = z1 * cosX + p.y * sinX;
-
-          // Perspective projection
-          const depth = perspective / (perspective - z2 * radius);
-          const x2d = x1 * radius * depth;
-          const y2d = y2 * radius * depth;
-
-          // Normalized depth [0 = far back, 1 = front] — GPU-only transform + opacity (zero blur jank)
-          const norm = (z2 + 1) / 2;
-          const scale = 0.56 + norm * 0.62;
-          const opacity = 0.25 + norm * 0.75;
-          const zIndex = Math.round(norm * 100);
-
-          el.style.transform = `translate3d(${x2d.toFixed(2)}px, ${y2d.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-          el.style.opacity = opacity.toFixed(3);
-          el.style.zIndex = String(zIndex);
-        }
+        projectOrbs();
       }
 
       rafId = requestAnimationFrame(animate);
@@ -422,7 +434,7 @@ export default function TechSphere() {
         ([entry]) => {
           isVisible = entry.isIntersecting;
           if (isVisible && !rafId) {
-            lastTime = performance.now();
+            lastTime = 0;
             rafId = requestAnimationFrame(animate);
           }
         },
@@ -490,7 +502,7 @@ export default function TechSphere() {
         onMouseLeave={() => {
           stateRef.current.isHovering = false;
         }}
-        className="relative w-full max-w-[640px] aspect-square touch-none flex items-center justify-center cursor-grab"
+        className="relative w-full max-w-[640px] lg:w-[500px] lg:h-[500px] xl:w-[580px] xl:h-[580px] 2xl:w-[640px] 2xl:h-[640px] aspect-square touch-none flex items-center justify-center cursor-grab shrink-0"
         aria-label="Interactive 3D platform ecosystem globe — drag to spin"
       >
         {/* Volumetric Obsidian-Violet Ambient Aura behind the Globe */}

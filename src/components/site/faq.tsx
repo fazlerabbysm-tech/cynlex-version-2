@@ -132,7 +132,7 @@ export default function FAQ() {
               </div>
               <a
                 href="mailto:info@cynlex.com"
-                className="inline-flex items-center gap-2 bg-[#04010A]/70 border border-[#FFE3FF]/40 hover:bg-[#FFFCFF] hover:text-[#04010A] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 backdrop-blur-md"
+                className="inline-flex items-center gap-2 bg-[#04010A]/90 border border-[#FFE3FF]/40 hover:bg-[#FFFCFF] hover:text-[#04010A] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300"
               >
                 info@cynlex.com →
               </a>
