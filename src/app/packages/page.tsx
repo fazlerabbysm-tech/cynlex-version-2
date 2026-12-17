@@ -190,7 +190,7 @@ const inquiryOptions = [
 
 export default function PackagesPage() {
   const [selectedPkg, setSelectedPkg] = useState<string>("organic-growth");
-  const [showInquiryForm, setShowInquiryForm] = useState<boolean>(true);
+  const [showInquiryForm, setShowInquiryForm] = useState<boolean>(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
