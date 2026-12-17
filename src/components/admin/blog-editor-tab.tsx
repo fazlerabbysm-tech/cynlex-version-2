@@ -321,7 +321,7 @@ export default function BlogEditorTab() {
   };
 
   const inputClass =
-    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-2.5 text-white text-sm placeholder:text-white/30 focus:border-[#DB84F9] focus:outline-none";
+    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-2.5 text-white font-sans text-sm placeholder:text-white/30 focus:border-[#DB84F9] focus:outline-none";
   const labelClass =
     "text-[10px] font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/85 mb-1.5 block";
 
@@ -718,7 +718,7 @@ export default function BlogEditorTab() {
                 rows={12}
                 value={form.bodyMarkdown}
                 onChange={(e) => setForm({ ...form, bodyMarkdown: e.target.value })}
-                className="w-full bg-transparent px-4 py-3 text-white font-mono text-xs leading-relaxed focus:outline-none"
+                className="w-full bg-transparent px-4 py-3 text-white font-sans text-sm leading-relaxed focus:outline-none"
               />
             </div>
           </div>

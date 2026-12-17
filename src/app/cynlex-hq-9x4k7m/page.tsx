@@ -236,7 +236,7 @@ export default function SecretAdminDashboardPage() {
 
   if (authState === "checking") {
     return (
-      <div className="min-h-screen bg-[#04010A] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#04010A] text-white font-sans flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-[#CA7AFF]" />
       </div>
     );
@@ -244,7 +244,7 @@ export default function SecretAdminDashboardPage() {
 
   if (authState === "unauthenticated") {
     return (
-      <div className="min-h-screen bg-[#04010A] text-white flex items-center justify-center px-5 relative overflow-hidden">
+      <div className="min-h-screen bg-[#04010A] text-white font-sans flex items-center justify-center px-5 relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[560px] h-[320px] rounded-full opacity-25 blur-[120px]"
           style={{ background: "radial-gradient(circle, #CA7AFF 0%, transparent 70%)" }}
@@ -440,7 +440,7 @@ export default function SecretAdminDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#04010A] text-white flex">
+    <div className="min-h-screen bg-[#04010A] text-white font-sans flex">
       {/* Desktop Left Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 border-r border-[#CA7AFF]/20 bg-[#080214] sticky top-0 h-screen">
         {sidebarContent}
