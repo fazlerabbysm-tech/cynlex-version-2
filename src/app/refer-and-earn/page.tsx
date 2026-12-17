@@ -321,7 +321,7 @@ export default function ReferAndEarnPage() {
                   We&apos;ve received your referral partner details under{" "}
                   <strong className="text-[#FFE3FF]">{form.phone}</strong> and{" "}
                   <strong className="text-[#FFE3FF]">{form.email}</strong>. Our team will reach out
-                  shortly to get you started.
+                  within 24 hours to get you started. A confirmation email has been sent to you.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <a

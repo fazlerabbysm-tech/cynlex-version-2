@@ -686,7 +686,8 @@ export default function PackagesPage() {
                     <p className="mt-3 text-base text-white/75 max-w-md mx-auto leading-relaxed">
                       Thank you for selecting{" "}
                       <span className="text-[#DB84F9] font-semibold">{selectedOption.label}</span>.
-                      Our team will reach out shortly to discuss your goals and finalize pricing.
+                      Our team will reach out within 24 hours to discuss your goals and finalize
+                      pricing. A confirmation email has been sent to your inbox.
                     </p>
                     <button
                       type="button"

@@ -88,7 +88,7 @@ export default function ContactModal({
         setTimeout(() => {
           onClose();
           setForm({ name: "", email: "", phone: "", service: "", details: "" });
-        }, 2500);
+        }, 5000);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");

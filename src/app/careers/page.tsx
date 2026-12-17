@@ -444,7 +444,7 @@ export default function CareersPage() {
               className="mt-4 text-base md:text-lg text-white/60 max-w-xl mx-auto"
             >
               Fill out your application below with your resume &amp; portfolio link. We review
-              every submission within 48 hours.
+              every submission within 24 hours.
             </motion.p>
           </div>
 
@@ -460,7 +460,7 @@ export default function CareersPage() {
                 </h3>
                 <p className="mt-3 text-base text-white/75 max-w-md mx-auto leading-relaxed">
                   Thank you for applying to Cynlex Digital. Our hiring team will review your profile
-                  and get back to you within 48 hours.
+                  and get back to you within 24 hours.
                 </p>
                 <button
                   type="button"

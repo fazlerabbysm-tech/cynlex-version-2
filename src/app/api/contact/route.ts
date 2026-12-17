@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission, SubmissionType } from "@/lib/submissions";
-import { escapeHtml, sendCynlexEmail } from "@/lib/email";
+import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -117,12 +117,20 @@ export async function POST(req: NextRequest) {
 
     const textContent = `${badgeLabel} from ${cleanName} (${cleanEmail})\nPhone: ${cleanPhone || "Not provided"}\nService/Package: ${cleanService}\nSource: ${resolvedSource}\n\nDetails:\n${cleanDetails}`;
 
-    await sendCynlexEmail({
-      subject: `[Cynlex ${isPackage ? "Package" : "Inquiry"}] ${cleanService} — ${cleanName}`,
-      replyTo: { email: cleanEmail, name: cleanName },
-      htmlContent,
-      textContent,
-    });
+    await Promise.all([
+      sendCynlexEmail({
+        subject: `[Cynlex ${isPackage ? "Package" : "Inquiry"}] ${cleanService} — ${cleanName}`,
+        replyTo: { email: cleanEmail, name: cleanName },
+        htmlContent,
+        textContent,
+      }),
+      sendClientConfirmationEmail({
+        toEmail: cleanEmail,
+        toName: cleanName,
+        type: resolvedType,
+        subjectLabel: cleanService,
+      }),
+    ]);
 
     return NextResponse.json({ success: true, id: record.id });
   } catch (err) {

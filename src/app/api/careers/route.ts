@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
-import { escapeHtml, sendCynlexEmail } from "@/lib/email";
+import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 
 const MAX_CV_BASE64_LENGTH = 6_000_000; // ~4.2 MB binary
 
@@ -142,12 +142,20 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Job Application — ${cleanRole}\nApplicant: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone}\nCV File: ${cleanCvName} (Preview in Admin Dashboard)\nPortfolio: ${cleanPortfolio || "N/A"}\n\nCover Letter:\n${cleanCover}`;
 
-    await sendCynlexEmail({
-      subject: `[Cynlex Careers] ${cleanRole} — ${cleanName}`,
-      replyTo: { email: cleanEmail, name: cleanName },
-      htmlContent,
-      textContent,
-    });
+    await Promise.all([
+      sendCynlexEmail({
+        subject: `[Cynlex Careers] ${cleanRole} — ${cleanName}`,
+        replyTo: { email: cleanEmail, name: cleanName },
+        htmlContent,
+        textContent,
+      }),
+      sendClientConfirmationEmail({
+        toEmail: cleanEmail,
+        toName: cleanName,
+        type: "careers",
+        subjectLabel: cleanRole,
+      }),
+    ]);
 
     return NextResponse.json({ success: true, id: record.id });
   } catch (err) {

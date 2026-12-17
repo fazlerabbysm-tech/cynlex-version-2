@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
-import { escapeHtml, sendCynlexEmail } from "@/lib/email";
+import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -90,12 +90,20 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Referral Partner Registration\nName: ${cleanName}\nPhone: ${cleanPhone}\nEmail: ${cleanEmail}\nReferral Note: ${cleanNote || "None"}\nID: ${record.id}`;
 
-    await sendCynlexEmail({
-      subject: `[Cynlex Referral Partner] ${cleanName} (${cleanPhone})`,
-      replyTo: { email: cleanEmail, name: cleanName },
-      htmlContent,
-      textContent,
-    });
+    await Promise.all([
+      sendCynlexEmail({
+        subject: `[Cynlex Referral Partner] ${cleanName} (${cleanPhone})`,
+        replyTo: { email: cleanEmail, name: cleanName },
+        htmlContent,
+        textContent,
+      }),
+      sendClientConfirmationEmail({
+        toEmail: cleanEmail,
+        toName: cleanName,
+        type: "referral",
+        subjectLabel: "Refer & Earn Partner Program",
+      }),
+    ]);
 
     return NextResponse.json({
       success: true,
