@@ -10,6 +10,7 @@ import {
   FileText,
   Heading2,
   Heading3,
+  ImagePlus,
   Link2,
   List,
   Loader2,
@@ -17,6 +18,7 @@ import {
   Plus,
   Save,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import type { BlogSection } from "@/data/blog";
@@ -148,9 +150,32 @@ export default function BlogEditorTab() {
 
   // Editor toolbar + inline link popover state
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const [coverError, setCoverError] = useState("");
   const [linkPopoverOpen, setLinkPopoverOpen] = useState(false);
   const [linkSelection, setLinkSelection] = useState({ start: 0, end: 0, text: "" });
   const [linkUrl, setLinkUrl] = useState("");
+
+  const handleCoverImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    setCoverError("");
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setCoverError("Please select a valid image file (JPG, PNG, WebP).");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setCoverError("Image size must be under 3 MB.");
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setForm((prev) => ({ ...prev, coverImage: String(reader.result || "") }));
+    };
+    reader.readAsDataURL(file);
+  };
 
   const loadPosts = useCallback(async () => {
     setLoading(true);
@@ -525,14 +550,55 @@ export default function BlogEditorTab() {
               />
             </div>
             <div>
-              <label className={labelClass}>Cover Image URL</label>
+              <label className={labelClass}>
+                Cover Image * <span className="text-white/35 normal-case">(JPG, PNG, WebP — Max 3MB)</span>
+              </label>
               <input
-                type="text"
-                value={form.coverImage}
-                onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
-                placeholder="/images/service-web-dev.jpg"
-                className={inputClass}
+                ref={imageInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleCoverImageChange}
+                className="hidden"
               />
+              <div className="flex items-center gap-3 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl p-2">
+                {form.coverImage ? (
+                  <img
+                    src={form.coverImage}
+                    alt="Cover preview"
+                    className="h-11 w-16 rounded-lg object-cover border border-[#CA7AFF]/30 shrink-0"
+                  />
+                ) : (
+                  <div className="h-11 w-16 rounded-lg bg-[#120524] border border-dashed border-[#CA7AFF]/35 flex items-center justify-center shrink-0">
+                    <ImagePlus size={16} className="text-[#CA7AFF]" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => imageInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-[#CA7AFF]/20 text-[#FFE3FF] border border-[#CA7AFF]/40 hover:bg-[#CA7AFF]/35 cursor-pointer"
+                  >
+                    <Upload size={12} />
+                    {form.coverImage ? "Change Image" : "Upload Image"}
+                  </button>
+                  {form.coverImage !== "/images/service-web-dev.jpg" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm((prev) => ({
+                          ...prev,
+                          coverImage: "/images/service-web-dev.jpg",
+                        }));
+                        if (imageInputRef.current) imageInputRef.current.value = "";
+                      }}
+                      className="text-xs text-white/50 hover:text-rose-300 cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
+              {coverError && <p className="mt-1 text-xs text-rose-400">{coverError}</p>}
             </div>
           </div>
 
