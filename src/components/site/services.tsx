@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   motion,
   useMotionValueEvent,
@@ -222,7 +223,16 @@ function MiniBrandIcon({
 }
 
 export default function Services({ onServiceClick }: Props) {
+  const router = useRouter();
   const runwayRef = useRef<HTMLDivElement>(null);
+
+  const navigateToService = (slug: string) => {
+    if (onServiceClick) {
+      onServiceClick(slug);
+    } else {
+      router.push(`/services/${slug}`);
+    }
+  };
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -411,8 +421,9 @@ export default function Services({ onServiceClick }: Props) {
           {services.map((s) => (
             <article
               key={s.slug}
+              onClick={() => navigateToService(s.slug)}
               style={s.cardBg ? { background: s.cardBg } : undefined}
-              className="relative w-[84vw] max-w-[360px] h-[430px] shrink-0 snap-center rounded-2xl border border-[#CA7AFF]/25 bg-[#070212] overflow-hidden"
+              className="relative w-[84vw] max-w-[360px] h-[430px] shrink-0 snap-center rounded-2xl border border-[#CA7AFF]/25 bg-[#070212] overflow-hidden cursor-pointer"
             >
               {s.imageFit === "contain" ? (
                 <div className="relative z-10 h-full w-full flex items-center justify-center pt-14 pb-32 px-5">
@@ -600,13 +611,9 @@ export default function Services({ onServiceClick }: Props) {
                     return (
                       <article
                         key={s.slug}
-                        onClick={() => {
-                          if (!isActive) scrollToService(idx);
-                        }}
+                        onClick={() => navigateToService(s.slug)}
                         style={s.cardBg ? { background: s.cardBg } : undefined}
-                        className={`group relative h-full w-[82vw] sm:w-[460px] md:w-[500px] lg:w-[560px] xl:w-[600px] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] ${
-                          isActive ? "cursor-default" : "cursor-pointer"
-                        }`}
+                        className="group relative h-full w-[82vw] sm:w-[460px] md:w-[500px] lg:w-[560px] xl:w-[600px] shrink-0 overflow-hidden border-r border-[#CA7AFF]/20 bg-[#070212] cursor-pointer"
                       >
                         {/* Ambient Brand Spotlight Glow behind artwork */}
                         {s.centerGlow && (
