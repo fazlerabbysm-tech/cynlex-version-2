@@ -62,6 +62,8 @@ model BlogPost {
   sections         String   @default("[]")
   quoteText        String   @default("")
   quoteAttribution String   @default("")
+  metaTitle        String   @default("")
+  metaDescription  String   @default("")
   published        Boolean  @default(true)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt

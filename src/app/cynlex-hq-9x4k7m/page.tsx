@@ -399,7 +399,7 @@ export default function SecretAdminDashboardPage() {
           )}
         </div>
 
-        {/* Blog Editor */}
+        {/* Blog Hub */}
         <button
           type="button"
           onClick={() => {
@@ -413,7 +413,7 @@ export default function SecretAdminDashboardPage() {
           }`}
         >
           <FileText size={16} className={activeTab === "blog" ? "text-[#04010A]" : "text-[#CA7AFF]"} />
-          <span>Blog Editor</span>
+          <span>Blog Hub</span>
         </button>
       </nav>
 
@@ -478,7 +478,7 @@ export default function SecretAdminDashboardPage() {
             />
             <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
               {activeTab === "blog"
-                ? "Blog Editor"
+                ? "Blog Hub"
                 : leadsSubRoutes.find((r) => r.id === typeFilter)?.label || "Leads"}
             </span>
           </div>

@@ -1,16 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   CheckCircle2,
   Edit3,
   ExternalLink,
   FileText,
+  Heading2,
+  Heading3,
+  Link2,
+  List,
   Loader2,
+  MessageSquareQuote,
   Plus,
   Save,
   Trash2,
+  X,
 } from "lucide-react";
 import type { BlogSection } from "@/data/blog";
 import type { DynamicBlogPost } from "@/lib/blog";
@@ -101,6 +108,16 @@ function markdownToSections(md: string): BlogSection[] {
   return sections;
 }
 
+const INTERNAL_ROUTES = [
+  { label: "Web Dev", path: "/services/web-development" },
+  { label: "Meta Ads", path: "/services/meta-ads" },
+  { label: "Google Ads", path: "/services/google-ads" },
+  { label: "SEO & GEO", path: "/services/seo" },
+  { label: "Packages", path: "/packages" },
+  { label: "Case Studies", path: "/case-studies" },
+  { label: "Contact", path: "/contact" },
+];
+
 const EMPTY_FORM = {
   title: "",
   slug: "",
@@ -108,6 +125,8 @@ const EMPTY_FORM = {
   readTime: "5 min read",
   coverImage: "/images/service-web-dev.jpg",
   excerpt: "",
+  metaTitle: "",
+  metaDescription: "",
   tagsText: "Next.js, SEO, Bangladesh",
   takeawaysText: "",
   bodyMarkdown:
@@ -120,11 +139,18 @@ const EMPTY_FORM = {
 export default function BlogEditorTab() {
   const [posts, setPosts] = useState<DynamicBlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mode, setMode] = useState<"list" | "editor">("list");
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [slugTouched, setSlugTouched] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  // Editor toolbar + inline link popover state
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [linkPopoverOpen, setLinkPopoverOpen] = useState(false);
+  const [linkSelection, setLinkSelection] = useState({ start: 0, end: 0, text: "" });
+  const [linkUrl, setLinkUrl] = useState("");
 
   const loadPosts = useCallback(async () => {
     setLoading(true);
@@ -148,6 +174,8 @@ export default function BlogEditorTab() {
     setSlugTouched(false);
     setForm(EMPTY_FORM);
     setMessage(null);
+    setLinkPopoverOpen(false);
+    setMode("editor");
   };
 
   const startEdit = (post: DynamicBlogPost) => {
@@ -160,6 +188,8 @@ export default function BlogEditorTab() {
       readTime: post.readTime,
       coverImage: post.coverImage,
       excerpt: post.excerpt,
+      metaTitle: post.metaTitle || "",
+      metaDescription: post.metaDescription || "",
       tagsText: post.tags.join(", "),
       takeawaysText: post.keyTakeaways.join("\n"),
       bodyMarkdown: sectionsToMarkdown(post.sections),
@@ -168,6 +198,60 @@ export default function BlogEditorTab() {
       published: post.published !== false,
     });
     setMessage(null);
+    setLinkPopoverOpen(false);
+    setMode("editor");
+  };
+
+  const insertPrefixAtSelection = (prefix: string, placeholder: string) => {
+    const el = textareaRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const selected = form.bodyMarkdown.slice(start, end).trim() || placeholder;
+    const before = form.bodyMarkdown.slice(0, start);
+    const after = form.bodyMarkdown.slice(end);
+    const needsLeadingNewline = before.length > 0 && !before.endsWith("\n");
+    const insertText = `${needsLeadingNewline ? "\n" : ""}${prefix}${selected}`;
+    const nextValue = before + insertText + after;
+    setForm((prev) => ({ ...prev, bodyMarkdown: nextValue }));
+
+    requestAnimationFrame(() => {
+      el.focus();
+      const cursor = before.length + insertText.length;
+      el.setSelectionRange(cursor, cursor);
+    });
+  };
+
+  const openLinkTool = () => {
+    const el = textareaRef.current;
+    const start = el?.selectionStart ?? 0;
+    const end = el?.selectionEnd ?? 0;
+    const selectedText = form.bodyMarkdown.slice(start, end);
+    setLinkSelection({ start, end, text: selectedText });
+    setLinkUrl("");
+    setLinkPopoverOpen(true);
+  };
+
+  const applyLink = () => {
+    const cleanUrl = linkUrl.trim();
+    if (!cleanUrl) return;
+    const anchor = linkSelection.text.trim() || "Learn more";
+    const markdownLink = `[${anchor}](${cleanUrl})`;
+    const before = form.bodyMarkdown.slice(0, linkSelection.start);
+    const after = form.bodyMarkdown.slice(linkSelection.end);
+    const nextValue = before + markdownLink + after;
+    setForm((prev) => ({ ...prev, bodyMarkdown: nextValue }));
+    setLinkPopoverOpen(false);
+    setLinkUrl("");
+
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (el) {
+        el.focus();
+        const cursor = before.length + markdownLink.length;
+        el.setSelectionRange(cursor, cursor);
+      }
+    });
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -186,6 +270,8 @@ export default function BlogEditorTab() {
           readTime: form.readTime,
           coverImage: form.coverImage,
           excerpt: form.excerpt,
+          metaTitle: form.metaTitle,
+          metaDescription: form.metaDescription,
           tags: form.tagsText
             .split(",")
             .map((t) => t.trim())
@@ -226,7 +312,10 @@ export default function BlogEditorTab() {
     });
     const data = await res.json();
     if (data.success) {
-      if (editingSlug === slug) startNew();
+      if (editingSlug === slug) {
+        setEditingSlug(null);
+        setMode("list");
+      }
       await loadPosts();
     }
   };
@@ -236,105 +325,138 @@ export default function BlogEditorTab() {
   const labelClass =
     "text-[10px] font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/85 mb-1.5 block";
 
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Left: Existing Posts List */}
-      <div className="lg:col-span-5 space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display font-bold text-xl text-white">
-            Blog Posts ({posts.length})
-          </h2>
+  if (mode === "list") {
+    return (
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display font-bold text-2xl text-white">
+              Blog Hub ({posts.length})
+            </h2>
+            <p className="text-sm text-white/55 mt-0.5">
+              Manage published articles, SEO metadata, and write new blog posts.
+            </p>
+          </div>
           <button
             type="button"
             onClick={startNew}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider violet-btn-primary cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-mono uppercase tracking-wider violet-btn-primary cursor-pointer"
           >
-            <Plus size={14} />
-            New Post
+            <Plus size={15} />
+            Add New Blog
           </button>
         </div>
 
         {loading ? (
-          <div className="rounded-2xl p-8 violet-glass-card text-center">
-            <Loader2 className="h-6 w-6 animate-spin text-[#CA7AFF] mx-auto" />
+          <div className="rounded-2xl p-12 violet-glass-card text-center">
+            <Loader2 className="h-7 w-7 animate-spin text-[#CA7AFF] mx-auto" />
           </div>
         ) : (
-          posts.map((post) => (
-            <div
-              key={post.slug}
-              className={`rounded-2xl p-4 border transition-all ${
-                editingSlug === post.slug
-                  ? "bg-[#170034]/90 border-[#CA7AFF]"
-                  : "bg-[#0D031E]/75 border-[#CA7AFF]/18 hover:border-[#CA7AFF]/45"
-              }`}
-            >
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#CA7AFF]/15 text-[#CA7AFF] border border-[#CA7AFF]/30">
-                  {post.category}
-                </span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border ${
-                    post.published !== false
-                      ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/35"
-                      : "bg-amber-500/15 text-amber-200 border-amber-400/35"
-                  }`}
-                >
-                  {post.published !== false ? "Published" : "Draft"}
-                </span>
-                {post.isDynamic && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/35">
-                    Dynamic
-                  </span>
-                )}
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {posts.map((post) => (
+              <div
+                key={post.slug}
+                className="rounded-2xl p-5 bg-[#0D031E]/80 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50 transition-all flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#CA7AFF]/15 text-[#CA7AFF] border border-[#CA7AFF]/30">
+                      {post.category}
+                    </span>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border ${
+                        post.published !== false
+                          ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/35"
+                          : "bg-amber-500/15 text-amber-200 border-amber-400/35"
+                      }`}
+                    >
+                      {post.published !== false ? "Published" : "Draft"}
+                    </span>
+                    {post.isDynamic && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/35">
+                        Dynamic
+                      </span>
+                    )}
+                  </div>
 
-              <h3 className="font-display font-semibold text-base text-white line-clamp-2">
-                {post.title}
-              </h3>
-              <p className="text-xs text-white/45 font-mono mt-1">/blog/{post.slug}</p>
+                  <h3 className="font-display font-bold text-lg text-white line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-white/60 line-clamp-2">{post.excerpt}</p>
+                  <p className="text-[11px] text-white/40 font-mono mt-2 truncate">
+                    /blog/{post.slug}
+                  </p>
+                </div>
 
-              <div className="mt-3 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => startEdit(post)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/30 text-white/80 hover:text-white cursor-pointer"
-                >
-                  <Edit3 size={12} />
-                  Edit
-                </button>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  target="_blank"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-white/15 text-white/70 hover:text-[#CA7AFF]"
-                >
-                  View
-                  <ExternalLink size={11} />
-                </Link>
-                {post.isDynamic && (
+                <div className="pt-3 border-t border-white/10 flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => handleDelete(post.slug)}
-                    className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                    onClick={() => startEdit(post)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/35 text-white/85 hover:text-white hover:border-[#CA7AFF] cursor-pointer"
                   >
-                    <Trash2 size={12} />
+                    <Edit3 size={12} />
+                    Edit
                   </button>
-                )}
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-white/15 text-white/70 hover:text-[#CA7AFF]"
+                  >
+                    View
+                    <ExternalLink size={11} />
+                  </Link>
+                  {post.isDynamic && (
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(post.slug)}
+                      className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                      aria-label="Delete post"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          ))
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => setMode("list")}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/30 text-white/80 hover:text-white hover:border-[#CA7AFF] transition-colors cursor-pointer"
+        >
+          <ArrowLeft size={14} />
+          Back to Blog Hub
+        </button>
+
+        {editingSlug && (
+          <Link
+            href={`/blog/${editingSlug}`}
+            target="_blank"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-white/15 text-white/75 hover:text-[#CA7AFF]"
+          >
+            Preview Live Post
+            <ExternalLink size={12} />
+          </Link>
         )}
       </div>
 
-      {/* Right: Blog Post Editor Form */}
-      <div className="lg:col-span-7 rounded-3xl p-6 sm:p-8 violet-glass-card">
-        <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-white/10">
+      <div className="rounded-3xl p-6 sm:p-8 violet-glass-card">
+        <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-white/10">
           <FileText size={18} className="text-[#CA7AFF]" />
-          <h2 className="font-display font-bold text-xl text-white">
+          <h2 className="font-display font-bold text-2xl text-white">
             {editingSlug ? "Edit Blog Post" : "Write New Blog Post"}
           </h2>
         </div>
 
-        <form onSubmit={handleSave} className="space-y-4">
+        <form onSubmit={handleSave} className="space-y-5">
           <div>
             <label className={labelClass}>Post Title *</label>
             <input
@@ -419,9 +541,46 @@ export default function BlogEditorTab() {
               rows={2}
               value={form.excerpt}
               onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-              placeholder="2-line summary shown on the /blog archive card and meta description..."
+              placeholder="2-line summary shown on the /blog archive card..."
               className={inputClass + " resize-none"}
             />
+          </div>
+
+          {/* SEO Meta Title & Meta Description */}
+          <div className="rounded-2xl p-4 sm:p-5 bg-[#06010F]/70 border border-[#CA7AFF]/20 space-y-4">
+            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#CA7AFF]">
+              SEO Meta Settings
+            </p>
+            <div>
+              <div className="flex items-center justify-between">
+                <label className={labelClass}>Meta Title</label>
+                <span className="text-[10px] font-mono text-white/40">
+                  {form.metaTitle.length}/60 chars
+                </span>
+              </div>
+              <input
+                type="text"
+                value={form.metaTitle}
+                onChange={(e) => setForm({ ...form, metaTitle: e.target.value })}
+                placeholder="Custom Google search title (defaults to Post Title)"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between">
+                <label className={labelClass}>Meta Description</label>
+                <span className="text-[10px] font-mono text-white/40">
+                  {form.metaDescription.length}/160 chars
+                </span>
+              </div>
+              <textarea
+                rows={2}
+                value={form.metaDescription}
+                onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
+                placeholder="Custom Google search description (defaults to Short Excerpt)"
+                className={inputClass + " resize-none"}
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -447,17 +606,119 @@ export default function BlogEditorTab() {
             </div>
           </div>
 
+          {/* Article Content with Heading & Internal Linking Toolbar */}
           <div>
-            <label className={labelClass}>
-              Article Content (use ## Heading, - bullet, &gt; Label: callout)
-            </label>
-            <textarea
-              required
-              rows={10}
-              value={form.bodyMarkdown}
-              onChange={(e) => setForm({ ...form, bodyMarkdown: e.target.value })}
-              className={inputClass + " font-mono text-xs leading-relaxed"}
-            />
+            <label className={labelClass}>Article Content *</label>
+            <div className="rounded-2xl border border-[#CA7AFF]/25 bg-[#06010F]/80 overflow-hidden">
+              <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-[#CA7AFF]/20 bg-[#0D031E]">
+                <button
+                  type="button"
+                  onClick={() => insertPrefixAtSelection("## ", "Section Heading")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-white/80 hover:bg-[#CA7AFF]/20 hover:text-white transition-colors cursor-pointer"
+                  title="Insert H2 Section Heading"
+                >
+                  <Heading2 size={14} className="text-[#CA7AFF]" />
+                  H2 Heading
+                </button>
+                <button
+                  type="button"
+                  onClick={() => insertPrefixAtSelection("### ", "Subheading")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-white/80 hover:bg-[#CA7AFF]/20 hover:text-white transition-colors cursor-pointer"
+                  title="Insert H3 Subheading"
+                >
+                  <Heading3 size={14} className="text-[#CA7AFF]" />
+                  H3 Subheading
+                </button>
+                <button
+                  type="button"
+                  onClick={() => insertPrefixAtSelection("- ", "List point")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-white/80 hover:bg-[#CA7AFF]/20 hover:text-white transition-colors cursor-pointer"
+                  title="Insert Bullet Point"
+                >
+                  <List size={14} className="text-[#CA7AFF]" />
+                  Bullet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => insertPrefixAtSelection("> Pro Tip: ", "Important insight")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-white/80 hover:bg-[#CA7AFF]/20 hover:text-white transition-colors cursor-pointer"
+                  title="Insert Callout Box"
+                >
+                  <MessageSquareQuote size={14} className="text-[#CA7AFF]" />
+                  Callout
+                </button>
+                <button
+                  type="button"
+                  onClick={openLinkTool}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#CA7AFF]/15 text-[#FFE3FF] border border-[#CA7AFF]/35 hover:bg-[#CA7AFF]/30 transition-colors cursor-pointer"
+                  title="Select text and add an internal or external link"
+                >
+                  <Link2 size={14} className="text-[#CA7AFF]" />
+                  Add Link
+                </button>
+              </div>
+
+              {linkPopoverOpen && (
+                <div className="p-3 bg-[#120526] border-b border-[#CA7AFF]/25 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-[#CA7AFF]">
+                      Link for:{" "}
+                      <strong className="text-white">
+                        &ldquo;{linkSelection.text.trim() || "Learn more"}&rdquo;
+                      </strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLinkPopoverOpen(false)}
+                      className="text-white/50 hover:text-white cursor-pointer"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      value={linkUrl}
+                      onChange={(e) => setLinkUrl(e.target.value)}
+                      placeholder="Paste URL (e.g. /services/seo or https://...)"
+                      className="flex-1 bg-[#06010F] border border-[#CA7AFF]/35 rounded-lg px-3 py-1.5 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#DB84F9]"
+                      autoFocus
+                    />
+                    <button
+                      type="button"
+                      onClick={applyLink}
+                      className="px-4 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-[#CA7AFF] text-[#04010A] font-semibold cursor-pointer"
+                    >
+                      Apply Link
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-mono uppercase text-white/45 mr-1">
+                      Quick Internal:
+                    </span>
+                    {INTERNAL_ROUTES.map((r) => (
+                      <button
+                        key={r.path}
+                        type="button"
+                        onClick={() => setLinkUrl(r.path)}
+                        className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/5 border border-white/15 text-white/75 hover:border-[#CA7AFF] hover:text-[#CA7AFF] cursor-pointer"
+                      >
+                        {r.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <textarea
+                ref={textareaRef}
+                required
+                rows={12}
+                value={form.bodyMarkdown}
+                onChange={(e) => setForm({ ...form, bodyMarkdown: e.target.value })}
+                className="w-full bg-transparent px-4 py-3 text-white font-mono text-xs leading-relaxed focus:outline-none"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -22,6 +22,51 @@ interface Props {
   allPosts?: BlogPost[];
 }
 
+function renderInlineLinks(text: string) {
+  const parts: React.ReactNode[] = [];
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const href = match[2].trim();
+    const isInternal = href.startsWith("/");
+    if (isInternal) {
+      parts.push(
+        <Link
+          key={`${match.index}-${href}`}
+          href={href}
+          className="text-[#DB84F9] underline decoration-[#CA7AFF]/50 underline-offset-4 hover:text-[#FFE3FF] transition-colors"
+        >
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a
+          key={`${match.index}-${href}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#DB84F9] underline decoration-[#CA7AFF]/50 underline-offset-4 hover:text-[#FFE3FF] transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts.length > 0 ? parts : text;
+}
+
 export default function BlogDetailPage({ post, allPosts }: Props) {
   const [copied, setCopied] = useState(false);
 
@@ -262,14 +307,23 @@ export default function BlogDetailPage({ post, allPosts }: Props) {
                   </h2>
 
                   <div className="space-y-5">
-                    {sec.paragraphs.map((para, pIdx) => (
-                      <p
-                        key={pIdx}
-                        className="text-base sm:text-[18px] text-white/80 leading-[1.82]"
-                      >
-                        {para}
-                      </p>
-                    ))}
+                    {sec.paragraphs.map((para, pIdx) =>
+                      para.startsWith("### ") ? (
+                        <h3
+                          key={pIdx}
+                          className="font-display font-bold text-xl sm:text-2xl text-[#FFE3FF] pt-2"
+                        >
+                          {renderInlineLinks(para.slice(4))}
+                        </h3>
+                      ) : (
+                        <p
+                          key={pIdx}
+                          className="text-base sm:text-[18px] text-white/80 leading-[1.82]"
+                        >
+                          {renderInlineLinks(para)}
+                        </p>
+                      )
+                    )}
                   </div>
 
                   {sec.bullets && sec.bullets.length > 0 && (
@@ -280,7 +334,7 @@ export default function BlogDetailPage({ post, allPosts }: Props) {
                           className="flex items-start gap-3.5 text-base sm:text-[17px] text-white/85 leading-relaxed"
                         >
                           <span className="mt-2 h-2 w-2 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF] shrink-0" />
-                          <span>{bullet}</span>
+                          <span>{renderInlineLinks(bullet)}</span>
                         </li>
                       ))}
                     </ul>

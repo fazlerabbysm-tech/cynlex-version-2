@@ -15,8 +15,8 @@ export async function generateMetadata({
   if (!post) return { title: "Article Not Found — Cynlex Digital" };
 
   return {
-    title: `${post.title} — Cynlex Digital Blog`,
-    description: post.excerpt,
+    title: post.metaTitle?.trim() || `${post.title} — Cynlex Digital Blog`,
+    description: post.metaDescription?.trim() || post.excerpt,
   };
 }
 

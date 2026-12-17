@@ -24,6 +24,8 @@ export interface UpsertBlogPostInput {
   sections: BlogSection[];
   quoteText?: string;
   quoteAttribution?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   published?: boolean;
 }
 
@@ -56,6 +58,8 @@ function mapPrismaPost(row: {
   sections: string;
   quoteText: string;
   quoteAttribution: string;
+  metaTitle: string;
+  metaDescription: string;
   published: boolean;
   updatedAt: Date;
 }): DynamicBlogPost {
@@ -82,6 +86,8 @@ function mapPrismaPost(row: {
           },
         }
       : {}),
+    ...(row.metaTitle ? { metaTitle: row.metaTitle } : {}),
+    ...(row.metaDescription ? { metaDescription: row.metaDescription } : {}),
     published: row.published,
     isDynamic: true,
     updatedAt: row.updatedAt.toISOString(),
@@ -178,6 +184,8 @@ export async function upsertBlogPost(
     sections: JSON.stringify(input.sections),
     quoteText: input.quoteText?.trim() || "",
     quoteAttribution: input.quoteAttribution?.trim() || "",
+    metaTitle: input.metaTitle?.trim() || "",
+    metaDescription: input.metaDescription?.trim() || "",
     published: input.published ?? true,
   };
 
@@ -213,6 +221,8 @@ export async function upsertBlogPost(
             },
           }
         : {}),
+      ...(payload.metaTitle ? { metaTitle: payload.metaTitle } : {}),
+      ...(payload.metaDescription ? { metaDescription: payload.metaDescription } : {}),
       published: payload.published,
       isDynamic: true,
       updatedAt: new Date().toISOString(),

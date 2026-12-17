@@ -36,6 +36,8 @@ export async function POST(req: NextRequest) {
       sections,
       quoteText,
       quoteAttribution,
+      metaTitle,
+      metaDescription,
       published,
     } = body;
 
@@ -61,6 +63,8 @@ export async function POST(req: NextRequest) {
       sections: Array.isArray(sections) ? sections : [],
       quoteText,
       quoteAttribution,
+      metaTitle,
+      metaDescription,
       published: published !== false,
     });
 

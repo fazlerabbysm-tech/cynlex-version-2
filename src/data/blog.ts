@@ -28,6 +28,8 @@ export interface BlogPost {
     text: string;
     attribution: string;
   };
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export const blogPosts: BlogPost[] = [
