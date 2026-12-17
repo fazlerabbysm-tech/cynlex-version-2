@@ -15,7 +15,8 @@ export type LogoPresentation =
   | "dark-frame"
   | "dark-circle"
   | "light-plaque"
-  | "light-circle";
+  | "light-circle"
+  | "full-bleed";
 
 export interface PortfolioDetail {
   slug: string;
@@ -462,7 +463,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       "Bespoke lifestyle platform website design paired with conversion-focused Meta Ads campaigns for Create Your Own Style (CYOS).",
     heroImage: "/images/portfolio-aurora-2.jpg",
     logo: "/images/clients/cyos.png",
-    logoStyle: "dark-frame",
+    logoStyle: "full-bleed",
     client: "CYOS — Create Your Own Style",
     industry: "Lifestyle & Fashion / E-commerce",
     year: "2026",

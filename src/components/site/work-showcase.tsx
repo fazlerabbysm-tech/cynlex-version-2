@@ -108,7 +108,7 @@ const col2: ShowcaseCard[] = [
     title: "CYOS",
     industry: "Lifestyle Platform",
     logo: "/images/clients/cyos.png",
-    logoStyle: "dark-frame",
+    logoStyle: "full-bleed",
     variant: "violet",
     tall: true,
   },
@@ -360,6 +360,23 @@ function BrandLogoMedallion({ card }: { card: ShowcaseCard }) {
           alt={`${card.title} logo`}
           loading="lazy"
           className="max-h-full max-w-full object-contain"
+        />
+      </div>
+    );
+  }
+
+  if (card.logoStyle === "full-bleed") {
+    return (
+      <div
+        className={`${
+          isTall ? "h-24 w-36 max-w-[88%]" : "h-20 w-32 max-w-[88%]"
+        } rounded-2xl overflow-hidden border border-[#CA7AFF]/45 shadow-[0_14px_34px_rgba(4,1,10,0.72),0_0_24px_rgba(168,85,247,0.32)] transition-transform duration-500 group-hover:scale-106`}
+      >
+        <img
+          src={card.logo}
+          alt={`${card.title} logo`}
+          loading="lazy"
+          className="h-full w-full object-cover"
         />
       </div>
     );

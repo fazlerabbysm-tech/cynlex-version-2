@@ -91,6 +91,15 @@ function ClientLogoBadge({ project }: { project: PortfolioDetail }) {
             className="max-h-full max-w-full object-contain"
           />
         </div>
+      ) : project.logoStyle === "full-bleed" ? (
+        <div className="relative z-10 w-full max-w-[196px] h-36 rounded-2xl overflow-hidden border border-[#CA7AFF]/45 shadow-[0_12px_36px_rgba(4,1,10,0.8),0_0_28px_rgba(168,85,247,0.3)] transition-transform duration-500 group-hover:scale-105">
+          <img
+            src={project.logo}
+            alt={`${project.client} logo`}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </div>
       ) : (
         <div className="relative z-10 w-full max-w-[178px] h-32 px-4 py-4 rounded-2xl bg-[#05010B]/92 flex items-center justify-center overflow-hidden border border-[#CA7AFF]/35 shadow-[0_12px_36px_rgba(4,1,10,0.8),0_0_28px_rgba(168,85,247,0.3)] transition-transform duration-500 group-hover:scale-105">
           <img

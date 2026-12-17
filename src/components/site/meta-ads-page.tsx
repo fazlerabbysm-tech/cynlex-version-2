@@ -484,11 +484,17 @@ export default function MetaAdsPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="h-16 w-16 rounded-2xl bg-[#FFFCFF] p-2 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.35)] overflow-hidden shrink-0">
+                    <div
+                      className={`h-16 w-16 rounded-2xl flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.35)] overflow-hidden shrink-0 ${
+                        client.title === "CYOS" ? "border border-[#CA7AFF]/45" : "bg-[#FFFCFF] p-2"
+                      }`}
+                    >
                       <img
                         src={client.logo}
                         alt={client.title}
-                        className="h-full w-full object-contain"
+                        className={`h-full w-full ${
+                          client.title === "CYOS" ? "object-cover" : "object-contain"
+                        }`}
                       />
                     </div>
                     <span className="inline-block px-3 py-1 rounded-full bg-emerald-400/12 border border-emerald-400/35 text-xs font-semibold text-emerald-200">
