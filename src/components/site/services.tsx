@@ -263,13 +263,13 @@ export default function Services({ onServiceClick }: Props) {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.35,
+    stiffness: 420,
+    damping: 42,
+    mass: 0.15,
   });
 
-  const HOLD_START = 0.14;
-  const HOLD_END = 0.92;
+  const HOLD_START = 0.08;
+  const HOLD_END = 0.94;
 
   const trackX = useTransform(
     smoothProgress,
@@ -542,13 +542,13 @@ export default function Services({ onServiceClick }: Props) {
       {/* ============ DESKTOP: STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
       <div
         ref={runwayRef}
-        className="hidden md:block relative h-[290vh] lg:h-[350vh] pb-8"
+        className="hidden md:block relative h-[220vh] lg:h-[250vh] pb-8"
       >
-        <div className="sticky top-[92px] sm:top-[104px] md:top-[110px] h-[calc(100svh-108px)] sm:h-[calc(100svh-124px)] md:h-[calc(100svh-132px)] flex flex-col overflow-hidden">
+        <div className="sticky top-[96px] md:top-[106px] h-[calc(100vh-116px)] md:h-[calc(100vh-124px)] flex flex-col overflow-hidden">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 flex-1 min-h-0 flex flex-col">
-            <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#CA7AFF]/20 overflow-hidden bg-[#070212]/95 shadow-[0_24px_80px_rgba(4,1,10,0.75)]">
+            <div className="flex-1 min-h-0 flex flex-col rounded-2xl sm:rounded-3xl border border-[#CA7AFF]/20 overflow-hidden bg-[#070212] shadow-[0_24px_80px_rgba(4,1,10,0.75)]">
               {/* TOP SEGMENTED TAB BAR (contained to site width) */}
-              <div className="relative z-20 w-full border-b border-[#CA7AFF]/20 bg-[#080213]/95 md:backdrop-blur-xl">
+              <div className="relative z-20 w-full border-b border-[#CA7AFF]/20 bg-[#080213]">
                 <div className="grid grid-cols-4 divide-x divide-[#CA7AFF]/15">
                   {services.map((s, idx) => {
                     const isActive = idx === activeIndex;
@@ -628,22 +628,8 @@ export default function Services({ onServiceClick }: Props) {
                               src={s.image}
                               alt={s.title}
                               loading="lazy"
-                            decoding="async"
-                              style={
-                                s.featherMask
-                                  ? {
-                                      maskImage:
-                                        "radial-gradient(ellipse 84% 78% at 50% 50%, black 52%, transparent 100%)",
-                                      WebkitMaskImage:
-                                        "radial-gradient(ellipse 84% 78% at 50% 50%, black 52%, transparent 100%)",
-                                    }
-                                  : undefined
-                              }
-                              className={`max-h-full max-w-full w-full object-contain drop-shadow-[0_18px_42px_rgba(168,85,247,0.45)] transition-transform duration-500 ease-out ${
-                                isActive
-                                  ? "scale-[1.02]"
-                                  : "scale-100 md:brightness-[0.82] md:group-hover:brightness-100 md:group-hover:scale-[1.02]"
-                              }`}
+                              decoding="async"
+                              className="max-h-full max-w-full w-full object-contain"
                             />
                           </div>
                         ) : (
@@ -652,22 +638,7 @@ export default function Services({ onServiceClick }: Props) {
                             alt={s.title}
                             loading="lazy"
                             decoding="async"
-                            className={`relative z-10 h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
-                              isActive
-                                ? "scale-[1.02]"
-                                : "scale-100 md:brightness-[0.68] md:group-hover:brightness-90 md:group-hover:scale-[1.02]"
-                            }`}
-                          />
-                        )}
-
-                        {/* Cynlex Brand Ultraviolet Color-Grading Wash */}
-                        {s.brandTint && (
-                          <div
-                            className={`pointer-events-none absolute inset-0 z-10 mix-blend-color ${
-                              s.brandTintOpacity ?? "opacity-55"
-                            }`}
-                            style={{ background: s.brandTint }}
-                            aria-hidden="true"
+                            className="relative z-10 h-full w-full object-cover object-center"
                           />
                         )}
 
@@ -679,8 +650,6 @@ export default function Services({ onServiceClick }: Props) {
                               s.imageFit === "contain"
                                 ? "linear-gradient(180deg, rgba(46,12,92,0.42) 0%, rgba(124,58,237,0.14) 28%, rgba(87,47,136,0.34) 56%, rgba(23,5,48,0.88) 80%, rgba(7,2,18,0.98) 100%)"
                                 : "linear-gradient(180deg, rgba(46,12,92,0.52) 0%, rgba(124,58,237,0.16) 32%, rgba(87,47,136,0.46) 64%, rgba(15,4,34,0.92) 86%, rgba(4,1,10,0.97) 100%)",
-                            boxShadow:
-                              "inset 0 0 90px rgba(139, 61, 255, 0.34), inset 0 -100px 90px -24px rgba(124, 58, 237, 0.42)",
                           }}
                         />
 
@@ -697,21 +666,21 @@ export default function Services({ onServiceClick }: Props) {
 
                         {/* Top Metadata Row: Platform Icon + Index & Capability Badge */}
                         <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-2 sm:gap-3">
-                          <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-full bg-[#06010F]/88 md:bg-[#06010F]/75 md:backdrop-blur-md border border-[#CA7AFF]/35 whitespace-nowrap shrink-0">
+                          <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-full bg-[#06010F]/90 border border-[#CA7AFF]/35 whitespace-nowrap shrink-0">
                             <MiniBrandIcon visualType={s.visualType} idPrefix={`card-${s.slug}`} />
                             <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.16em] text-[#FFE3FF]">
                               {s.no} / 04
                             </span>
                           </div>
 
-                          <span className="font-mono text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#170034]/90 md:bg-[#170034]/80 md:backdrop-blur-md border border-[#CA7AFF]/30 text-[#FFE3FF]/90 whitespace-nowrap shrink-0">
+                          <span className="font-mono text-[9.5px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1.5 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/30 text-[#FFE3FF]/90 whitespace-nowrap shrink-0">
                             {s.badge}
                           </span>
                         </div>
 
                         {/* Bottom Editorial Content Overlay */}
                         <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-7 md:px-9 pb-5 sm:pb-7 md:pb-9 pt-6">
-                          <h3 className="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF] drop-shadow-[0_2px_18px_rgba(4,1,10,0.85)]">
+                          <h3 className="font-display font-bold uppercase tracking-[-0.02em] leading-[1.02] text-2xl sm:text-3xl md:text-4xl text-[#FFFCFF]">
                             {s.title}
                           </h3>
 
@@ -721,7 +690,7 @@ export default function Services({ onServiceClick }: Props) {
                               {s.pills.map((pill) => (
                                 <span
                                   key={pill}
-                                  className="px-3.5 py-1.5 rounded-full bg-[#14072A]/85 md:bg-white/12 hover:bg-white/20 md:backdrop-blur-md border border-white/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-white/95 transition-colors"
+                                  className="px-3.5 py-1.5 rounded-full bg-[#14072A]/90 border border-white/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-white/95"
                                 >
                                   {pill}
                                 </span>
@@ -738,7 +707,7 @@ export default function Services({ onServiceClick }: Props) {
                                 className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer shrink-0 ${
                                   isActive
                                     ? "violet-btn-primary"
-                                    : "bg-[#06010F]/88 md:bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 md:backdrop-blur-md"
+                                    : "bg-[#06010F]/90 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25"
                                 }`}
                               >
                                 <span>Explore</span>
@@ -751,7 +720,7 @@ export default function Services({ onServiceClick }: Props) {
                                 className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 shrink-0 ${
                                   isActive
                                     ? "violet-btn-primary"
-                                    : "bg-[#06010F]/88 md:bg-[#06010F]/75 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25 md:backdrop-blur-md"
+                                    : "bg-[#06010F]/90 border border-[#CA7AFF]/40 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/25"
                                 }`}
                               >
                                 <span>Explore</span>
@@ -767,7 +736,7 @@ export default function Services({ onServiceClick }: Props) {
               </div>
 
               {/* BOTTOM INTERACTIVE CONTROLS + CONTINUOUS SCROLL PROGRESS BAR */}
-              <div className="relative z-20 border-t border-[#CA7AFF]/20 bg-[#070212]/95 md:backdrop-blur-xl px-4 sm:px-6 md:px-8 py-3 sm:py-3.5">
+              <div className="relative z-20 border-t border-[#CA7AFF]/20 bg-[#070212] px-4 sm:px-6 md:px-8 py-3 sm:py-3.5">
                 <div className="flex items-center justify-between gap-4">
                   {/* Prev / Next quick-step buttons */}
                   <div className="flex items-center gap-2">
