@@ -65,9 +65,10 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const onMouseDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
+        setMobileOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
@@ -76,10 +77,10 @@ export default function Navbar() {
         setMobileOpen(false);
       }
     };
-    document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, []);
@@ -95,9 +96,16 @@ export default function Navbar() {
       ref={headerRef}
       className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 md:px-8 pt-3 sm:pt-4 pointer-events-none"
     >
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-0 pointer-events-auto lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       {/* Floating Double-Rounded Pill Wrapper */}
       <div
-        className="relative mx-auto max-w-[1320px] pointer-events-auto"
+        className="relative z-10 mx-auto max-w-[1320px] pointer-events-auto"
         onMouseLeave={() => setOpenDropdown(null)}
       >
         {/* Main Floating Rounded Pill Bar */}
