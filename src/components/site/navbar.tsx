@@ -113,8 +113,8 @@ export default function Navbar() {
           aria-label="Main navigation"
           className={`flex items-center justify-between gap-4 px-4 sm:px-6 h-16 sm:h-[68px] rounded-full transition-all duration-300 border ${
             scrolled || openDropdown || mobileOpen
-              ? "bg-[#110822]/95 md:bg-[#110822]/90 md:backdrop-blur-2xl border-[#CA7AFF]/32 shadow-[0_16px_48px_rgba(4,1,10,0.82),0_0_32px_rgba(168,85,247,0.16),inset_0_1px_0_rgba(255,227,255,0.18)]"
-              : "bg-[#110822]/90 md:bg-[#110822]/75 md:backdrop-blur-xl border-[#CA7AFF]/22 shadow-[0_12px_36px_rgba(4,1,10,0.6),inset_0_1px_0_rgba(255,227,255,0.14)]"
+              ? "bg-[#110822]/95 md:bg-[#110822]/92 md:backdrop-blur-md border-[#CA7AFF]/32 shadow-[0_16px_48px_rgba(4,1,10,0.82),0_0_32px_rgba(168,85,247,0.16),inset_0_1px_0_rgba(255,227,255,0.18)]"
+              : "bg-[#110822]/90 md:bg-[#110822]/85 md:backdrop-blur-md border-[#CA7AFF]/22 shadow-[0_12px_36px_rgba(4,1,10,0.6),inset_0_1px_0_rgba(255,227,255,0.14)]"
           }`}
         >
           {/* Left: Logo */}

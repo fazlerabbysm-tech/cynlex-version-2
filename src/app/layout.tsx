@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import GlobalContactModal from "@/components/site/global-contact-modal";
+import SmoothScroll from "@/components/site/smooth-scroll";
 
 export const metadata: Metadata = {
   title: "Cynlex Digital — Bangladesh's Premier Digital Marketing Agency",
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body
         className="antialiased text-foreground font-sans selection:bg-[#CA7AFF] selection:text-[#04010A] bg-[#04010A]"
       >
+        <SmoothScroll />
         {children}
         <GlobalContactModal />
         <Toaster />
