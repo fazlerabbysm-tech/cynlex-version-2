@@ -14,7 +14,19 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const submissions = await listSubmissions();
+  const raw = await listSubmissions();
+  const submissions = raw.map((item) => {
+    if (!item.meta?.cvData) return item;
+    const { cvData: _omit, ...restMeta } = item.meta;
+    void _omit;
+    return {
+      ...item,
+      meta: {
+        ...restMeta,
+        hasCv: "true",
+      },
+    };
+  });
   return NextResponse.json({ submissions });
 }
 

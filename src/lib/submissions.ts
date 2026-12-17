@@ -188,3 +188,14 @@ export async function deleteSubmission(id: string): Promise<boolean> {
     return true;
   }
 }
+
+export async function getSubmissionById(id: string): Promise<SubmissionRecord | null> {
+  try {
+    const row = await db.submission.findUnique({ where: { id } });
+    if (row) return mapPrismaRecord(row);
+  } catch {
+    // fallback below
+  }
+  const items = await readFallback();
+  return items.find((i) => i.id === id) ?? null;
+}

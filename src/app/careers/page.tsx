@@ -8,9 +8,12 @@ import {
   Clock,
   Briefcase,
   CheckCircle2,
+  FileText,
   Loader2,
   Send,
   ShieldCheck,
+  Upload,
+  X,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 
@@ -66,10 +69,17 @@ export default function CareersPage() {
     name: "",
     email: "",
     phone: "",
-    resumeUrl: "",
     portfolioUrl: "",
     coverLetter: "",
   });
+  const [cvFile, setCvFile] = useState<{
+    name: string;
+    size: number;
+    mimeType: string;
+    data: string;
+  } | null>(null);
+  const [cvError, setCvError] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
@@ -90,6 +100,27 @@ export default function CareersPage() {
     applyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const handleCvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    setCvError("");
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      setCvError("File size must be under 4 MB.");
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setCvFile({
+        name: file.name,
+        size: file.size,
+        mimeType: file.type || "application/pdf",
+        data: String(reader.result || ""),
+      });
+    };
+    reader.readAsDataURL(file);
+  };
+
   const checkMath = (val: string) => {
     const num = parseInt(val, 10);
     setMathQ((prev) => ({ ...prev, answer: val }));
@@ -102,11 +133,12 @@ export default function CareersPage() {
     form.email.trim() &&
     form.phone.trim() &&
     form.coverLetter.trim() &&
+    Boolean(cvFile?.data) &&
     mathVerified;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || !cvFile) return;
 
     setStatus("submitting");
     setErrorMsg("");
@@ -117,6 +149,9 @@ export default function CareersPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          cvFileName: cvFile.name,
+          cvMimeType: cvFile.mimeType,
+          cvData: cvFile.data,
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
         }),
@@ -129,10 +164,11 @@ export default function CareersPage() {
           name: "",
           email: "",
           phone: "",
-          resumeUrl: "",
           portfolioUrl: "",
           coverLetter: "",
         });
+        setCvFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = "";
         const a = Math.floor(Math.random() * 9) + 1;
         const b = Math.floor(Math.random() * 9) + 1;
         setMathQ({ a, b, answer: "" });
@@ -490,15 +526,47 @@ export default function CareersPage() {
                   </div>
                   <div>
                     <label className={labelClass}>
-                      Resume / CV Link <span className="text-white/35 normal-case">(Google Drive / PDF)</span>
+                      Upload CV / Resume * <span className="text-white/35 normal-case">(PDF, DOC, DOCX — Max 4MB)</span>
                     </label>
                     <input
-                      type="url"
-                      value={form.resumeUrl}
-                      onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })}
-                      className={inputClass}
-                      placeholder="https://drive.google.com/..."
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      onChange={handleCvChange}
+                      className="hidden"
                     />
+                    {cvFile ? (
+                      <div className="flex items-center justify-between gap-3 bg-[#06010F]/80 border border-emerald-400/45 rounded-xl px-4 py-2.5 text-sm">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <FileText size={16} className="text-emerald-300 shrink-0" />
+                          <span className="text-white truncate">{cvFile.name}</span>
+                          <span className="text-xs text-white/45 shrink-0">
+                            ({Math.round(cvFile.size / 1024)} KB)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCvFile(null);
+                            if (fileInputRef.current) fileInputRef.current.value = "";
+                          }}
+                          className="text-white/50 hover:text-rose-300 cursor-pointer shrink-0"
+                          aria-label="Remove CV"
+                        >
+                          <X size={15} />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="w-full flex items-center justify-center gap-2.5 bg-[#06010F]/80 border border-dashed border-[#CA7AFF]/45 hover:border-[#DB84F9] rounded-xl px-4 py-3 text-sm text-white/75 hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Upload size={16} className="text-[#CA7AFF]" />
+                        <span>Click to Upload CV / Resume</span>
+                      </button>
+                    )}
+                    {cvError && <p className="mt-1 text-xs text-rose-400">{cvError}</p>}
                   </div>
                 </div>
 

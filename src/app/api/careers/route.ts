@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
 import { escapeHtml, sendCynlexEmail } from "@/lib/email";
 
+const MAX_CV_BASE64_LENGTH = 6_000_000; // ~4.2 MB binary
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -11,7 +13,9 @@ export async function POST(req: NextRequest) {
       phone,
       role,
       portfolioUrl,
-      resumeUrl,
+      cvFileName,
+      cvMimeType,
+      cvData,
       coverLetter,
       mathAnswer,
       mathExpected,
@@ -43,17 +47,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!cvData || typeof cvData !== "string" || !cvFileName) {
+      return NextResponse.json(
+        { success: false, error: "Please upload your CV / Resume (PDF or DOC/DOCX)." },
+        { status: 400 }
+      );
+    }
+
+    if (cvData.length > MAX_CV_BASE64_LENGTH) {
+      return NextResponse.json(
+        { success: false, error: "CV file is too large. Maximum size is 4 MB." },
+        { status: 400 }
+      );
+    }
+
     const cleanName = name.trim();
     const cleanEmail = email.trim();
     const cleanPhone = phone.trim();
     const cleanRole = role.trim();
     const cleanPortfolio = (portfolioUrl || "").trim();
-    const cleanResume = (resumeUrl || "").trim();
+    const cleanCvName = String(cvFileName).trim();
+    const cleanCvMime = String(cvMimeType || "application/pdf").trim();
     const cleanCover = coverLetter.trim();
 
     const compiledDetails = [
       `Position: ${cleanRole}`,
-      cleanResume ? `Resume / CV Link: ${cleanResume}` : null,
+      `Uploaded CV: ${cleanCvName}`,
       cleanPortfolio ? `Portfolio / LinkedIn: ${cleanPortfolio}` : null,
       "",
       "Cover Letter / Why Cynlex:",
@@ -72,7 +91,10 @@ export async function POST(req: NextRequest) {
       details: compiledDetails,
       meta: {
         role: cleanRole,
-        ...(cleanResume ? { resumeUrl: cleanResume } : {}),
+        cvFileName: cleanCvName,
+        cvMimeType: cleanCvMime,
+        cvData,
+        hasCv: "true",
         ...(cleanPortfolio ? { portfolioUrl: cleanPortfolio } : {}),
       },
     });
@@ -98,11 +120,10 @@ export async function POST(req: NextRequest) {
             <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Phone / WhatsApp</td>
             <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanPhone)}</td>
           </tr>
-          ${cleanResume ? `
           <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Resume / CV</td>
-            <td style="padding: 10px 0; color: #CA7AFF; font-size: 14px;">${escapeHtml(cleanResume)}</td>
-          </tr>` : ""}
+            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Uploaded CV</td>
+            <td style="padding: 10px 0; color: #CA7AFF; font-size: 14px;">${escapeHtml(cleanCvName)} (Preview in Admin Dashboard)</td>
+          </tr>
           ${cleanPortfolio ? `
           <tr>
             <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Portfolio</td>
@@ -119,7 +140,7 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
-    const textContent = `New Job Application — ${cleanRole}\nApplicant: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone}\nResume: ${cleanResume || "N/A"}\nPortfolio: ${cleanPortfolio || "N/A"}\n\nCover Letter:\n${cleanCover}`;
+    const textContent = `New Job Application — ${cleanRole}\nApplicant: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone}\nCV File: ${cleanCvName} (Preview in Admin Dashboard)\nPortfolio: ${cleanPortfolio || "N/A"}\n\nCover Letter:\n${cleanCover}`;
 
     await sendCynlexEmail({
       subject: `[Cynlex Careers] ${cleanRole} — ${cleanName}`,
