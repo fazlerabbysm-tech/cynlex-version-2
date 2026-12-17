@@ -228,8 +228,10 @@ export default function Services({ onServiceClick }: Props) {
 
   const [maxTranslate, setMaxTranslate] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mobileIndex, setMobileIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const activeIndexRef = useRef(0);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
 
   // Measure horizontal overflow dynamically so right-to-left travel fits any screen width cleanly
   useEffect(() => {
@@ -266,21 +268,19 @@ export default function Services({ onServiceClick }: Props) {
     mass: 0.35,
   });
 
-  // On mobile touch scroll, direct 1:1 scrollYProgress stays glued to native momentum without spring lag
-  const drivenProgress = isMobile ? scrollYProgress : smoothProgress;
-
   const HOLD_START = 0.14;
   const HOLD_END = 0.92;
 
   const trackX = useTransform(
-    drivenProgress,
+    smoothProgress,
     [0, HOLD_START, HOLD_END, 1],
     [0, 0, -maxTranslate, -maxTranslate]
   );
 
-  const barProgress = useTransform(drivenProgress, [HOLD_START, HOLD_END], [0, 1]);
+  const barProgress = useTransform(smoothProgress, [HOLD_START, HOLD_END], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (isMobile) return;
     const travel = Math.max(0, Math.min(1, (latest - HOLD_START) / (HOLD_END - HOLD_START)));
     const idx = Math.min(
       services.length - 1,
@@ -291,6 +291,40 @@ export default function Services({ onServiceClick }: Props) {
       setActiveIndex(idx);
     }
   });
+
+  const scrollMobileTo = (index: number) => {
+    const container = mobileScrollRef.current;
+    if (!container) return;
+    const bounded = Math.max(0, Math.min(services.length - 1, index));
+    const card = container.children[bounded] as HTMLElement | undefined;
+    if (card) {
+      container.scrollTo({
+        left: card.offsetLeft - 20,
+        behavior: "smooth",
+      });
+    }
+    setMobileIndex(bounded);
+  };
+
+  const handleMobileScroll = () => {
+    const container = mobileScrollRef.current;
+    if (!container) return;
+    const center = container.scrollLeft + container.clientWidth / 2;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    Array.from(container.children).forEach((child, idx) => {
+      const el = child as HTMLElement;
+      const elCenter = el.offsetLeft + el.offsetWidth / 2;
+      const diff = Math.abs(center - elCenter);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = idx;
+      }
+    });
+    if (closestIdx !== mobileIndex) {
+      setMobileIndex(closestIdx);
+    }
+  };
 
   const scrollToService = (index: number) => {
     if (!runwayRef.current) return;
@@ -341,10 +375,172 @@ export default function Services({ onServiceClick }: Props) {
         </div>
       </div>
 
-      {/* ============ STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
+      {/* ============ MOBILE: NATIVE 60FPS SWIPE CAROUSEL (NO STICKY LAG) ============ */}
+      <div className="md:hidden pb-14">
+        {/* Mobile Tab Switcher */}
+        <div className="px-5 mb-4">
+          <div className="grid grid-cols-4 rounded-2xl border border-[#CA7AFF]/20 bg-[#080213] overflow-hidden divide-x divide-[#CA7AFF]/15">
+            {services.map((s, idx) => {
+              const isActive = idx === mobileIndex;
+              return (
+                <button
+                  key={s.slug}
+                  type="button"
+                  onClick={() => scrollMobileTo(idx)}
+                  aria-pressed={isActive}
+                  className={`py-3 px-1 text-center font-mono text-[10px] font-bold tracking-[0.06em] uppercase transition-colors ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#CA7AFF] text-[#FFFCFF]"
+                      : "text-white/65"
+                  }`}
+                >
+                  {s.mobileTabLabel}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Native Smooth Horizontal Scroll Track */}
+        <div
+          ref={mobileScrollRef}
+          onScroll={handleMobileScroll}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
+          {services.map((s) => (
+            <article
+              key={s.slug}
+              style={s.cardBg ? { background: s.cardBg } : undefined}
+              className="relative w-[84vw] max-w-[360px] h-[430px] shrink-0 snap-center rounded-2xl border border-[#CA7AFF]/25 bg-[#070212] overflow-hidden"
+            >
+              {s.imageFit === "contain" ? (
+                <div className="relative z-10 h-full w-full flex items-center justify-center pt-14 pb-32 px-5">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    loading="eager"
+                    className="max-h-full max-w-full w-full object-contain"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="eager"
+                  className="relative z-10 h-full w-full object-cover object-center"
+                />
+              )}
+
+              {/* Lightweight bottom gradient overlay */}
+              <div
+                className="pointer-events-none absolute inset-0 z-10"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(13,4,34,0.35) 0%, rgba(13,4,34,0.12) 38%, rgba(7,2,18,0.92) 80%, rgba(4,1,10,0.98) 100%)",
+                }}
+              />
+
+              {/* Top Badge Row */}
+              <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#06010F]/90 border border-[#CA7AFF]/35">
+                  <MiniBrandIcon visualType={s.visualType} idPrefix={`mob-${s.slug}`} />
+                  <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#FFE3FF]">
+                    {s.no} / 04
+                  </span>
+                </div>
+                <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase px-2.5 py-1 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/30 text-[#FFE3FF]/90">
+                  {s.badge}
+                </span>
+              </div>
+
+              {/* Bottom Content */}
+              <div className="absolute inset-x-0 bottom-0 z-20 p-5">
+                <h3 className="font-display font-bold uppercase tracking-[-0.02em] leading-[1.04] text-2xl text-[#FFFCFF]">
+                  {s.title}
+                </h3>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {s.pills.slice(0, 2).map((pill) => (
+                      <span
+                        key={pill}
+                        className="px-2.5 py-1 rounded-full bg-[#14072A]/90 border border-white/15 font-mono text-[9.5px] tracking-[0.1em] uppercase text-white/90"
+                      >
+                        {pill}
+                      </span>
+                    ))}
+                  </div>
+                  {onServiceClick ? (
+                    <button
+                      type="button"
+                      onClick={() => onServiceClick(s.slug)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold violet-btn-primary"
+                    >
+                      <span>Explore</span>
+                      <ArrowUpRight size={14} />
+                    </button>
+                  ) : (
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold violet-btn-primary"
+                    >
+                      <span>Explore</span>
+                      <ArrowUpRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Mobile Bottom Controls */}
+        <div className="px-5 mt-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollMobileTo(mobileIndex - 1)}
+              disabled={mobileIndex === 0}
+              aria-label="Previous service"
+              className="h-9 w-9 rounded-full border border-[#CA7AFF]/30 bg-[#120424]/80 flex items-center justify-center text-white/85 disabled:opacity-35"
+            >
+              <ArrowLeft size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollMobileTo(mobileIndex + 1)}
+              disabled={mobileIndex === services.length - 1}
+              aria-label="Next service"
+              className="h-9 w-9 rounded-full border border-[#CA7AFF]/30 bg-[#120424]/80 flex items-center justify-center text-white/85 disabled:opacity-35"
+            >
+              <ArrowRight size={15} />
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            {services.map((s, idx) => (
+              <button
+                key={s.slug}
+                type="button"
+                onClick={() => scrollMobileTo(idx)}
+                aria-label={`Go to ${s.title}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === mobileIndex ? "w-6 bg-[#CA7AFF]" : "w-1.5 bg-white/25"
+                }`}
+              />
+            ))}
+          </div>
+
+          <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#FFE3FF] font-semibold tabular-nums">
+            {services[mobileIndex].no} / 0{services.length}
+          </span>
+        </div>
+      </div>
+
+      {/* ============ DESKTOP: STICKY SCROLL-DRIVEN RIGHT-TO-LEFT SHOWCASE ============ */}
       <div
         ref={runwayRef}
-        className="relative h-[220vh] sm:h-[290vh] lg:h-[350vh] pb-6 sm:pb-8"
+        className="hidden md:block relative h-[290vh] lg:h-[350vh] pb-8"
       >
         <div className="sticky top-[92px] sm:top-[104px] md:top-[110px] h-[calc(100svh-108px)] sm:h-[calc(100svh-124px)] md:h-[calc(100svh-132px)] flex flex-col overflow-hidden">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 md:px-10 flex-1 min-h-0 flex flex-col">
