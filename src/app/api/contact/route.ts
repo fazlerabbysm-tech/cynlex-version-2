@@ -30,28 +30,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-    if (turnstileSecret && turnstileToken) {
-      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          secret: turnstileSecret,
-          response: turnstileToken,
-        }),
-      });
-      const verifyData = await verifyRes.json();
-      if (!verifyData.success) {
-        return NextResponse.json(
-          { success: false, error: "Security check failed. Please try again." },
-          { status: 400 }
-        );
-      }
-    }
+    // Turnstile temporarily disabled for testing
+    void turnstileToken;
 
-    if (!name?.trim() || !email?.trim() || !details?.trim()) {
+    if (!name?.trim() || !email?.trim() || !phone?.trim() || !details?.trim()) {
       return NextResponse.json(
-        { success: false, error: "Please fill in all required fields." },
+        { success: false, error: "Please fill in all required fields including phone number." },
         { status: 400 }
       );
     }

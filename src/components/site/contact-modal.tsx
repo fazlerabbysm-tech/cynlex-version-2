@@ -31,12 +31,8 @@ export default function ContactModal({
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
-
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
-
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [turnstileLoaded, setTurnstileLoaded] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -45,45 +41,11 @@ export default function ContactModal({
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMathQ({ a, b, answer: "" });
       setMathVerified(false);
-
-      if (!document.getElementById("cf-turnstile-script")) {
-        const script = document.createElement("script");
-        script.id = "cf-turnstile-script";
-        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-        script.async = true;
-        script.defer = true;
-        script.onload = () => setTurnstileLoaded(true);
-        document.head.appendChild(script);
-      } else {
-        setTurnstileLoaded(true);
-      }
     } else {
       setStatus("idle");
       setErrorMsg("");
     }
   }, [open]);
-
-  useEffect(() => {
-    if (open && turnstileLoaded && typeof window !== "undefined") {
-      // @ts-ignore
-      if (window.turnstile) {
-        setTimeout(() => {
-          const container = document.getElementById("cf-turnstile-container");
-          if (container) {
-            container.innerHTML = "";
-            // @ts-ignore
-            window.turnstile.render(container, {
-              sitekey: "0x4AAAAAAGA9ybOPDfkQVn6e",
-              callback: (token: string) => setTurnstileToken(token),
-              "expired-callback": () => setTurnstileToken(null),
-              "error-callback": () => setTurnstileToken(null),
-              theme: "dark",
-            });
-          }
-        }, 300);
-      }
-    }
-  }, [open, turnstileLoaded]);
 
   const checkMath = (val: string) => {
     const num = parseInt(val, 10);
@@ -94,10 +56,10 @@ export default function ContactModal({
   const canSubmit =
     form.name.trim() &&
     form.email.trim() &&
+    form.phone.trim() &&
     form.service &&
     form.details.trim() &&
-    mathVerified &&
-    turnstileToken;
+    mathVerified;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,10 +76,8 @@ export default function ContactModal({
           ...form,
           type: "contact",
           source: "contact-modal",
-          phone: form.phone || "Not provided",
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
-          turnstileToken,
         }),
       });
 
@@ -235,10 +195,11 @@ export default function ContactModal({
 
                 <div>
                   <label className={labelClass}>
-                    Phone Number <span className="text-white/30 normal-case">(optional)</span>
+                    Phone / WhatsApp Number *
                   </label>
                   <input
                     type="tel"
+                    required
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     className={inputClass}
@@ -280,7 +241,7 @@ export default function ContactModal({
                   />
                 </div>
 
-                {/* Math + Turnstile */}
+                {/* Quick Verification */}
                 <div className="flex items-center gap-3 pt-1">
                   <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-3 py-2">
                     <span className="text-white text-xs font-mono">
@@ -295,7 +256,9 @@ export default function ContactModal({
                     />
                     {mathVerified && <ShieldCheck size={14} className="text-[#CA7AFF]" />}
                   </div>
-                  <div id="cf-turnstile-container" className="flex-1 min-h-[44px]" />
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/45">
+                    Quick verification
+                  </span>
                 </div>
 
                 {status === "error" && <p className="text-xs text-rose-400">{errorMsg}</p>}

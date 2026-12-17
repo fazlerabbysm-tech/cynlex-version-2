@@ -622,6 +622,23 @@ export default function SecretAdminDashboardPage() {
                           <p className="mt-3 text-sm text-white/65 line-clamp-2 whitespace-pre-wrap">
                             {item.details}
                           </p>
+
+                          <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-mono text-white/45">
+                              Source: {item.source}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelected(item);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-[#CA7AFF]/15 text-[#FFE3FF] border border-[#CA7AFF]/35 hover:bg-[#CA7AFF]/30 cursor-pointer"
+                            >
+                              <Eye size={12} />
+                              View Full Info
+                            </button>
+                          </div>
                         </div>
                       );
                     })
@@ -629,7 +646,8 @@ export default function SecretAdminDashboardPage() {
                 </div>
 
                 {selected && (
-                  <div className="lg:col-span-5 rounded-3xl p-6 violet-glass-card sticky top-24">
+                  <div className="fixed inset-0 z-40 bg-black/80 p-4 flex items-center justify-center lg:block lg:static lg:inset-auto lg:z-auto lg:bg-transparent lg:p-0 lg:col-span-5">
+                    <div className="w-full max-w-lg lg:max-w-none max-h-[90vh] lg:max-h-none overflow-y-auto rounded-3xl p-6 violet-glass-card lg:sticky lg:top-24 bg-[#080214]">
                     <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
                       <div>
                         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
@@ -746,6 +764,7 @@ export default function SecretAdminDashboardPage() {
                         <Trash2 size={13} />
                         Delete
                       </button>
+                    </div>
                     </div>
                   </div>
                 )}

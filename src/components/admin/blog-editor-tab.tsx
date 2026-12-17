@@ -352,14 +352,14 @@ export default function BlogEditorTab() {
             <Loader2 className="h-7 w-7 animate-spin text-[#CA7AFF] mx-auto" />
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="space-y-2.5">
             {posts.map((post) => (
               <div
                 key={post.slug}
-                className="rounded-2xl p-5 bg-[#0D031E]/80 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50 transition-all flex flex-col justify-between gap-4"
+                className="rounded-2xl px-5 py-4 bg-[#0D031E]/80 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#CA7AFF]/15 text-[#CA7AFF] border border-[#CA7AFF]/30">
                       {post.category}
                     </span>
@@ -377,18 +377,20 @@ export default function BlogEditorTab() {
                         Dynamic
                       </span>
                     )}
+                    <span className="text-[11px] font-mono text-white/40">
+                      {post.publishedAt} &middot; {post.readTime}
+                    </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-lg text-white line-clamp-2">
+                  <h3 className="font-display font-bold text-lg text-white truncate">
                     {post.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-white/60 line-clamp-2">{post.excerpt}</p>
-                  <p className="text-[11px] text-white/40 font-mono mt-2 truncate">
+                  <p className="text-xs text-white/45 font-mono mt-0.5 truncate">
                     /blog/{post.slug}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => startEdit(post)}
@@ -409,7 +411,7 @@ export default function BlogEditorTab() {
                     <button
                       type="button"
                       onClick={() => handleDelete(post.slug)}
-                      className="ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 cursor-pointer"
                       aria-label="Delete post"
                     >
                       <Trash2 size={12} />
