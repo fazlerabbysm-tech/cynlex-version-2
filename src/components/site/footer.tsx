@@ -197,16 +197,16 @@ export default function Footer({ className = "" }: { className?: string }) {
         <div className="border-t border-[#CA7AFF]/20">
           <div className="mx-auto max-w-[1440px] px-3 sm:px-6 md:px-10 py-4 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-xs font-mono tracking-[0.06em] sm:tracking-[0.14em] uppercase text-white/50 text-center md:text-left">
             <span className="whitespace-nowrap">© 2026 Cynlex Digital — Dhaka, Bangladesh</span>
-            <div className="hidden md:flex flex-wrap gap-5 sm:gap-6">
-              <a href="#" className="hover:text-[#CA7AFF] transition-colors">
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
+              <Link href="/privacy" className="hover:text-[#CA7AFF] transition-colors">
                 Privacy
-              </a>
-              <a href="#" className="hover:text-[#CA7AFF] transition-colors">
+              </Link>
+              <Link href="/imprint" className="hover:text-[#CA7AFF] transition-colors">
                 Imprint
-              </a>
-              <a href="#" className="hover:text-[#CA7AFF] transition-colors">
+              </Link>
+              <Link href="/cookies" className="hover:text-[#CA7AFF] transition-colors">
                 Cookies
-              </a>
+              </Link>
             </div>
             <span className="hidden md:inline">Driving Growth, Engineered</span>
           </div>
