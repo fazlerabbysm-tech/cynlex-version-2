@@ -1,18 +1,18 @@
-"use client";
-
+import dynamic from "next/dynamic";
 import Navbar from "@/components/site/navbar";
 import Hero from "@/components/site/hero";
 import BrandMarquee from "@/components/site/marquee";
-import StatsValues from "@/components/site/stats-values";
-import Services from "@/components/site/services";
-import PackagesSection from "@/components/site/packages-section";
-import WorkShowcase from "@/components/site/work-showcase";
-import Testimonials from "@/components/site/testimonials";
-import FinalCTA from "@/components/site/final-cta";
-import FAQ from "@/components/site/faq";
 import Footer from "@/components/site/footer";
-import CursorGlow from "@/components/site/cursor-glow";
-import WaterEffect from "@/components/site/water-effect";
+
+const StatsValues = dynamic(() => import("@/components/site/stats-values"));
+const Services = dynamic(() => import("@/components/site/services"));
+const PackagesSection = dynamic(() => import("@/components/site/packages-section"));
+const WorkShowcase = dynamic(() => import("@/components/site/work-showcase"));
+const Testimonials = dynamic(() => import("@/components/site/testimonials"));
+const FinalCTA = dynamic(() => import("@/components/site/final-cta"));
+const FAQ = dynamic(() => import("@/components/site/faq"));
+const CursorGlow = dynamic(() => import("@/components/site/cursor-glow"));
+const WaterEffect = dynamic(() => import("@/components/site/water-effect"));
 
 export default function Home() {
   return (

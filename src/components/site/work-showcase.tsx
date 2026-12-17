@@ -250,7 +250,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
                         <BentoWorkCard key={`c1-a-${i}`} card={card} onClick={onWorkClick} />
                       ))}
                     </div>
-                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true" inert>
                       {col1.map((card, i) => (
                         <BentoWorkCard key={`c1-b-${i}`} card={card} onClick={onWorkClick} />
                       ))}
@@ -266,7 +266,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
                         <BentoWorkCard key={`c2-a-${i}`} card={card} onClick={onWorkClick} />
                       ))}
                     </div>
-                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true" inert>
                       {col2.map((card, i) => (
                         <BentoWorkCard key={`c2-b-${i}`} card={card} onClick={onWorkClick} />
                       ))}
@@ -285,7 +285,7 @@ export default function WorkShowcase({ onWorkClick }: Props) {
                         <BentoWorkCard key={`c3-a-${i}`} card={card} onClick={onWorkClick} />
                       ))}
                     </div>
-                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true">
+                    <div className="flex flex-col gap-4 pb-4" aria-hidden="true" inert>
                       {col3.map((card, i) => (
                         <BentoWorkCard key={`c3-b-${i}`} card={card} onClick={onWorkClick} />
                       ))}

@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Sparkles } from "lucide-react";
-import TechSphere from "@/components/site/tech-sphere";
+
+const TechSphere = dynamic(() => import("@/components/site/tech-sphere"), {
+  ssr: false,
+});
 
 export default function Hero() {
   const openContact = () =>
@@ -12,7 +15,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#04010A] text-white flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20"
+      className="relative min-h-[92svh] md:min-h-[100svh] w-full overflow-hidden bg-[#04010A] text-white flex items-center pt-28 sm:pt-32 pb-14 sm:pb-20"
     >
       {/* Atmospheric Obsidian + Luminous Violet Corner Blooms */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -41,46 +44,26 @@ export default function Hero() {
       {/* Main Balanced Split Container */}
       <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* LEFT COLUMN: Clean Headline + Pitch + Dual CTAs */}
+          {/* LEFT COLUMN: Immediate SSR-painted Headline + Pitch + Dual CTAs (zero opacity-0 LCP delay) */}
           <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/80 border border-[#CA7AFF]/35 backdrop-blur-md text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6 shadow-[0_0_24px_rgba(168,85,247,0.2)]"
-            >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/35 md:backdrop-blur-md text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6 shadow-[0_0_24px_rgba(168,85,247,0.2)]">
               <Sparkles size={14} className="text-[#CA7AFF]" />
               <span>Every platform, one growth engine</span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.8rem] xl:text-[4.4rem] text-[#FFFCFF]"
-            >
+            <h1 className="font-display font-bold tracking-[-0.035em] leading-[1.02] text-[10vw] sm:text-[7vw] md:text-[5.2vw] lg:text-[3.8rem] xl:text-[4.4rem] text-[#FFFCFF]">
               Scale across every platform,{" "}
               <span className="violet-text-gradient">not just one.</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg"
-            >
+            <p className="mt-6 text-base sm:text-lg md:text-xl text-white/75 leading-relaxed max-w-lg">
               Website Development, Meta Ads, Google Ads, SEO, WordPress, Shopify, and AI Search —
               Cynlex Digital connects every digital touchpoint to turn traffic into measurable
               revenue.
-            </motion.p>
+            </p>
 
             {/* Primary + Secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={openContact}
@@ -96,7 +79,7 @@ export default function Hero() {
 
               <Link
                 href="/packages"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#140529]/75 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 backdrop-blur-md"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-[#CA7AFF]/35 bg-[#140529]/85 text-white hover:border-[#DB84F9] hover:bg-[#A855F7]/20 transition-all duration-300 md:backdrop-blur-md"
               >
                 <span>Explore Packages</span>
                 <ArrowRight
@@ -104,29 +87,20 @@ export default function Hero() {
                   className="text-[#CA7AFF] transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
-            </motion.div>
+            </div>
           </div>
 
           {/* RIGHT COLUMN: Larger Interactive 3D Spinning Icon Globe (Desktop only) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:flex lg:col-span-7 xl:col-span-7 items-center justify-end"
-          >
+          <div className="hidden lg:flex lg:col-span-7 xl:col-span-7 items-center justify-end">
             <TechSphere />
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Subtle Scroll Hint */}
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-1.5 text-white/45">
         <span className="text-[10px] font-mono tracking-[0.28em] uppercase">Scroll</span>
-        <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="h-5 w-px bg-gradient-to-b from-[#CA7AFF] to-transparent"
-        />
+        <span className="h-5 w-px bg-gradient-to-b from-[#CA7AFF] to-transparent animate-pulse" />
       </div>
     </section>
   );

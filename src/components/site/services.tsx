@@ -419,7 +419,8 @@ export default function Services({ onServiceClick }: Props) {
                   <img
                     src={s.image}
                     alt={s.title}
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                     className="max-h-full max-w-full w-full object-contain"
                   />
                 </div>
@@ -427,7 +428,8 @@ export default function Services({ onServiceClick }: Props) {
                 <img
                   src={s.image}
                   alt={s.title}
-                  loading="eager"
+                  loading="lazy"
+                    decoding="async"
                   className="relative z-10 h-full w-full object-cover object-center"
                 />
               )}
@@ -625,7 +627,8 @@ export default function Services({ onServiceClick }: Props) {
                             <img
                               src={s.image}
                               alt={s.title}
-                              loading="eager"
+                              loading="lazy"
+                            decoding="async"
                               style={
                                 s.featherMask
                                   ? {
@@ -647,7 +650,8 @@ export default function Services({ onServiceClick }: Props) {
                           <img
                             src={s.image}
                             alt={s.title}
-                            loading="eager"
+                            loading="lazy"
+                            decoding="async"
                             className={`relative z-10 h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
                               isActive
                                 ? "scale-[1.02]"
