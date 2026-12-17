@@ -52,7 +52,7 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     id: "fazle",
-    name: "Fazle Rabby",
+    name: "MD. Fazle Rabby",
     role: "Founder",
     photo: "/images/team-fazle.png",
   },
@@ -307,7 +307,7 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-5 text-base md:text-lg text-white/72 leading-relaxed">
                 <p>
-                  Cynlex was founded in 2025 by Fazle Rabby, evolving from freelance work that began
+                  Cynlex was founded in 2025 by MD. Fazle Rabby, evolving from freelance work that began
                   in 2021 on platforms like Fiverr and Upwork. From 2022 to 2024, the founder built
                   deep expertise in the local Bangladeshi business niche.
                 </p>
@@ -328,7 +328,7 @@ export default function AboutPage() {
                 </blockquote>
                 <div className="mt-5 pt-4 border-t border-[#CA7AFF]/20">
                   <span className="text-xs font-mono tracking-[0.2em] uppercase text-[#CA7AFF]">
-                    — Fazle Rabby, Founder
+                    — MD. Fazle Rabby, Founder
                   </span>
                 </div>
               </div>

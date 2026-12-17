@@ -69,7 +69,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "Project Lead", name: "MD. Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
     ],
     caseStudySlug: "bd71-pet-shop",
@@ -106,7 +106,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "Project Lead", name: "MD. Fazle Rabby" },
       { role: "WordPress Developer", name: "Najmul Hossain" },
     ],
     caseStudySlug: "bd71shop",
@@ -143,7 +143,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "Project Lead", name: "MD. Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
     ],
     results: [{ label: "Scope", value: "Web Development" }],
@@ -177,7 +177,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "Project Lead", name: "MD. Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
     ],
     results: [{ label: "Scope", value: "Web Development" }],
@@ -211,7 +211,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Strategy & Ads", name: "Fazle Rabby" },
+      { role: "Strategy & Ads", name: "MD. Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
     ],
     results: [{ label: "Scope", value: "Web + Meta Ads" }],
@@ -245,7 +245,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Ads Strategist", name: "MD. Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     results: [{ label: "Scope", value: "Meta Ads" }],
@@ -279,7 +279,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Ads Strategist", name: "MD. Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     results: [{ label: "Scope", value: "Meta Ads" }],
@@ -313,7 +313,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Ads Strategist", name: "MD. Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     caseStudySlug: "zyro-fashion",
@@ -347,7 +347,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Content Strategist", name: "Fazle Rabby" },
+      { role: "Content Strategist", name: "MD. Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     caseStudySlug: "kiddo-need",
@@ -381,7 +381,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Ads Strategist", name: "Fazle Rabby" },
+      { role: "Ads Strategist", name: "MD. Fazle Rabby" },
       { role: "Account Manager", name: "MD. PARVEZ MOSHAROF" },
     ],
     results: [{ label: "Scope", value: "Meta Ads" }],
@@ -415,7 +415,7 @@ export const portfolioDetails: PortfolioDetail[] = [
     ],
     credits: [
       { role: "Project Lead", name: "Najmul Hossain" },
-      { role: "Marketing Lead", name: "Fazle Rabby" },
+      { role: "Marketing Lead", name: "MD. Fazle Rabby" },
     ],
     results: [{ label: "Scope", value: "Web + Marketing" }],
     ctaTitle: "Want dedicated web and marketing support?",
@@ -447,7 +447,7 @@ export const portfolioDetails: PortfolioDetail[] = [
       },
     ],
     credits: [
-      { role: "Project Lead", name: "Fazle Rabby" },
+      { role: "Project Lead", name: "MD. Fazle Rabby" },
       { role: "Lead Developer", name: "Najmul Hossain" },
     ],
     results: [{ label: "Scope", value: "Web + SEO" }],
