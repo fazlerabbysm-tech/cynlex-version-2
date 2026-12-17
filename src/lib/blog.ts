@@ -1,0 +1,248 @@
+import { promises as fs } from "fs";
+import path from "path";
+import { db } from "@/lib/db";
+import { blogPosts as staticPosts, type BlogPost, type BlogSection } from "@/data/blog";
+
+export interface DynamicBlogPost extends BlogPost {
+  published?: boolean;
+  isDynamic?: boolean;
+  updatedAt?: string;
+}
+
+export interface UpsertBlogPostInput {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  publishedAt?: string;
+  readTime?: string;
+  coverImage?: string;
+  authorName?: string;
+  authorInitials?: string;
+  keyTakeaways: string[];
+  sections: BlogSection[];
+  quoteText?: string;
+  quoteAttribution?: string;
+  published?: boolean;
+}
+
+const FALLBACK_BLOG_FILE = path.join(
+  process.env.VERCEL ? "/tmp" : path.join(process.cwd(), ".next"),
+  "cynlex-blog-posts.json"
+);
+
+function parseJson<T>(raw: string | null | undefined, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function mapPrismaPost(row: {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string;
+  publishedAt: string;
+  readTime: string;
+  coverImage: string;
+  authorName: string;
+  authorInitials: string;
+  keyTakeaways: string;
+  sections: string;
+  quoteText: string;
+  quoteAttribution: string;
+  published: boolean;
+  updatedAt: Date;
+}): DynamicBlogPost {
+  return {
+    slug: row.slug,
+    title: row.title,
+    excerpt: row.excerpt,
+    category: row.category as BlogPost["category"],
+    tags: parseJson<string[]>(row.tags, []),
+    publishedAt: row.publishedAt,
+    readTime: row.readTime,
+    coverImage: row.coverImage || "/images/service-web-dev.jpg",
+    author: {
+      name: row.authorName || "Cynlex Digital",
+      initials: row.authorInitials || "CD",
+    },
+    keyTakeaways: parseJson<string[]>(row.keyTakeaways, []),
+    sections: parseJson<BlogSection[]>(row.sections, []),
+    ...(row.quoteText
+      ? {
+          quote: {
+            text: row.quoteText,
+            attribution: row.quoteAttribution || "Cynlex Digital",
+          },
+        }
+      : {}),
+    published: row.published,
+    isDynamic: true,
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+async function readFallbackPosts(): Promise<DynamicBlogPost[]> {
+  try {
+    const content = await fs.readFile(FALLBACK_BLOG_FILE, "utf-8");
+    const parsed = JSON.parse(content);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeFallbackPosts(posts: DynamicBlogPost[]): Promise<void> {
+  try {
+    await fs.mkdir(path.dirname(FALLBACK_BLOG_FILE), { recursive: true });
+    await fs.writeFile(FALLBACK_BLOG_FILE, JSON.stringify(posts, null, 2), "utf-8");
+  } catch (err) {
+    console.error("[Blog Fallback] Write failed:", err);
+  }
+}
+
+async function readDynamicPosts(): Promise<DynamicBlogPost[]> {
+  try {
+    const rows = await db.blogPost.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    const fallback = await readFallbackPosts();
+    const mapped = rows.map(mapPrismaPost);
+    if (fallback.length === 0) return mapped;
+    const seen = new Set(mapped.map((p) => p.slug));
+    return [...mapped, ...fallback.filter((p) => !seen.has(p.slug))];
+  } catch {
+    return readFallbackPosts();
+  }
+}
+
+export async function getAllBlogPosts(options?: {
+  includeUnpublished?: boolean;
+}): Promise<DynamicBlogPost[]> {
+  const dynamicPosts = await readDynamicPosts();
+  const dynamicMap = new Map(dynamicPosts.map((p) => [p.slug, p]));
+
+  const seeded = staticPosts
+    .filter((p) => !dynamicMap.has(p.slug))
+    .map((p) => ({ ...p, published: true, isDynamic: false }));
+
+  const combined = [...dynamicPosts, ...seeded];
+  if (options?.includeUnpublished) {
+    return combined;
+  }
+  return combined.filter((p) => p.published !== false);
+}
+
+export async function getDynamicBlogPostBySlug(
+  slug: string
+): Promise<DynamicBlogPost | undefined> {
+  const all = await getAllBlogPosts({ includeUnpublished: false });
+  return all.find((p) => p.slug === slug);
+}
+
+export async function upsertBlogPost(
+  input: UpsertBlogPostInput
+): Promise<DynamicBlogPost> {
+  const cleanSlug = input.slug
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  const publishedAt =
+    input.publishedAt?.trim() ||
+    new Date().toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+
+  const payload = {
+    slug: cleanSlug,
+    title: input.title.trim(),
+    excerpt: input.excerpt.trim(),
+    category: input.category.trim() || "Web Development",
+    tags: JSON.stringify(input.tags),
+    publishedAt,
+    readTime: input.readTime?.trim() || "5 min read",
+    coverImage: input.coverImage?.trim() || "/images/service-web-dev.jpg",
+    authorName: input.authorName?.trim() || "Cynlex Digital",
+    authorInitials: input.authorInitials?.trim() || "CD",
+    keyTakeaways: JSON.stringify(input.keyTakeaways),
+    sections: JSON.stringify(input.sections),
+    quoteText: input.quoteText?.trim() || "",
+    quoteAttribution: input.quoteAttribution?.trim() || "",
+    published: input.published ?? true,
+  };
+
+  try {
+    const saved = await db.blogPost.upsert({
+      where: { slug: cleanSlug },
+      create: payload,
+      update: payload,
+    });
+    return mapPrismaPost(saved);
+  } catch (err) {
+    console.warn("[Blog] Prisma upsert failed, using fallback store:", err);
+    const dynamicPost: DynamicBlogPost = {
+      slug: cleanSlug,
+      title: payload.title,
+      excerpt: payload.excerpt,
+      category: payload.category as BlogPost["category"],
+      tags: input.tags,
+      publishedAt,
+      readTime: payload.readTime,
+      coverImage: payload.coverImage,
+      author: {
+        name: payload.authorName,
+        initials: payload.authorInitials,
+      },
+      keyTakeaways: input.keyTakeaways,
+      sections: input.sections,
+      ...(payload.quoteText
+        ? {
+            quote: {
+              text: payload.quoteText,
+              attribution: payload.quoteAttribution || "Cynlex Digital",
+            },
+          }
+        : {}),
+      published: payload.published,
+      isDynamic: true,
+      updatedAt: new Date().toISOString(),
+    };
+
+    const existing = await readFallbackPosts();
+    const idx = existing.findIndex((p) => p.slug === cleanSlug);
+    if (idx >= 0) {
+      existing[idx] = dynamicPost;
+    } else {
+      existing.unshift(dynamicPost);
+    }
+    await writeFallbackPosts(existing);
+    return dynamicPost;
+  }
+}
+
+export async function deleteDynamicBlogPost(slug: string): Promise<boolean> {
+  let deleted = false;
+  try {
+    await db.blogPost.delete({ where: { slug } });
+    deleted = true;
+  } catch {
+    // ignore if not in Prisma
+  }
+  const existing = await readFallbackPosts();
+  const next = existing.filter((p) => p.slug !== slug);
+  if (next.length !== existing.length) {
+    await writeFallbackPosts(next);
+    deleted = true;
+  }
+  return deleted;
+}

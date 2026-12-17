@@ -19,9 +19,10 @@ import { blogPosts, type BlogPost } from "@/data/blog";
 
 interface Props {
   post: BlogPost;
+  allPosts?: BlogPost[];
 }
 
-export default function BlogDetailPage({ post }: Props) {
+export default function BlogDetailPage({ post, allPosts }: Props) {
   const [copied, setCopied] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -31,10 +32,11 @@ export default function BlogDetailPage({ post }: Props) {
     restDelta: 0.001,
   });
 
-  const currentIndex = blogPosts.findIndex((p) => p.slug === post.slug);
-  const prevPost = blogPosts[(currentIndex - 1 + blogPosts.length) % blogPosts.length];
-  const nextPost = blogPosts[(currentIndex + 1) % blogPosts.length];
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  const pool = allPosts && allPosts.length > 0 ? allPosts : blogPosts;
+  const currentIndex = Math.max(0, pool.findIndex((p) => p.slug === post.slug));
+  const prevPost = pool[(currentIndex - 1 + pool.length) % pool.length];
+  const nextPost = pool[(currentIndex + 1) % pool.length];
+  const relatedPosts = pool.filter((p) => p.slug !== post.slug);
 
   const handleCopyLink = async () => {
     try {

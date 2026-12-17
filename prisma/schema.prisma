@@ -45,3 +45,24 @@ model Submission {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model BlogPost {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  excerpt          String
+  category         String
+  tags             String   @default("[]")
+  publishedAt      String
+  readTime         String   @default("5 min read")
+  coverImage       String   @default("/images/service-web-dev.jpg")
+  authorName       String   @default("Cynlex Digital")
+  authorInitials   String   @default("CD")
+  keyTakeaways     String   @default("[]")
+  sections         String   @default("[]")
+  quoteText        String   @default("")
+  quoteAttribution String   @default("")
+  published        Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

@@ -1,13 +1,9 @@
 import { notFound } from "next/navigation";
 import PageShell from "@/components/site/page-shell";
 import BlogDetailPage from "@/components/site/blog-detail-page";
-import { blogPosts, getBlogPostBySlug } from "@/data/blog";
+import { getAllBlogPosts, getDynamicBlogPostBySlug } from "@/lib/blog";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -15,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getDynamicBlogPostBySlug(slug);
   if (!post) return { title: "Article Not Found — Cynlex Digital" };
 
   return {
@@ -30,7 +26,10 @@ export default async function SingleBlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const [post, allPosts] = await Promise.all([
+    getDynamicBlogPostBySlug(slug),
+    getAllBlogPosts({ includeUnpublished: false }),
+  ]);
 
   if (!post) {
     notFound();
@@ -38,7 +37,7 @@ export default async function SingleBlogPostPage({
 
   return (
     <PageShell>
-      <BlogDetailPage post={post} />
+      <BlogDetailPage post={post} allPosts={allPosts} />
     </PageShell>
   );
 }

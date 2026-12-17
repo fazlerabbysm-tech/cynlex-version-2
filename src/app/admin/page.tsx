@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  FileText,
   Inbox,
   Loader2,
   Lock,
@@ -21,6 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import BlogEditorTab from "@/components/admin/blog-editor-tab";
 import type {
   SubmissionRecord,
   SubmissionStatus,
@@ -72,6 +74,7 @@ export default function AdminDashboardPage() {
   const [loggingIn, setLoggingIn] = useState(false);
 
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
+  const [activeTab, setActiveTab] = useState<"leads" | "blog">("leads");
   const [loading, setLoading] = useState(false);
   const [typeFilter, setTypeFilter] = useState<"all" | SubmissionType>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | SubmissionStatus>("all");
@@ -289,19 +292,44 @@ export default function AdminDashboardPage() {
               Cynlex<span className="text-[#CA7AFF]">.</span>
             </Link>
             <span className="text-white/25">/</span>
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-[#CA7AFF]">
-              Leads &amp; Submissions
-            </span>
+            <div className="flex items-center gap-1 bg-[#0D031E] border border-[#CA7AFF]/20 rounded-full p-1">
+              <button
+                type="button"
+                onClick={() => setActiveTab("leads")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                  activeTab === "leads"
+                    ? "bg-[#CA7AFF] text-[#04010A] font-semibold"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                <Inbox size={12} />
+                Leads
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("blog")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                  activeTab === "blog"
+                    ? "bg-[#CA7AFF] text-[#04010A] font-semibold"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                <FileText size={12} />
+                Blog Editor
+              </button>
+            </div>
           </div>
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={fetchSubmissions}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/30 text-white/80 hover:text-white hover:border-[#CA7AFF] transition-colors cursor-pointer"
-            >
-              <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
-              Refresh
-            </button>
+            {activeTab === "leads" && (
+              <button
+                type="button"
+                onClick={fetchSubmissions}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/30 text-white/80 hover:text-white hover:border-[#CA7AFF] transition-colors cursor-pointer"
+              >
+                <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
+                Refresh
+              </button>
+            )}
             <button
               type="button"
               onClick={handleLogout}
@@ -315,6 +343,10 @@ export default function AdminDashboardPage() {
       </header>
 
       <main className="mx-auto max-w-[1360px] px-5 sm:px-8 py-8 space-y-6">
+        {activeTab === "blog" ? (
+          <BlogEditorTab />
+        ) : (
+          <>
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
@@ -553,6 +585,8 @@ export default function AdminDashboardPage() {
             </div>
           )}
         </div>
+          </>
+        )}
       </main>
     </div>
   );
