@@ -19,6 +19,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import TurnstileWidget from "@/components/site/turnstile-widget";
 
 const serviceOptions = [
   "Launch Starter (৳25K)",
@@ -83,6 +84,8 @@ export default function ContactPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [dhakaTime, setDhakaTime] = useState("");
@@ -162,7 +165,8 @@ export default function ContactPage() {
     form.phone.trim() &&
     selectedServices.length > 0 &&
     form.details.trim() &&
-    mathVerified;
+    mathVerified &&
+    Boolean(turnstileToken);
 
   // Dynamic WhatsApp link prefilled with visitor's interactive selections
   const whatsappUrl = useMemo(() => {
@@ -208,6 +212,7 @@ export default function ContactPage() {
           details: compiledDetails,
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          turnstileToken,
         }),
       });
       const data = await res.json();
@@ -218,6 +223,8 @@ export default function ContactPage() {
         const b = Math.floor(Math.random() * 9) + 1;
         setMathQ({ a, b, answer: "" });
         setMathVerified(false);
+        setTurnstileToken(null);
+        setTurnstileReset((n) => n + 1);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");
@@ -640,6 +647,11 @@ export default function ContactPage() {
                       className={inputClass + " resize-none"}
                       placeholder="What are your main targets for the next 3–6 months? (more sales, new website, fixing low traffic, etc.)"
                     />
+                  </div>
+
+                  {/* Cloudflare Turnstile */}
+                  <div>
+                    <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                   </div>
 
                   {/* Math verification + Submit */}

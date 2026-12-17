@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import TurnstileWidget from "@/components/site/turnstile-widget";
 
 const jobs = [
   {
@@ -84,6 +85,8 @@ export default function CareersPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   useEffect(() => {
     const a = Math.floor(Math.random() * 9) + 1;
@@ -134,7 +137,8 @@ export default function CareersPage() {
     form.phone.trim() &&
     form.coverLetter.trim() &&
     Boolean(cvFile?.data) &&
-    mathVerified;
+    mathVerified &&
+    Boolean(turnstileToken);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,6 +158,7 @@ export default function CareersPage() {
           cvData: cvFile.data,
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          turnstileToken,
         }),
       });
       const data = await res.json();
@@ -173,6 +178,8 @@ export default function CareersPage() {
         const b = Math.floor(Math.random() * 9) + 1;
         setMathQ({ a, b, answer: "" });
         setMathVerified(false);
+        setTurnstileToken(null);
+        setTurnstileReset((n) => n + 1);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");
@@ -593,6 +600,11 @@ export default function CareersPage() {
                     className={inputClass + " resize-none"}
                     placeholder="Tell us about your experience, past results, and why you want to join our team..."
                   />
+                </div>
+
+                {/* Cloudflare Turnstile */}
+                <div>
+                  <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">

@@ -9,6 +9,9 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
     if (pathname?.startsWith("/cynlex-hq-")) return;
 
     const isDesktopFine =
@@ -19,10 +22,13 @@ export default function SmoothScroll() {
     if (!isDesktopFine) return;
 
     const lenis = new Lenis({
-      lerp: 0.11,
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 1.45,
     });
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true });
+    }
 
     let rafId = 0;
     const raf = (time: number) => {

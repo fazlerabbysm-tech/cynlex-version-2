@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
 import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,6 +13,7 @@ export async function POST(req: NextRequest) {
       referralNote,
       mathAnswer,
       mathExpected,
+      turnstileToken,
     } = body;
 
     if (
@@ -21,6 +23,14 @@ export async function POST(req: NextRequest) {
     ) {
       return NextResponse.json(
         { success: false, error: "Incorrect verification answer. Please try again." },
+        { status: 400 }
+      );
+    }
+
+    const turnstileCheck = await verifyTurnstileToken(turnstileToken);
+    if (!turnstileCheck.valid) {
+      return NextResponse.json(
+        { success: false, error: turnstileCheck.error },
         { status: 400 }
       );
     }

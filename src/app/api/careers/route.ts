@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
 import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 const MAX_CV_BASE64_LENGTH = 6_000_000; // ~4.2 MB binary
 
@@ -19,6 +20,7 @@ export async function POST(req: NextRequest) {
       coverLetter,
       mathAnswer,
       mathExpected,
+      turnstileToken,
     } = body;
 
     if (
@@ -28,6 +30,14 @@ export async function POST(req: NextRequest) {
     ) {
       return NextResponse.json(
         { success: false, error: "Incorrect verification answer. Please try again." },
+        { status: 400 }
+      );
+    }
+
+    const turnstileCheck = await verifyTurnstileToken(turnstileToken);
+    if (!turnstileCheck.valid) {
+      return NextResponse.json(
+        { success: false, error: turnstileCheck.error },
         { status: 400 }
       );
     }

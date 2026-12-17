@@ -14,6 +14,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import TurnstileWidget from "@/components/site/turnstile-widget";
 
 const steps = [
   {
@@ -70,6 +71,8 @@ export default function ReferAndEarnPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 2, b: 3, answer: "" });
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   useEffect(() => {
     const a = Math.floor(Math.random() * 8) + 2;
@@ -92,6 +95,11 @@ export default function ReferAndEarnPage() {
       return;
     }
 
+    if (!turnstileToken) {
+      setErrorMsg("Please complete the Cloudflare security check.");
+      return;
+    }
+
     setStatus("submitting");
     try {
       const res = await fetch("/api/referral", {
@@ -104,6 +112,7 @@ export default function ReferAndEarnPage() {
           referralNote: form.referralNote.trim(),
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          turnstileToken,
         }),
       });
 
@@ -115,6 +124,8 @@ export default function ReferAndEarnPage() {
       }
 
       setStatus("success");
+      setTurnstileToken(null);
+      setTurnstileReset((n) => n + 1);
     } catch {
       setStatus("error");
       setErrorMsg("Network error. Please try again or reach us on WhatsApp.");
@@ -444,6 +455,11 @@ export default function ReferAndEarnPage() {
                     placeholder="Answer"
                     className="w-full sm:w-28 px-3.5 py-2 rounded-lg bg-[#04010A] border border-[#CA7AFF]/35 text-white text-center font-mono focus:outline-none focus:border-[#CA7AFF]"
                   />
+                </div>
+
+                {/* Cloudflare Turnstile */}
+                <div>
+                  <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                 </div>
 
                 {errorMsg && (

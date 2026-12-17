@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
+import TurnstileWidget from "@/components/site/turnstile-widget";
 
 interface PackageFeature {
   title: string;
@@ -203,6 +204,8 @@ export default function PackagesPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   const inquiryRef = useRef<HTMLElement>(null);
 
@@ -224,6 +227,8 @@ export default function PackagesPage() {
     setShowInquiryForm(true);
     setStatus("idle");
     setErrorMsg("");
+    setTurnstileToken(null);
+    setTurnstileReset((n) => n + 1);
   };
 
   const checkMath = (val: string) => {
@@ -240,7 +245,8 @@ export default function PackagesPage() {
     form.email.trim() &&
     form.phone.trim() &&
     form.details.trim() &&
-    mathVerified;
+    mathVerified &&
+    Boolean(turnstileToken);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -274,6 +280,7 @@ export default function PackagesPage() {
           details: compiledDetails,
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          turnstileToken,
         }),
       });
 
@@ -285,6 +292,8 @@ export default function PackagesPage() {
         const b = Math.floor(Math.random() * 9) + 1;
         setMathQ({ a, b, answer: "" });
         setMathVerified(false);
+        setTurnstileToken(null);
+        setTurnstileReset((n) => n + 1);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");
@@ -841,6 +850,11 @@ export default function PackagesPage() {
                         className={inputClass + " resize-none"}
                         placeholder={`Share your goals for ${selectedOption.short}, timeline, or any specific requirements...`}
                       />
+                    </div>
+
+                    {/* Cloudflare Turnstile */}
+                    <div>
+                      <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                     </div>
 
                     {/* Math verification + Submit row */}

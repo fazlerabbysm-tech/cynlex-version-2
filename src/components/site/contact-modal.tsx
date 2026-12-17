@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, ShieldCheck, Loader2 } from "lucide-react";
+import TurnstileWidget from "@/components/site/turnstile-widget";
 
 const services = [
   "Launch Starter Package (৳25,000)",
@@ -33,6 +34,8 @@ export default function ContactModal({
   const [errorMsg, setErrorMsg] = useState("");
   const [mathQ, setMathQ] = useState({ a: 0, b: 0, answer: "" });
   const [mathVerified, setMathVerified] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   useEffect(() => {
     if (open) {
@@ -41,9 +44,12 @@ export default function ContactModal({
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMathQ({ a, b, answer: "" });
       setMathVerified(false);
+      setTurnstileToken(null);
+      setTurnstileReset((n) => n + 1);
     } else {
       setStatus("idle");
       setErrorMsg("");
+      setTurnstileToken(null);
     }
   }, [open]);
 
@@ -59,7 +65,8 @@ export default function ContactModal({
     form.phone.trim() &&
     form.service &&
     form.details.trim() &&
-    mathVerified;
+    mathVerified &&
+    Boolean(turnstileToken);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,6 +85,7 @@ export default function ContactModal({
           source: "contact-modal",
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
+          turnstileToken,
         }),
       });
 
@@ -243,24 +251,27 @@ export default function ContactModal({
                   />
                 </div>
 
-                {/* Quick Verification */}
-                <div className="flex items-center gap-3 pt-1">
-                  <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-3 py-2">
-                    <span className="text-white text-xs font-mono">
-                      {mathQ.a} + {mathQ.b} =
+                {/* Quick Verification + Cloudflare Turnstile */}
+                <div className="space-y-3 pt-1">
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-3 py-2">
+                      <span className="text-white text-xs font-mono">
+                        {mathQ.a} + {mathQ.b} =
+                      </span>
+                      <input
+                        type="number"
+                        value={mathQ.answer}
+                        onChange={(e) => checkMath(e.target.value)}
+                        className="w-12 bg-transparent border-b border-[#CA7AFF]/30 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
+                        placeholder="?"
+                      />
+                      {mathVerified && <ShieldCheck size={14} className="text-[#CA7AFF]" />}
+                    </div>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-white/45">
+                      Quick verification
                     </span>
-                    <input
-                      type="number"
-                      value={mathQ.answer}
-                      onChange={(e) => checkMath(e.target.value)}
-                      className="w-12 bg-transparent border-b border-[#CA7AFF]/30 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
-                      placeholder="?"
-                    />
-                    {mathVerified && <ShieldCheck size={14} className="text-[#CA7AFF]" />}
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/45">
-                    Quick verification
-                  </span>
+                  <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                 </div>
 
                 {status === "error" && <p className="text-xs text-rose-400">{errorMsg}</p>}

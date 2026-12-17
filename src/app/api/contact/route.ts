@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission, SubmissionType } from "@/lib/submissions";
 import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
   try {
@@ -30,8 +31,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Turnstile temporarily disabled for testing
-    void turnstileToken;
+    const turnstileCheck = await verifyTurnstileToken(turnstileToken);
+    if (!turnstileCheck.valid) {
+      return NextResponse.json(
+        { success: false, error: turnstileCheck.error },
+        { status: 400 }
+      );
+    }
 
     if (!name?.trim() || !email?.trim() || !phone?.trim() || !details?.trim()) {
       return NextResponse.json(
