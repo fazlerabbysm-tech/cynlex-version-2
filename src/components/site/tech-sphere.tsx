@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface PlatformItem {
   id: string;
@@ -295,7 +295,7 @@ function computeFibonacciPoints(count: number) {
 
 const basePoints = computeFibonacciPoints(platforms.length);
 
-const INITIAL_SIZE = 600;
+const INITIAL_SIZE = 640;
 const INITIAL_RADIUS = INITIAL_SIZE * 0.42;
 const INITIAL_PERSPECTIVE = INITIAL_SIZE * 1.65;
 const INITIAL_ROT_X = 0.22;
@@ -313,16 +313,16 @@ const initialOrbStyles = basePoints.map((p) => {
   const z2 = z1 * cosX + p.y * sinX;
 
   const depth = INITIAL_PERSPECTIVE / (INITIAL_PERSPECTIVE - z2 * INITIAL_RADIUS);
-  const x2d = +(x1 * INITIAL_RADIUS * depth).toFixed(2);
-  const y2d = +(y2 * INITIAL_RADIUS * depth).toFixed(2);
+  const x2d = (x1 * INITIAL_RADIUS * depth).toFixed(2);
+  const y2d = (y2 * INITIAL_RADIUS * depth).toFixed(2);
 
   const norm = (z2 + 1) / 2;
-  const scale = +(0.56 + norm * 0.62).toFixed(3);
-  const opacity = +(0.25 + norm * 0.75).toFixed(3);
+  const scale = (0.56 + norm * 0.62).toFixed(3);
+  const opacity = (0.25 + norm * 0.75).toFixed(3);
   const zIndex = Math.round(norm * 100);
 
   return {
-    transform: `translate3d(calc(-50% + ${x2d}px), calc(-50% + ${y2d}px), 0) scale(${scale})`,
+    transform: `translate3d(${x2d}px, ${y2d}px, 0) translate(-50%, -50%) scale(${scale})`,
     opacity,
     zIndex,
   } as const;
@@ -331,8 +331,6 @@ const initialOrbStyles = basePoints.map((p) => {
 export default function TechSphere() {
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [hovered, setHovered] = useState<PlatformItem | null>(null);
-  const [dragging, setDragging] = useState(false);
 
   // Mutable physics state inside ref for zero-lag 60fps animation
   const stateRef = useRef({
@@ -417,13 +415,14 @@ export default function TechSphere() {
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.classList.remove("cursor-grab");
+    e.currentTarget.classList.add("cursor-grabbing");
     const s = stateRef.current;
     s.isDragging = true;
     s.lastX = e.clientX;
     s.lastY = e.clientY;
     s.velX = 0;
     s.velY = 0;
-    setDragging(true);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -446,8 +445,9 @@ export default function TechSphere() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
+    e.currentTarget.classList.remove("cursor-grabbing");
+    e.currentTarget.classList.add("cursor-grab");
     stateRef.current.isDragging = false;
-    setDragging(false);
   };
 
   return (
@@ -464,11 +464,8 @@ export default function TechSphere() {
         }}
         onMouseLeave={() => {
           stateRef.current.isHovering = false;
-          setHovered(null);
         }}
-        className={`relative w-full max-w-[640px] aspect-square touch-none flex items-center justify-center ${
-          dragging ? "cursor-grabbing" : "cursor-grab"
-        }`}
+        className="relative w-full max-w-[640px] aspect-square touch-none flex items-center justify-center cursor-grab"
         aria-label="Interactive 3D platform ecosystem globe — drag to spin"
       >
         {/* Volumetric Obsidian-Violet Ambient Aura behind the Globe */}
@@ -492,16 +489,10 @@ export default function TechSphere() {
               itemRefs.current[idx] = el;
             }}
             style={initialOrbStyles[idx]}
-            onMouseEnter={() => setHovered(platform)}
-            onMouseLeave={() => setHovered((prev) => (prev?.id === platform.id ? null : prev))}
             className="absolute top-1/2 left-1/2 will-change-transform"
           >
             <div
-              className={`h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-shadow duration-200 border ${
-                hovered?.id === platform.id
-                  ? "border-[#CA7AFF] shadow-[0_0_36px_rgba(202,122,255,0.9),0_14px_34px_rgba(4,1,10,0.65)] ring-2 ring-[#CA7AFF]/55"
-                  : "border-white/85 shadow-[0_12px_32px_rgba(4,1,10,0.6),0_0_24px_rgba(168,85,247,0.28)]"
-              }`}
+              className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-[#FFFCFF] flex items-center justify-center transition-shadow duration-200 border border-white/85 shadow-[0_12px_32px_rgba(4,1,10,0.6),0_0_24px_rgba(168,85,247,0.28)] hover:border-[#CA7AFF] hover:shadow-[0_0_36px_rgba(202,122,255,0.9),0_14px_34px_rgba(4,1,10,0.65)] hover:ring-2 hover:ring-[#CA7AFF]/55"
               title={`${platform.name} — ${platform.category}`}
             >
               <div className="scale-110">{platform.renderIcon()}</div>
