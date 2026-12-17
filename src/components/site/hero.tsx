@@ -40,8 +40,8 @@ export default function Hero() {
       {/* Main Balanced Split Container */}
       <div className="relative z-10 mx-auto max-w-[1440px] w-full px-5 sm:px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* LEFT COLUMN: Immediate SSR-painted Headline + Pitch + Dual CTAs (zero opacity-0 LCP delay) */}
-          <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left">
+          {/* LEFT COLUMN: Immediate mobile LCP + smooth desktop entrance */}
+          <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left hero-desktop-enter">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#170034]/90 border border-[#CA7AFF]/35 md:backdrop-blur-md text-xs sm:text-sm font-medium text-[#FFE3FF] mb-6 shadow-[0_0_24px_rgba(168,85,247,0.2)]">
               <Sparkles size={14} className="text-[#CA7AFF]" />
               <span>Every platform, one growth engine</span>
@@ -87,7 +87,7 @@ export default function Hero() {
           </div>
 
           {/* RIGHT COLUMN: Larger Interactive 3D Spinning Icon Globe (Desktop only) */}
-          <div className="hidden lg:flex lg:col-span-7 xl:col-span-7 items-center justify-end">
+          <div className="hidden lg:flex lg:col-span-7 xl:col-span-7 items-center justify-end hero-desktop-sphere-enter">
             <TechSphere />
           </div>
         </div>
