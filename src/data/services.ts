@@ -134,6 +134,7 @@ export const serviceDetails: ServiceDetail[] = [
     relatedWork: [
       { title: "BD71 Pet Shop", cat: "Web Development · 40%+ sales", image: "/images/portfolio-bd71-pet-shop.jpg", href: "/portfolio/bd71-pet-shop" },
       { title: "BD71Shop", cat: "Web Development · WordPress build", image: "/images/portfolio-bd71shop.jpg", href: "/portfolio/bd71shop" },
+      { title: "CYOS", cat: "Website Design + Meta Ads", image: "/images/clients/cyos.png", href: "/portfolio/cyos" },
       { title: "Zaara's Beauty Lounge", cat: "Web Development + SEO", image: "/images/portfolio-zaara-beauty.jpg", href: "/portfolio/zaara-beauty-lounge" },
     ],
     faqTitle: "Frequently asked questions",
@@ -221,6 +222,7 @@ export const serviceDetails: ServiceDetail[] = [
     caseStudySlug: "zyro-fashion",
     relatedWork: [
       { title: "Zyro Fashion", cat: "Meta Ads · Monthly orders", image: "/images/portfolio-zyro-fashion.jpg", href: "/portfolio/zyro-fashion" },
+      { title: "CYOS", cat: "Website Design + Meta Ads", image: "/images/clients/cyos.png", href: "/portfolio/cyos" },
       { title: "Shoe Brand", cat: "Meta Ads · E-commerce", image: "/images/portfolio-shoe-brand.jpg", href: "/portfolio/shoe-brand" },
       { title: "SlimZenbd", cat: "Meta Ads · Health & Wellness", image: "/images/portfolio-slimzenbd.jpg", href: "/portfolio/slimzenbd" },
     ],

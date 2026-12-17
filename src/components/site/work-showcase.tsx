@@ -102,6 +102,16 @@ const col2: ShowcaseCard[] = [
     variant: "pearl",
     tall: false,
   },
+  {
+    slug: "cyos",
+    tag: "WEB DESIGN + META ADS",
+    title: "CYOS",
+    industry: "Lifestyle Platform",
+    logo: "/images/clients/cyos.png",
+    logoStyle: "dark-frame",
+    variant: "violet",
+    tall: true,
+  },
 ];
 
 const col3: ShowcaseCard[] = [

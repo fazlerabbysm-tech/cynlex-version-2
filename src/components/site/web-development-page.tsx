@@ -105,6 +105,13 @@ const featuredProjects = [
     tag: "Lead-Gen Website + Local SEO",
     href: "/portfolio/zaara-beauty-lounge",
   },
+  {
+    title: "CYOS",
+    logo: "/images/clients/cyos.png",
+    metric: "Lifestyle Storefront & Growth",
+    tag: "Website Design + Meta Ads",
+    href: "/portfolio/cyos",
+  },
 ];
 
 const webFaqs = [
@@ -515,7 +522,7 @@ export default function WebDevelopmentPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProjects.map((proj) => (
               <Link
                 key={proj.title}

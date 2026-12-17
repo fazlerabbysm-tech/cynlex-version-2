@@ -1,6 +1,7 @@
 "use client";
 
 const brandsTop = [
+  "CYOS",
   "BD71 PET SHOP",
   "BDTREAT",
   "BDGIFTORA",
@@ -28,6 +29,7 @@ const brandsBottom = [
   "BDGIFTORA",
   "BDTREAT",
   "BD71 PET SHOP",
+  "CYOS",
 ];
 
 export default function BrandMarquee() {

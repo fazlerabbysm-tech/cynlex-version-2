@@ -453,6 +453,43 @@ export const portfolioDetails: PortfolioDetail[] = [
     results: [{ label: "Scope", value: "Web + SEO" }],
     ctaTitle: "Want a tailored website for your brand?",
   },
+
+  {
+    slug: "cyos",
+    no: "13",
+    title: "CYOS",
+    subtitle:
+      "Bespoke lifestyle platform website design paired with conversion-focused Meta Ads campaigns for Create Your Own Style (CYOS).",
+    heroImage: "/images/portfolio-aurora-2.jpg",
+    logo: "/images/clients/cyos.png",
+    logoStyle: "dark-frame",
+    client: "CYOS — Create Your Own Style",
+    industry: "Lifestyle & Fashion / E-commerce",
+    year: "2026",
+    services: ["Website Design", "Meta Ads", "Pixel & Conversion Tracking"],
+    serviceSlug: "web-development",
+    overviewTitle: "Custom lifestyle storefront design & performance Meta Ads",
+    overviewText: [
+      "CYOS (Create Your Own Style) is a modern lifestyle platform built around personal expression and curated fashion. Cynlex Digital designed their conversion-focused website experience from the ground up and launched targeted Meta Ads campaigns with full Pixel & CAPI tracking to drive consistent daily orders and brand growth.",
+    ],
+    gallery: [
+      {
+        src: "/images/portfolio-aurora-2.jpg",
+        alt: "CYOS lifestyle platform website design",
+        caption: "Custom lifestyle e-commerce & Meta Ads",
+      },
+    ],
+    credits: [
+      { role: "Project Lead & Meta Ads", name: "MD. Fazle Rabby" },
+      { role: "Website Design & Dev", name: "Najmul Hossain" },
+    ],
+    results: [
+      { label: "Scope", value: "Web Design + Meta Ads" },
+      { label: "Platform", value: "Custom Lifestyle Store" },
+    ],
+    ctaTitle: "Want website design & Meta Ads that scale?",
+    isNew: true,
+  },
 ];
 
 export function getPortfolioBySlug(slug: string): PortfolioDetail | undefined {

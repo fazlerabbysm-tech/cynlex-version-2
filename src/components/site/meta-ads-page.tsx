@@ -122,6 +122,13 @@ const featuredClients = [
     tag: "Meta Ads · Health & Wellness",
     href: "/portfolio/slimzenbd",
   },
+  {
+    title: "CYOS",
+    logo: "/images/clients/cyos.png",
+    metric: "Consistent Orders & Brand Scale",
+    tag: "Website Design + Meta Ads",
+    href: "/portfolio/cyos",
+  },
 ];
 
 const metaFaqs = [
@@ -468,7 +475,7 @@ export default function MetaAdsPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredClients.map((client) => (
               <Link
                 key={client.title}
