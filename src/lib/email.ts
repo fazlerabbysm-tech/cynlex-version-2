@@ -3,6 +3,11 @@ interface EmailRecipient {
   name?: string;
 }
 
+interface EmailAttachment {
+  name: string;
+  content: string;
+}
+
 interface SendEmailOptions {
   subject: string;
   to?: EmailRecipient[];
@@ -10,6 +15,7 @@ interface SendEmailOptions {
   replyTo?: EmailRecipient;
   htmlContent: string;
   textContent: string;
+  attachments?: EmailAttachment[];
 }
 
 const TEAM_TO: EmailRecipient[] = [
@@ -30,6 +36,7 @@ export async function sendCynlexEmail({
   replyTo,
   htmlContent,
   textContent,
+  attachments,
 }: SendEmailOptions): Promise<{ sent: boolean; reason?: string }> {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
@@ -43,8 +50,8 @@ export async function sendCynlexEmail({
   const resolvedTo = to ?? TEAM_TO;
   const resolvedCc = cc ?? (isTeamNotification ? TEAM_CC : undefined);
 
-  try {
-    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+  const postToBrevo = async (withAttachments: boolean) => {
+    return fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -59,8 +66,21 @@ export async function sendCynlexEmail({
         subject,
         htmlContent,
         textContent,
+        ...(withAttachments && attachments && attachments.length > 0
+          ? { attachment: attachments }
+          : {}),
       }),
     });
+  };
+
+  try {
+    let res = await postToBrevo(true);
+
+    if (!res.ok && attachments && attachments.length > 0) {
+      const firstErr = await res.text();
+      console.warn("[Cynlex Email] Brevo rejected attachment, retrying without attachment:", res.status, firstErr);
+      res = await postToBrevo(false);
+    }
 
     if (!res.ok) {
       const errText = await res.text();

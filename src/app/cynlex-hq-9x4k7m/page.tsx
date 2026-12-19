@@ -618,9 +618,9 @@ export default function SecretAdminDashboardPage() {
                 </div>
               </div>
 
-              {/* Submissions List + Detail Drawer */}
+              {/* Submissions List */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className={selected ? "lg:col-span-7 space-y-3" : "lg:col-span-12 space-y-3"}>
+                <div className="lg:col-span-12 space-y-3">
                   {loading && submissions.length === 0 ? (
                     <div className="rounded-2xl p-12 violet-glass-card text-center">
                       <Loader2 className="h-7 w-7 animate-spin text-[#CA7AFF] mx-auto" />
@@ -716,8 +716,14 @@ export default function SecretAdminDashboardPage() {
                 </div>
 
                 {selected && (
-                  <div className="fixed inset-0 z-40 bg-black/80 p-4 flex items-center justify-center lg:block lg:static lg:inset-auto lg:z-auto lg:bg-transparent lg:p-0 lg:col-span-5">
-                    <div className="w-full max-w-lg lg:max-w-none max-h-[90vh] lg:max-h-none overflow-y-auto rounded-3xl p-6 violet-glass-card lg:sticky lg:top-24 bg-[#080214]">
+                  <div
+                    onClick={() => setSelected(null)}
+                    className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center"
+                  >
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-7 violet-glass-card bg-[#080214] border border-[#CA7AFF]/35 shadow-2xl"
+                    >
                     <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
                       <div>
                         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
@@ -801,7 +807,7 @@ export default function SecretAdminDashboardPage() {
                       <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#CA7AFF] mb-2">
                         Submission Details
                       </p>
-                      <div className="rounded-xl bg-[#06010F]/80 border border-[#CA7AFF]/20 p-4 text-sm text-white/85 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto">
+                      <div className="rounded-xl bg-[#06010F]/80 border border-[#CA7AFF]/20 p-4 text-sm text-white/85 whitespace-pre-wrap leading-relaxed break-words">
                         {selected.details}
                       </div>
                     </div>

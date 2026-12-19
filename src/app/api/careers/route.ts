@@ -130,12 +130,19 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Job Application — ${cleanRole}\nApplicant: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone}\nCV File: ${cleanCvName} (Preview in Admin Dashboard)\nPortfolio: ${cleanPortfolio || "N/A"}\n\nCover Letter:\n${cleanCover}`;
 
+    const base64Content = cvData.includes(",") ? cvData.split(",")[1] || "" : cvData;
+    const cvAttachments =
+      base64Content && base64Content.length <= MAX_CV_BASE64_LENGTH
+        ? [{ name: cleanCvName, content: base64Content }]
+        : undefined;
+
     const [teamEmail, clientEmail] = await Promise.all([
       sendCynlexEmail({
         subject: `[Cynlex Careers] ${cleanRole} — ${cleanName}`,
         replyTo: { email: cleanEmail, name: cleanName },
         htmlContent,
         textContent,
+        attachments: cvAttachments,
       }),
       sendClientConfirmationEmail({
         toEmail: cleanEmail,
