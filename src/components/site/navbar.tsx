@@ -130,7 +130,7 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Center: Clean Nav Links with Signature Active Pill + Bottom Dot */}
+          {/* Center: Clean Nav Links with Signature Active Pill */}
           <div className="hidden lg:flex items-center gap-1.5">
             {navItems.map((item) => {
               const active = isItemActive(item);
@@ -142,16 +142,13 @@ export default function Navbar() {
                     key={item.label}
                     href={item.href}
                     onMouseEnter={() => setOpenDropdown(null)}
-                    className={`relative px-4 py-2 rounded-full text-[15px] font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                    className={`relative px-4 py-2 rounded-full text-base font-medium transition-all duration-200 flex items-center gap-1.5 ${
                       active
                         ? "bg-[#CA7AFF]/18 text-[#E0B3FF]"
                         : "text-white/75 hover:text-white hover:bg-white/6"
                     }`}
                   >
                     {item.label}
-                    {active && (
-                      <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF]" />
-                    )}
                   </Link>
                 );
               }
@@ -167,7 +164,7 @@ export default function Navbar() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`relative px-4 py-2 rounded-full text-[15px] font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
+                    className={`relative px-4 py-2 rounded-full text-base font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                       active || isOpen
                         ? "bg-[#CA7AFF]/18 text-[#E0B3FF]"
                         : "text-white/75 hover:text-white hover:bg-white/6"
@@ -175,14 +172,11 @@ export default function Navbar() {
                   >
                     {item.label}
                     <ChevronDown
-                      size={14}
+                      size={15}
                       className={`transition-transform duration-200 ${
                         isOpen ? "rotate-180 text-[#CA7AFF]" : "text-white/55"
                       }`}
                     />
-                    {(active || isOpen) && (
-                      <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-[#CA7AFF] shadow-[0_0_8px_#CA7AFF]" />
-                    )}
                   </button>
 
                   {/* Minimal Text-Only Dropdown List anchored directly below trigger */}
