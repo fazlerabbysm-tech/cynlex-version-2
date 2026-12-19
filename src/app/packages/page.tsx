@@ -671,7 +671,7 @@ export default function PackagesPage() {
               <div
                 onClick={(e) => e.stopPropagation()}
                 data-lenis-prevent
-                className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain text-left rounded-3xl p-5 sm:p-6 bg-[#090216] border border-[#CA7AFF]/40 shadow-2xl"
+                className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain text-left rounded-3xl p-4 sm:p-6 bg-[#090216] border border-[#CA7AFF]/40 shadow-2xl"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
 

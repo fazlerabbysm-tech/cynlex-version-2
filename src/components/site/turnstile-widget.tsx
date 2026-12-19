@@ -56,15 +56,13 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
       containerRef.current.innerHTML = "";
-      const width = containerRef.current.clientWidth || window.innerWidth;
-      const widgetSize = width < 310 ? "compact" : "flexible";
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: SITE_KEY,
         callback: (token: string) => onVerifyRef.current(token),
         "expired-callback": () => onVerifyRef.current(null),
         "error-callback": () => onVerifyRef.current(null),
         theme: "dark",
-        size: widgetSize,
+        size: "normal",
       });
     };
 
@@ -118,5 +116,10 @@ export default function TurnstileWidget({
     };
   }, [resetSignal]);
 
-  return <div ref={containerRef} className="w-full min-h-[65px] overflow-visible" />;
+  return (
+    <div
+      ref={containerRef}
+      className="cf-turnstile-wrap max-[370px]:scale-[0.9] max-[370px]:origin-left"
+    />
+  );
 }

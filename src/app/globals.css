@@ -631,3 +631,21 @@ details > summary::-webkit-details-marker {
 ::-webkit-scrollbar-track { background: #04010A; }
 ::-webkit-scrollbar-thumb { background: #2D1252; border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: #CA7AFF; }
+
+/* Cloudflare Turnstile mobile-safe sizing (prevents iframe clipping) */
+.cf-turnstile-wrap {
+  width: 100%;
+  min-height: 68px;
+  overflow: visible;
+}
+.cf-turnstile-wrap > div {
+  min-height: 65px !important;
+  overflow: visible !important;
+}
+.cf-turnstile-wrap iframe {
+  width: 300px !important;
+  height: 65px !important;
+  min-width: 300px !important;
+  min-height: 65px !important;
+  display: block !important;
+}
