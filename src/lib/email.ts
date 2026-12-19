@@ -398,38 +398,65 @@ export async function sendClientConfirmationEmail({
                   </td>
                 </tr>
               </table>
-              <p style="margin: 0 0 8px 0; font-size: 13px; line-height: 1.5; color: #CFC6E3;">
-                House 3, Road No. 5, F-Block, Mirpur-1, Dhaka 1216, Bangladesh
-              </p>
-              <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.4;">
+              <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.4;">
                 <a href="tel:+8801792112950" style="color: #CA7AFF; font-weight: 700; text-decoration: none;">+880 1792-112950</a>
               </p>
               <table role="presentation" cellpadding="0" cellspacing="0">
                 <tr>
                   <td style="padding-right: 10px;">
-                    <a href="https://www.instagram.com/cynlexdigital/" aria-label="Instagram" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/instagram.png" alt="Instagram" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
-                    </a>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42);">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 38px; height: 38px; text-align: center; vertical-align: middle; line-height: 0; font-size: 0;">
+                          <a href="https://www.instagram.com/cynlexdigital/" aria-label="Instagram" style="display: block; text-decoration: none; line-height: 0;">
+                            <img src="https://cynlex.com/images/email/instagram.png" alt="Instagram" width="18" height="18" style="width: 18px; height: 18px; display: block; margin: 0 auto; border: 0;" />
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                   <td style="padding-right: 10px;">
-                    <a href="https://www.linkedin.com/in/cynlexdigital/" aria-label="LinkedIn" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/linkedin.png" alt="LinkedIn" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
-                    </a>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42);">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 38px; height: 38px; text-align: center; vertical-align: middle; line-height: 0; font-size: 0;">
+                          <a href="https://www.linkedin.com/in/cynlexdigital/" aria-label="LinkedIn" style="display: block; text-decoration: none; line-height: 0;">
+                            <img src="https://cynlex.com/images/email/linkedin.png" alt="LinkedIn" width="18" height="18" style="width: 18px; height: 18px; display: block; margin: 0 auto; border: 0;" />
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                   <td style="padding-right: 10px;">
-                    <a href="https://www.youtube.com/@cynlexdigital" aria-label="YouTube" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/youtube.png" alt="YouTube" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
-                    </a>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42);">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 38px; height: 38px; text-align: center; vertical-align: middle; line-height: 0; font-size: 0;">
+                          <a href="https://www.youtube.com/@cynlexdigital" aria-label="YouTube" style="display: block; text-decoration: none; line-height: 0;">
+                            <img src="https://cynlex.com/images/email/youtube.png" alt="YouTube" width="18" height="18" style="width: 18px; height: 18px; display: block; margin: 0 auto; border: 0;" />
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                   <td style="padding-right: 10px;">
-                    <a href="https://x.com/cynlexdigital/" aria-label="X" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/x.png" alt="X" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
-                    </a>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42);">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 38px; height: 38px; text-align: center; vertical-align: middle; line-height: 0; font-size: 0;">
+                          <a href="https://x.com/cynlexdigital/" aria-label="X" style="display: block; text-decoration: none; line-height: 0;">
+                            <img src="https://cynlex.com/images/email/x.png" alt="X" width="18" height="18" style="width: 18px; height: 18px; display: block; margin: 0 auto; border: 0;" />
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                   <td>
-                    <a href="https://wa.me/8801792112950" aria-label="WhatsApp" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/whatsapp.png" alt="WhatsApp" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
-                    </a>
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="38" height="38" style="width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42);">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 38px; height: 38px; text-align: center; vertical-align: middle; line-height: 0; font-size: 0;">
+                          <a href="https://wa.me/8801792112950" aria-label="WhatsApp" style="display: block; text-decoration: none; line-height: 0;">
+                            <img src="https://cynlex.com/images/email/whatsapp.png" alt="WhatsApp" width="18" height="18" style="width: 18px; height: 18px; display: block; margin: 0 auto; border: 0;" />
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>
