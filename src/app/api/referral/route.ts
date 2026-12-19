@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission } from "@/lib/submissions";
-import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
+import { buildAdminEmailHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
@@ -66,37 +66,22 @@ export async function POST(req: NextRequest) {
       meta: { commission: "20%" },
     });
 
-    const htmlContent = `
-      <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #04010A; color: #ffffff; padding: 32px; border-radius: 12px; border: 1px solid #3c1e66;">
-        <div style="border-bottom: 2px solid #CA7AFF; padding-bottom: 16px; margin-bottom: 24px;">
-          <p style="margin: 0 0 6px 0; font-size: 11px; color: #CA7AFF; text-transform: uppercase; letter-spacing: 0.2em;">Refer &amp; Earn Program</p>
-          <h1 style="margin: 0; font-size: 22px; color: #ffffff; letter-spacing: -0.02em;">
-            New Referral Partner Registration
-          </h1>
-        </div>
-        <table style="width: 100%; border-collapse: collapse;">
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; width: 150px;">Partner Name</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px; font-weight: 600;">${escapeHtml(cleanName)}</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Phone / WhatsApp</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanPhone)}</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Email</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #CA7AFF;">${escapeHtml(cleanEmail)}</a></td>
-          </tr>
-        </table>
-        <div style="margin-top: 20px; padding: 16px; background: #0D031E; border-radius: 8px; border-left: 3px solid #CA7AFF;">
-          <p style="margin: 0 0 8px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Client / Referral Note</p>
-          <p style="margin: 0; color: #e5e5e5; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(cleanNote || "No specific client noted yet — partner wants to join and refer.")}</p>
-        </div>
-        <p style="margin-top: 24px; font-size: 11px; color: #71717a;">
-          Source: referral-program &middot; ID: ${escapeHtml(record.id)}
-        </p>
-      </div>
-    `;
+    const htmlContent = buildAdminEmailHtml({
+      badge: "Partnership Program",
+      title: "New Referral Partner Registration",
+      fields: [
+        { label: "Partner Name", value: cleanName, highlight: true },
+        { label: "Phone / WA", value: cleanPhone, href: `tel:${cleanPhone}` },
+        { label: "Email", value: cleanEmail, href: `mailto:${cleanEmail}` },
+      ],
+      detailsLabel: "Client / Referral Note",
+      detailsText:
+        cleanNote || "No specific client noted yet — partner wants to join and refer.",
+      replyEmail: cleanEmail,
+      replyName: cleanName,
+      source: "referral-program",
+      recordId: record.id,
+    });
 
     const textContent = `New Referral Partner Registration\nName: ${cleanName}\nPhone: ${cleanPhone}\nEmail: ${cleanEmail}\nReferral Note: ${cleanNote || "None"}\nID: ${record.id}`;
 

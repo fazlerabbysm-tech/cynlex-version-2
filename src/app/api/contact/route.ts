@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSubmission, SubmissionType } from "@/lib/submissions";
-import { escapeHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
+import { buildAdminEmailHtml, sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(req: NextRequest) {
@@ -85,41 +85,28 @@ export async function POST(req: NextRequest) {
     const isPackage = resolvedType === "packages";
     const badgeLabel = isPackage ? "New Package Inquiry" : "New Contact Inquiry";
 
-    const htmlContent = `
-      <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #04010A; color: #ffffff; padding: 32px; border-radius: 12px; border: 1px solid #3c1e66;">
-        <div style="border-bottom: 2px solid #CA7AFF; padding-bottom: 16px; margin-bottom: 24px;">
-          <h1 style="margin: 0; font-size: 22px; color: #ffffff; letter-spacing: -0.02em;">
-            Cynlex<span style="color: #CA7AFF;"> Digital</span> — ${badgeLabel}
-          </h1>
-        </div>
-        <table style="width: 100%; border-collapse: collapse;">
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; width: 130px;">Name</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanName)}</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Email</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #CA7AFF;">${escapeHtml(cleanEmail)}</a></td>
-          </tr>
-          ${cleanPhone ? `
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Phone</td>
-            <td style="padding: 10px 0; color: #ffffff; font-size: 15px;">${escapeHtml(cleanPhone)}</td>
-          </tr>` : ""}
-          <tr>
-            <td style="padding: 10px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">${isPackage ? "Package" : "Service"}</td>
-            <td style="padding: 10px 0; color: #CA7AFF; font-size: 15px; font-weight: 600;">${escapeHtml(cleanService)}</td>
-          </tr>
-        </table>
-        <div style="margin-top: 20px; padding: 16px; background: #0D031E; border-radius: 8px; border-left: 3px solid #CA7AFF;">
-          <p style="margin: 0 0 8px 0; color: #a78bfa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Details</p>
-          <p style="margin: 0; color: #e5e5e5; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(cleanDetails)}</p>
-        </div>
-        <p style="margin-top: 24px; font-size: 11px; color: #71717a;">
-          Source: ${escapeHtml(resolvedSource)} &middot; ID: ${escapeHtml(record.id)}
-        </p>
-      </div>
-    `;
+    const htmlContent = buildAdminEmailHtml({
+      badge: isPackage ? "Package Quote" : "Contact Inquiry",
+      title: badgeLabel,
+      fields: [
+        { label: "Name", value: cleanName, highlight: true },
+        { label: "Email", value: cleanEmail, href: `mailto:${cleanEmail}` },
+        ...(cleanPhone
+          ? [{ label: "Phone", value: cleanPhone, href: `tel:${cleanPhone}` }]
+          : []),
+        {
+          label: isPackage ? "Package" : "Service",
+          value: cleanService,
+          highlight: true,
+        },
+      ],
+      detailsLabel: "Project / Inquiry Details",
+      detailsText: cleanDetails,
+      replyEmail: cleanEmail,
+      replyName: cleanName,
+      source: resolvedSource,
+      recordId: record.id,
+    });
 
     const textContent = `${badgeLabel} from ${cleanName} (${cleanEmail})\nPhone: ${cleanPhone || "Not provided"}\nService/Package: ${cleanService}\nSource: ${resolvedSource}\n\nDetails:\n${cleanDetails}`;
 
