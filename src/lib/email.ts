@@ -1,37 +1,58 @@
+interface EmailRecipient {
+  email: string;
+  name?: string;
+}
+
 interface SendEmailOptions {
   subject: string;
-  to?: { email: string; name?: string }[];
-  replyTo?: { email: string; name?: string };
+  to?: EmailRecipient[];
+  cc?: EmailRecipient[];
+  replyTo?: EmailRecipient;
   htmlContent: string;
   textContent: string;
 }
 
+const TEAM_TO: EmailRecipient[] = [
+  { email: "cynlexdigital@gmail.com", name: "Cynlex Digital" },
+];
+
+const TEAM_CC: EmailRecipient[] = [
+  { email: "rightnajmulislam@gmail.com", name: "Najmul Islam" },
+  { email: "fazleabbysm@gmail.com", name: "Fazle Rabby" },
+];
+
 export async function sendCynlexEmail({
   subject,
   to,
+  cc,
   replyTo,
   htmlContent,
   textContent,
 }: SendEmailOptions): Promise<{ sent: boolean; reason?: string }> {
-  const apiKey = process.env.BREVO_API_KEY;
-  const recipientEmail = process.env.CONTACT_EMAIL || "info@cynlex.com";
-  const senderEmail = process.env.BREVO_SENDER_EMAIL || "info@cynlex.com";
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
 
-  if (!apiKey) {
+  if (!apiKey || apiKey === "YOUR_BREVO_API_KEY" || apiKey === "your-brevo-api-key") {
     console.warn("[Cynlex Email] BREVO_API_KEY not configured — skipping email delivery.");
     return { sent: false, reason: "BREVO_API_KEY not configured" };
   }
+
+  const isTeamNotification = !to;
+  const resolvedTo = to ?? TEAM_TO;
+  const resolvedCc = cc ?? (isTeamNotification ? TEAM_CC : undefined);
 
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/json",
         "api-key": apiKey,
       },
       body: JSON.stringify({
         sender: { name: "Cynlex Digital", email: senderEmail },
-        to: to ?? [{ email: recipientEmail, name: "Cynlex Digital Team" }],
+        to: resolvedTo,
+        ...(resolvedCc && resolvedCc.length > 0 ? { cc: resolvedCc } : {}),
         ...(replyTo ? { replyTo } : {}),
         subject,
         htmlContent,
@@ -42,7 +63,7 @@ export async function sendCynlexEmail({
     if (!res.ok) {
       const errText = await res.text();
       console.error("[Cynlex Email] Brevo API error:", res.status, errText);
-      return { sent: false, reason: `Brevo ${res.status}` };
+      return { sent: false, reason: `Brevo ${res.status}: ${errText}` };
     }
 
     return { sent: true };
@@ -63,7 +84,7 @@ export async function sendClientConfirmationEmail({
   type: "contact" | "packages" | "careers" | "referral";
   subjectLabel: string;
 }): Promise<{ sent: boolean; reason?: string }> {
-  const replyEmail = process.env.CONTACT_EMAIL || "info@cynlex.com";
+  const replyEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
 
   const headingByType = {
     contact: "We've Received Your Inquiry",
