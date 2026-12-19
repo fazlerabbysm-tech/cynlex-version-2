@@ -274,29 +274,56 @@ export async function sendClientConfirmationEmail({
                 Message us anytime on WhatsApp at <a href="https://wa.me/8801792112950" style="color: #CA7AFF; text-decoration: none; font-weight: 600;">+880 1792112950</a> or simply reply to this email.
               </p>
             </div>
-            <div style="border-top: 1px solid rgba(202, 122, 255, 0.2); padding-top: 20px;">
-              <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: #FFFCFF; letter-spacing: 0.01em;">
-                Cynlex <span style="color: #CA7AFF;">Digital</span>
+            <div style="border-top: 1px solid rgba(202, 122, 255, 0.22); padding-top: 22px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom: 14px;">
+                <tr>
+                  <td style="vertical-align: middle; padding-right: 12px;">
+                    <a href="https://cynlex.com" style="text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/cynlex-icon.png" alt="Cynlex Digital" width="28" height="28" style="width: 28px; height: 28px; border-radius: 7px; display: block; border: 0;" />
+                    </a>
+                  </td>
+                  <td style="vertical-align: middle; padding-right: 12px;">
+                    <span style="display: inline-block; width: 1px; height: 18px; background-color: rgba(202, 122, 255, 0.35);">&nbsp;</span>
+                  </td>
+                  <td style="vertical-align: middle; font-size: 16px; line-height: 1.2; color: #FFFCFF;">
+                    <a href="https://cynlex.com" style="color: #FFFCFF; text-decoration: none;">
+                      <strong style="font-weight: 700;">Cynlex</strong> <span style="font-weight: 400; color: #D8CEF0;">Digital</span>
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin: 0 0 8px 0; font-size: 13px; line-height: 1.5; color: #CFC6E3;">
+                House 3, Road No. 5, F-Block, Mirpur-1, Dhaka 1216, Bangladesh
               </p>
-              <p style="margin: 0 0 14px 0; font-size: 11px; color: #9D86C4; letter-spacing: 0.04em;">
-                Bangladesh&apos;s Premier Digital Growth Agency &middot; Web &middot; Meta Ads &middot; Google Ads &middot; SEO
+              <p style="margin: 0 0 18px 0; font-size: 14px; line-height: 1.4;">
+                <a href="tel:+8801792112950" style="color: #CA7AFF; font-weight: 700; text-decoration: none;">+880 1792-112950</a>
               </p>
               <table role="presentation" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td style="padding-right: 6px; padding-bottom: 6px;">
-                    <a href="https://www.instagram.com/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">Instagram</a>
+                  <td style="padding-right: 10px;">
+                    <a href="https://www.instagram.com/cynlexdigital/" aria-label="Instagram" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/instagram.png" alt="Instagram" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
+                    </a>
                   </td>
-                  <td style="padding-right: 6px; padding-bottom: 6px;">
-                    <a href="https://www.linkedin.com/in/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">LinkedIn</a>
+                  <td style="padding-right: 10px;">
+                    <a href="https://www.linkedin.com/in/cynlexdigital/" aria-label="LinkedIn" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/linkedin.png" alt="LinkedIn" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
+                    </a>
                   </td>
-                  <td style="padding-right: 6px; padding-bottom: 6px;">
-                    <a href="https://www.youtube.com/@cynlexdigital" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">YouTube</a>
+                  <td style="padding-right: 10px;">
+                    <a href="https://www.youtube.com/@cynlexdigital" aria-label="YouTube" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/youtube.png" alt="YouTube" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
+                    </a>
                   </td>
-                  <td style="padding-right: 6px; padding-bottom: 6px;">
-                    <a href="https://x.com/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">X</a>
+                  <td style="padding-right: 10px;">
+                    <a href="https://x.com/cynlexdigital/" aria-label="X" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/x.png" alt="X" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
+                    </a>
                   </td>
-                  <td style="padding-bottom: 6px;">
-                    <a href="https://wa.me/8801792112950" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">WhatsApp</a>
+                  <td>
+                    <a href="https://wa.me/8801792112950" aria-label="WhatsApp" style="display: block; width: 38px; height: 38px; border-radius: 50%; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.42); text-align: center; line-height: 38px; text-decoration: none;">
+                      <img src="https://cynlex.com/images/email/whatsapp.png" alt="WhatsApp" width="18" height="18" style="width: 18px; height: 18px; vertical-align: middle; border: 0;" />
+                    </a>
                   </td>
                 </tr>
               </table>
