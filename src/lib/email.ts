@@ -18,7 +18,7 @@ const TEAM_TO: EmailRecipient[] = [
 
 const TEAM_CC: EmailRecipient[] = [
   { email: "rightnajmulislam@gmail.com", name: "Najmul Islam" },
-  { email: "fazleabbysm@gmail.com", name: "Fazle Rabby" },
+  { email: "fazlerabbysm@gmail.com", name: "Fazle Rabby" },
 ];
 
 export async function sendCynlexEmail({
