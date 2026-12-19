@@ -17,6 +17,7 @@ import {
   UserCheck,
   Star,
   X,
+  ChevronDown,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import TurnstileWidget from "@/components/site/turnstile-widget";
@@ -192,6 +193,7 @@ const inquiryOptions = [
 
 export default function PackagesPage() {
   const [selectedPkg, setSelectedPkg] = useState<string>("organic-growth");
+  const [showComparison, setShowComparison] = useState<boolean>(false);
   const [showInquiryForm, setShowInquiryForm] = useState<boolean>(false);
   const [form, setForm] = useState({
     name: "",
@@ -221,15 +223,6 @@ export default function PackagesPage() {
       setSelectedPkg(planParam);
     }
   }, []);
-
-  const handleSelectPackage = (pkgId: string) => {
-    setSelectedPkg(pkgId);
-    setShowInquiryForm(true);
-    setStatus("idle");
-    setErrorMsg("");
-    setTurnstileToken(null);
-    setTurnstileReset((n) => n + 1);
-  };
 
   const checkMath = (val: string) => {
     const num = parseInt(val, 10);
@@ -305,9 +298,9 @@ export default function PackagesPage() {
   };
 
   const inputClass =
-    "w-full bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3.5 text-white text-base placeholder:text-white/35 focus:border-[#DB84F9] focus:shadow-[0_0_18px_rgba(202,122,255,0.22)] focus:outline-none transition-all";
+    "w-full bg-[#06010F]/85 border border-[#CA7AFF]/25 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder:text-white/35 focus:border-[#DB84F9] focus:shadow-[0_0_16px_rgba(202,122,255,0.22)] focus:outline-none transition-all";
   const labelClass =
-    "text-xs font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/90 mb-2 block";
+    "text-[11px] font-mono tracking-[0.14em] uppercase text-[#CA7AFF]/90 mb-1.5 block";
 
   const renderIcon = (icon: PackagePlan["icon"], featured?: boolean) => {
     const cls = featured
@@ -496,61 +489,58 @@ export default function PackagesPage() {
                   </div>
                 )}
 
-                {/* ZONE 3: Clean Scannable Checklist with High-Contrast Emerald Glow Checkmarks */}
+                {/* ZONE 3: Concise Scannable Highlights */}
                 <div className="relative z-10 mt-7 flex-1">
-                  <p className="font-mono text-xs tracking-[0.18em] uppercase text-white/45 mb-5">
-                    What&apos;s Included
+                  <p className="font-mono text-xs tracking-[0.18em] uppercase text-white/45 mb-4">
+                    Key Highlights
                   </p>
-                  <ul className="space-y-4">
-                    {pkg.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-3.5">
+                  <ul className="space-y-3">
+                    {pkg.features.slice(0, 4).map((feat, idx) => (
+                      <li key={idx} className="flex items-center gap-3">
                         <span
-                          className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center shrink-0 ${
+                          className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 ${
                             feat.highlight
-                              ? "bg-emerald-400/25 border border-emerald-300/75 text-emerald-200 shadow-[0_0_16px_rgba(52,211,153,0.5)]"
-                              : "bg-emerald-400/15 border border-emerald-400/45 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.28)]"
+                              ? "bg-emerald-400/25 border border-emerald-300/75 text-emerald-200"
+                              : "bg-emerald-400/15 border border-emerald-400/45 text-emerald-300"
                           }`}
                         >
-                          <Check size={14} strokeWidth={3} />
+                          <Check size={12} strokeWidth={3} />
                         </span>
-                        <div className="leading-snug">
-                          <span
-                            className={`block text-base font-semibold ${
-                              feat.highlight ? "text-emerald-200" : "text-[#FFFCFF]"
-                            }`}
-                          >
-                            {feat.title}
-                          </span>
-                          <span className="block text-sm text-white/62 mt-0.5">
-                            {feat.detail}
-                          </span>
-                        </div>
+                        <span
+                          className={`text-sm sm:text-base font-medium leading-snug ${
+                            feat.highlight ? "text-emerald-200" : "text-[#FFFCFF]"
+                          }`}
+                        >
+                          {feat.title}
+                        </span>
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                {/* ZONE 4: Prominent CTA Button */}
-                <div className="relative z-10 mt-9 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectPackage(pkg.id)}
-                    className={`w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full text-sm sm:text-base font-semibold tracking-wider uppercase cursor-pointer transition-all duration-300 ${
-                      pkg.featured
-                        ? "violet-btn-primary"
-                        : "border border-[#CA7AFF]/45 bg-[#170034]/75 text-white hover:bg-[#A855F7] hover:border-[#DB84F9] hover:shadow-[0_0_32px_rgba(168,85,247,0.45)]"
-                    }`}
-                  >
-                    <span>{pkg.ctaLabel}</span>
-                    <ArrowUpRight size={18} />
-                  </button>
                 </div>
               </motion.div>
             ))}
           </div>
 
+          {/* Comparison Toggle Button */}
+          <div className="mt-10 sm:mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowComparison((prev) => !prev)}
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-[#CA7AFF]/45 bg-[#170034]/85 hover:bg-[#A855F7]/25 hover:border-[#DB84F9] text-sm font-semibold tracking-wider uppercase text-[#FFFCFF] transition-all duration-300 cursor-pointer"
+            >
+              <span>{showComparison ? "Hide Full Comparison" : "Compare All Packages"}</span>
+              <ChevronDown
+                size={17}
+                className={`text-[#CA7AFF] transition-transform duration-300 ${
+                  showComparison ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+
           {/* ============ AT-A-GLANCE COMPARISON MATRIX ============ */}
-          <div id="comparison" className="mt-16 md:mt-24 scroll-mt-24">
+          {showComparison && (
+            <div id="comparison" className="mt-12 md:mt-16 scroll-mt-24">
             <div className="text-center mb-10">
               <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
                 Quick Comparison
@@ -613,7 +603,8 @@ export default function PackagesPage() {
                 </table>
               </div>
             </div>
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -681,105 +672,88 @@ export default function PackagesPage() {
               <div
                 onClick={(e) => e.stopPropagation()}
                 data-lenis-prevent
-                className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto overscroll-contain text-left rounded-3xl p-5 sm:p-8 bg-[#090216] border border-[#CA7AFF]/40 shadow-2xl"
+                className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain text-left rounded-3xl p-5 sm:p-6 bg-[#090216] border border-[#CA7AFF]/40 shadow-2xl"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/60 to-transparent" />
 
-                <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#CA7AFF]/20">
+                <div className="flex items-start justify-between gap-4 pb-3.5 mb-4 border-b border-[#CA7AFF]/20">
                   <div>
                     <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#CA7AFF]">
                       Direct Package Inquiry
                     </span>
-                    <h3 className="mt-1 font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
-                      Request Custom Package Quote
+                    <h3 className="mt-0.5 font-display font-bold text-lg sm:text-xl text-[#FFFCFF]">
+                      Get Custom Package Quote
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowInquiryForm(false)}
                     aria-label="Close popup"
-                    className="h-9 w-9 rounded-full bg-white/5 hover:bg-[#CA7AFF]/20 text-white/70 hover:text-[#FFE3FF] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="h-8 w-8 rounded-full bg-white/5 hover:bg-[#CA7AFF]/20 text-white/70 hover:text-[#FFE3FF] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   >
-                    <X size={18} />
+                    <X size={16} />
                   </button>
                 </div>
 
                 {status === "success" ? (
-                  <div className="py-12 text-center">
-                    <div className="h-16 w-16 mx-auto rounded-2xl violet-luminous-tile flex items-center justify-center mb-5">
-                      <ShieldCheck size={30} className="text-[#FFFCFF]" />
+                  <div className="py-8 text-center">
+                    <div className="h-14 w-14 mx-auto rounded-2xl violet-luminous-tile flex items-center justify-center mb-4">
+                      <ShieldCheck size={26} className="text-[#FFFCFF]" />
                     </div>
-                    <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
                       Package Query Received!
                     </h3>
-                    <p className="mt-3 text-base text-white/75 max-w-md mx-auto leading-relaxed">
+                    <p className="mt-2.5 text-sm text-white/75 max-w-sm mx-auto leading-relaxed">
                       Thank you for selecting{" "}
                       <span className="text-[#DB84F9] font-semibold">{selectedOption.label}</span>.
-                      Our team will reach out within 24 hours to discuss your goals and finalize
-                      pricing. A confirmation email has been sent to your inbox.
+                      Our team will reach out within 24 hours with a tailored proposal.
                     </p>
                     <button
                       type="button"
                       onClick={() => setStatus("idle")}
-                      className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
+                      className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
                     >
                       Send Another Query
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    {/* Step 1: Visual Package Selector Pills */}
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Package Dropdown Selector */}
                     <div>
-                      <label className={labelClass}>1. Choose Your Package *</label>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-2">
-                        {inquiryOptions.map((opt) => {
-                          const active = selectedPkg === opt.id;
-                          return (
-                            <button
+                      <label htmlFor="pkg-select" className={labelClass}>
+                        Select Package *
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="pkg-select"
+                          value={selectedPkg}
+                          onChange={(e) => setSelectedPkg(e.target.value)}
+                          className={
+                            inputClass +
+                            " appearance-none pr-10 cursor-pointer font-medium text-[#FFE3FF]"
+                          }
+                        >
+                          {inquiryOptions.map((opt) => (
+                            <option
                               key={opt.id}
-                              type="button"
-                              onClick={() => setSelectedPkg(opt.id)}
-                              className={`text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                                active
-                                  ? "bg-gradient-to-br from-[#8B3DFF]/35 to-[#CA7AFF]/20 border-[#DB84F9] shadow-[0_0_26px_rgba(168,85,247,0.35)]"
-                                  : "bg-[#06010F]/65 border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50"
-                              }`}
+                              value={opt.id}
+                              className="bg-[#090216] text-white"
                             >
-                              <div className="flex items-center justify-between gap-2">
-                                <span
-                                  className={`font-display font-bold text-base ${
-                                    active ? "text-[#FFFCFF]" : "text-white/85"
-                                  }`}
-                                >
-                                  {opt.short}
-                                </span>
-                                <span
-                                  className={`h-5 w-5 rounded-full border flex items-center justify-center ${
-                                    active
-                                      ? "bg-emerald-400 border-emerald-200 text-[#04010A]"
-                                      : "border-[#CA7AFF]/35"
-                                  }`}
-                                >
-                                  {active && <Check size={12} strokeWidth={3} />}
-                                </span>
-                              </div>
-                              <p
-                                className={`mt-1.5 font-mono text-sm ${
-                                  active ? "text-emerald-300" : "text-[#CA7AFF]/80"
-                                }`}
-                              >
-                                {opt.price}
-                              </p>
-                            </button>
-                          );
-                        })}
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          size={16}
+                          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#CA7AFF]"
+                        />
                       </div>
                     </div>
 
-                    {/* Step 2: Client Info */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {/* Client Info */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className={labelClass}>2. Full Name *</label>
+                        <label className={labelClass}>Full Name *</label>
                         <input
                           type="text"
                           required
@@ -790,7 +764,7 @@ export default function PackagesPage() {
                         />
                       </div>
                       <div>
-                        <label className={labelClass}>Phone / WhatsApp Number *</label>
+                        <label className={labelClass}>Phone / WhatsApp *</label>
                         <input
                           type="tel"
                           required
@@ -802,7 +776,7 @@ export default function PackagesPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className={labelClass}>Email Address *</label>
                         <input
@@ -811,12 +785,12 @@ export default function PackagesPage() {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           className={inputClass}
-                          placeholder="you@yourbusiness.com"
+                          placeholder="you@business.com"
                         />
                       </div>
                       <div>
                         <label className={labelClass}>
-                          Current Website / Facebook Page{" "}
+                          Website / FB Page{" "}
                           <span className="text-white/35 normal-case">(optional)</span>
                         </label>
                         <input
@@ -824,22 +798,20 @@ export default function PackagesPage() {
                           value={form.website}
                           onChange={(e) => setForm({ ...form, website: e.target.value })}
                           className={inputClass}
-                          placeholder="https://yourbusiness.com or FB page link"
+                          placeholder="https://..."
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className={labelClass}>
-                        Tell Us About Your Business &amp; Goals *
-                      </label>
+                      <label className={labelClass}>Business &amp; Goals *</label>
                       <textarea
                         required
-                        rows={4}
+                        rows={2}
                         value={form.details}
                         onChange={(e) => setForm({ ...form, details: e.target.value })}
                         className={inputClass + " resize-none"}
-                        placeholder={`Share your goals for ${selectedOption.short}, timeline, or any specific requirements...`}
+                        placeholder={`Brief goals for ${selectedOption.short}...`}
                       />
                     </div>
 
@@ -849,30 +821,25 @@ export default function PackagesPage() {
                     </div>
 
                     {/* Math verification + Submit row */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-3">
-                          <span className="text-white text-sm font-mono">
-                            {mathQ.a} + {mathQ.b} =
-                          </span>
-                          <input
-                            type="number"
-                            value={mathQ.answer}
-                            onChange={(e) => checkMath(e.target.value)}
-                            className="w-14 bg-transparent border-b border-[#CA7AFF]/35 text-white text-sm text-center focus:border-[#DB84F9] focus:outline-none"
-                            placeholder="?"
-                          />
-                          {mathVerified && <ShieldCheck size={16} className="text-emerald-300" />}
-                        </div>
-                        <span className="text-xs font-mono tracking-[0.12em] uppercase text-white/50">
-                          Quick verification
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                      <div className="flex items-center gap-2.5 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-3.5 py-2 self-start sm:self-auto">
+                        <span className="text-white text-xs font-mono">
+                          {mathQ.a} + {mathQ.b} =
                         </span>
+                        <input
+                          type="number"
+                          value={mathQ.answer}
+                          onChange={(e) => checkMath(e.target.value)}
+                          className="w-11 bg-transparent border-b border-[#CA7AFF]/35 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
+                          placeholder="?"
+                        />
+                        {mathVerified && <ShieldCheck size={14} className="text-emerald-300" />}
                       </div>
 
                       <button
                         type="submit"
                         disabled={!canSubmit || status === "submitting"}
-                        className={`inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-sm tracking-wider uppercase transition-all duration-300 ${
+                        className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-xs tracking-wider uppercase transition-all duration-300 ${
                           canSubmit && status !== "submitting"
                             ? "violet-btn-primary cursor-pointer"
                             : "bg-[#CA7AFF]/15 text-white/35 border border-[#CA7AFF]/15 cursor-not-allowed"
@@ -880,18 +847,18 @@ export default function PackagesPage() {
                       >
                         {status === "submitting" ? (
                           <>
-                            <Loader2 size={16} className="animate-spin" /> Sending Query...
+                            <Loader2 size={14} className="animate-spin" /> Sending...
                           </>
                         ) : (
                           <>
-                            Request Quote for {selectedOption.short} <Send size={15} />
+                            Request Quote <Send size={13} />
                           </>
                         )}
                       </button>
                     </div>
 
                     {status === "error" && (
-                      <p className="text-sm text-rose-400">{errorMsg}</p>
+                      <p className="text-xs text-rose-400">{errorMsg}</p>
                     )}
                   </form>
                 )}
