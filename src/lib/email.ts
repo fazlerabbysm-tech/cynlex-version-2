@@ -37,18 +37,90 @@ export async function sendCynlexEmail({
   htmlContent,
   textContent,
   attachments,
-}: SendEmailOptions): Promise<{ sent: boolean; reason?: string }> {
-  const apiKey = process.env.BREVO_API_KEY?.trim();
-  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
-
-  if (!apiKey || apiKey === "YOUR_BREVO_API_KEY" || apiKey === "your-brevo-api-key") {
-    console.warn("[Cynlex Email] BREVO_API_KEY not configured — skipping email delivery.");
-    return { sent: false, reason: "BREVO_API_KEY not configured" };
-  }
+}: SendEmailOptions): Promise<{ sent: boolean; provider?: "resend" | "brevo"; reason?: string }> {
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const brevoKey = process.env.BREVO_API_KEY?.trim();
+  const senderEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    process.env.BREVO_SENDER_EMAIL?.trim() ||
+    "info@cynlex.com";
 
   const isTeamNotification = !to;
   const resolvedTo = to ?? TEAM_TO;
   const resolvedCc = cc ?? (isTeamNotification ? TEAM_CC : undefined);
+
+  let resendFailureReason: string | undefined;
+
+  // 1. Primary Provider: Resend
+  if (resendKey && resendKey !== "your-resend-api-key") {
+    const fromHeader = senderEmail.includes("<")
+      ? senderEmail
+      : `Cynlex Digital <${senderEmail}>`;
+
+    const postToResend = async (withAttachments: boolean) => {
+      return fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromHeader,
+          to: resolvedTo.map((r) => r.email),
+          ...(resolvedCc && resolvedCc.length > 0
+            ? { cc: resolvedCc.map((r) => r.email) }
+            : {}),
+          ...(replyTo ? { reply_to: replyTo.email } : {}),
+          subject,
+          html: htmlContent,
+          text: textContent,
+          ...(withAttachments && attachments && attachments.length > 0
+            ? {
+                attachments: attachments.map((a) => ({
+                  filename: a.name,
+                  content: a.content,
+                })),
+              }
+            : {}),
+        }),
+      });
+    };
+
+    try {
+      let res = await postToResend(true);
+
+      if (!res.ok && attachments && attachments.length > 0) {
+        const firstErr = await res.text();
+        console.warn(
+          "[Cynlex Email] Resend rejected attachment, retrying without attachment:",
+          res.status,
+          firstErr
+        );
+        res = await postToResend(false);
+      }
+
+      if (res.ok) {
+        return { sent: true, provider: "resend" };
+      }
+
+      const errText = await res.text();
+      resendFailureReason = `Resend ${res.status}: ${errText}`;
+      console.warn(
+        "[Cynlex Email] Resend API error, falling back to Brevo:",
+        resendFailureReason
+      );
+    } catch (err) {
+      resendFailureReason = err instanceof Error ? err.message : "Resend network error";
+      console.warn("[Cynlex Email] Resend network error, falling back to Brevo:", err);
+    }
+  }
+
+  // 2. Fallback Provider: Brevo
+  if (!brevoKey || brevoKey === "YOUR_BREVO_API_KEY" || brevoKey === "your-brevo-api-key") {
+    const reason = resendFailureReason || "Neither RESEND_API_KEY nor BREVO_API_KEY is configured";
+    console.warn("[Cynlex Email] Skipping email delivery:", reason);
+    return { sent: false, reason };
+  }
 
   const postToBrevo = async (withAttachments: boolean) => {
     return fetch("https://api.brevo.com/v3/smtp/email", {
@@ -56,7 +128,7 @@ export async function sendCynlexEmail({
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "api-key": apiKey,
+        "api-key": brevoKey,
       },
       body: JSON.stringify({
         sender: { name: "Cynlex Digital", email: senderEmail },
@@ -78,20 +150,34 @@ export async function sendCynlexEmail({
 
     if (!res.ok && attachments && attachments.length > 0) {
       const firstErr = await res.text();
-      console.warn("[Cynlex Email] Brevo rejected attachment, retrying without attachment:", res.status, firstErr);
+      console.warn(
+        "[Cynlex Email] Brevo rejected attachment, retrying without attachment:",
+        res.status,
+        firstErr
+      );
       res = await postToBrevo(false);
     }
 
     if (!res.ok) {
       const errText = await res.text();
       console.error("[Cynlex Email] Brevo API error:", res.status, errText);
-      return { sent: false, reason: `Brevo ${res.status}: ${errText}` };
+      return {
+        sent: false,
+        provider: "brevo",
+        reason: resendFailureReason
+          ? `${resendFailureReason} | Brevo ${res.status}: ${errText}`
+          : `Brevo ${res.status}: ${errText}`,
+      };
     }
 
-    return { sent: true };
+    return { sent: true, provider: "brevo" };
   } catch (err) {
-    console.error("[Cynlex Email] Network error:", err);
-    return { sent: false, reason: "Network error" };
+    console.error("[Cynlex Email] Brevo network error:", err);
+    return {
+      sent: false,
+      provider: "brevo",
+      reason: resendFailureReason ? `${resendFailureReason} | Brevo network error` : "Network error",
+    };
   }
 }
 

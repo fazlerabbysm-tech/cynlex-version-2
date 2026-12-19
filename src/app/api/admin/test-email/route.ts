@@ -8,8 +8,12 @@ export async function POST() {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const key = process.env.BREVO_API_KEY?.trim() || "";
-  const sender = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
+  const resendKey = process.env.RESEND_API_KEY?.trim() || "";
+  const brevoKey = process.env.BREVO_API_KEY?.trim() || "";
+  const sender =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    process.env.BREVO_SENDER_EMAIL?.trim() ||
+    "info@cynlex.com";
 
   const [teamResult, clientResult, dbHealth] = await Promise.all([
     sendCynlexEmail({
@@ -34,8 +38,11 @@ export async function POST() {
     clientResult,
     dbHealth,
     config: {
-      hasApiKey: Boolean(key),
-      keyPrefix: key ? `${key.slice(0, 8)}...` : "missing",
+      primaryProvider: resendKey ? "resend" : "brevo",
+      hasResendKey: Boolean(resendKey),
+      resendKeyPrefix: resendKey ? `${resendKey.slice(0, 8)}...` : "missing",
+      hasBrevoFallbackKey: Boolean(brevoKey),
+      brevoKeyPrefix: brevoKey ? `${brevoKey.slice(0, 8)}...` : "missing",
       senderEmail: sender,
     },
   });
