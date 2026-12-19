@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/site/navbar";
 import Hero from "@/components/site/hero";
 import BrandMarquee from "@/components/site/marquee";
 import Footer from "@/components/site/footer";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const StatsValues = dynamic(() => import("@/components/site/stats-values"));
 const Services = dynamic(() => import("@/components/site/services"));

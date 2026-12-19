@@ -18,12 +18,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = caseStudyDetails.find((c) => c.slug === slug);
-  if (!caseStudy) return { title: "Case study not found — Katella Digital" };
+  if (!caseStudy) return { title: "Case study not found — Cynlex Digital" };
   return {
-    title: `${caseStudy.title} — Katella Digital`,
+    title: `${caseStudy.title} — Cynlex Digital`,
     description: caseStudy.testimonial.quote.slice(0, 160),
+    alternates: {
+      canonical: `/case-studies/${slug}`,
+    },
     openGraph: {
-      title: `${caseStudy.title} — Katella Digital`,
+      title: `${caseStudy.title} — Cynlex Digital`,
       description: caseStudy.testimonial.quote.slice(0, 160),
       type: "website",
     },

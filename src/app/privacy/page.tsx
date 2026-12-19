@@ -4,6 +4,9 @@ export const metadata = {
   title: "Privacy Policy — Cynlex Digital",
   description:
     "How Cynlex Digital collects, uses, and protects information submitted through our website, strategy forms, and career applications.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {

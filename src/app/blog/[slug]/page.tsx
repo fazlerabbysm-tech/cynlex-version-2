@@ -17,6 +17,9 @@ export async function generateMetadata({
   return {
     title: post.metaTitle?.trim() || `${post.title} — Cynlex Digital Blog`,
     description: post.metaDescription?.trim() || post.excerpt,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
   };
 }
 

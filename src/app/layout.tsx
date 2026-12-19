@@ -5,6 +5,7 @@ import GlobalContactModal from "@/components/site/global-contact-modal";
 import SmoothScroll from "@/components/site/smooth-scroll";
 
 export const metadata: Metadata = {
+  metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL || "https://cynlex.com").trim()),
   title: "Cynlex Digital — Bangladesh's Premier Digital Marketing Agency",
   description:
     "Cynlex Digital helps Bangladeshi businesses grow online with Website Development, Meta Ads, Google Ads, and SEO. Free business growth consultation available.",

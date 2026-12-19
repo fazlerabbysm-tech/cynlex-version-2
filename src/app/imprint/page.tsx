@@ -4,6 +4,9 @@ export const metadata = {
   title: "Imprint & Legal Notice — Cynlex Digital",
   description:
     "Official company details, leadership, registered address, and contact information for Cynlex Digital in Dhaka, Bangladesh.",
+  alternates: {
+    canonical: "/imprint",
+  },
 };
 
 export default function ImprintPage() {

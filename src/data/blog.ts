@@ -1,3 +1,5 @@
+import { seoSeedPosts } from "./seo-seed-posts";
+
 export interface BlogSection {
   id: string;
   heading: string;
@@ -13,7 +15,12 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Web Development" | "SEO & Organic" | "Meta Ads";
+  category:
+    | "Web Development"
+    | "SEO & Organic"
+    | "Meta Ads"
+    | "Google Ads"
+    | "AI & Automation";
   tags: string[];
   publishedAt: string;
   readTime: string;
@@ -33,6 +40,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...seoSeedPosts,
   {
     slug: "why-bangladeshi-ecommerce-stores-lose-sales-on-mobile",
     title: "Why 80% of Bangladeshi E-commerce Stores Lose Mobile Buyers at Checkout",
@@ -221,4 +229,6 @@ export const blogCategories = [
   "Web Development",
   "SEO & Organic",
   "Meta Ads",
+  "Google Ads",
+  "AI & Automation",
 ] as const;

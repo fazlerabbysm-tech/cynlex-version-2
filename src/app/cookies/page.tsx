@@ -4,6 +4,9 @@ export const metadata = {
   title: "Cookie Policy — Cynlex Digital",
   description:
     "Details on how Cynlex Digital uses essential cookies and how you can manage cookie preferences in your browser.",
+  alternates: {
+    canonical: "/cookies",
+  },
 };
 
 export default function CookiesPage() {

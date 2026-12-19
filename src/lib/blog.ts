@@ -113,9 +113,53 @@ async function writeFallbackPosts(posts: DynamicBlogPost[]): Promise<void> {
   }
 }
 
+let seedSyncPromise: Promise<void> | null = null;
+
+async function syncSeedBlogPostsToDb(): Promise<void> {
+  if (seedSyncPromise) return seedSyncPromise;
+  seedSyncPromise = (async () => {
+    try {
+      const existing = await db.blogPost.findMany({
+        select: { slug: true },
+      });
+      const existingSlugs = new Set(existing.map((r) => r.slug));
+      const missing = staticPosts.filter((p) => !existingSlugs.has(p.slug));
+      if (missing.length === 0) return;
+
+      await db.blogPost.createMany({
+        data: missing.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          excerpt: p.excerpt,
+          category: p.category,
+          tags: JSON.stringify(p.tags),
+          publishedAt: p.publishedAt,
+          readTime: p.readTime,
+          coverImage: p.coverImage,
+          authorName: p.author.name,
+          authorInitials: p.author.initials,
+          keyTakeaways: JSON.stringify(p.keyTakeaways),
+          sections: JSON.stringify(p.sections),
+          quoteText: p.quote?.text || "",
+          quoteAttribution: p.quote?.attribution || "",
+          metaTitle: p.metaTitle || "",
+          metaDescription: p.metaDescription || "",
+          published: true,
+        })),
+        skipDuplicates: true,
+      });
+    } catch (err) {
+      seedSyncPromise = null;
+      throw err;
+    }
+  })();
+  return seedSyncPromise;
+}
+
 async function readDynamicPosts(): Promise<DynamicBlogPost[]> {
   try {
     await ensureDbTables();
+    await syncSeedBlogPostsToDb();
     const rows = await db.blogPost.findMany({
       orderBy: { createdAt: "desc" },
     });
