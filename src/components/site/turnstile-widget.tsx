@@ -18,6 +18,7 @@ declare global {
           "expired-callback"?: () => void;
           "error-callback"?: () => void;
           theme?: "dark" | "light" | "auto";
+          size?: "normal" | "compact" | "flexible";
         }
       ) => string;
       remove: (widgetId: string) => void;
@@ -55,12 +56,15 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
       containerRef.current.innerHTML = "";
+      const width = containerRef.current.clientWidth || window.innerWidth;
+      const widgetSize = width < 310 ? "compact" : "flexible";
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: SITE_KEY,
         callback: (token: string) => onVerifyRef.current(token),
         "expired-callback": () => onVerifyRef.current(null),
         "error-callback": () => onVerifyRef.current(null),
         theme: "dark",
+        size: widgetSize,
       });
     };
 
@@ -114,5 +118,5 @@ export default function TurnstileWidget({
     };
   }, [resetSignal]);
 
-  return <div ref={containerRef} className="min-h-[65px] flex items-center" />;
+  return <div ref={containerRef} className="w-full min-h-[65px] overflow-visible" />;
 }

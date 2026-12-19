@@ -120,27 +120,22 @@ export default function ContactModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           data-lenis-prevent
-          className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4"
-          style={{
-            background: "rgba(4, 1, 10, 0.78)",
-            backdropFilter: "blur(12px)",
-          }}
+          className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4 bg-[#04010A]/85 md:backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
-            initial={{ scale: 0.92, opacity: 0, y: 10 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.92, opacity: 0, y: 10 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             data-lenis-prevent
-            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl"
+            className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl"
             style={{
               background:
-                "linear-gradient(145deg, rgba(31, 8, 66, 0.94) 0%, rgba(13, 3, 30, 0.96) 55%, rgba(4, 1, 10, 0.98) 100%)",
-              backdropFilter: "blur(24px)",
+                "linear-gradient(145deg, rgba(31, 8, 66, 0.97) 0%, rgba(13, 3, 30, 0.98) 55%, rgba(4, 1, 10, 0.99) 100%)",
               border: "1px solid rgba(202, 122, 255, 0.35)",
               boxShadow:
-                "0 12px 48px rgba(4, 1, 10, 0.8), 0 0 70px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(255, 227, 255, 0.3)",
+                "0 12px 40px rgba(4, 1, 10, 0.8), inset 0 1px 0 rgba(255, 227, 255, 0.3)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
