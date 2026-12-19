@@ -274,10 +274,32 @@ export async function sendClientConfirmationEmail({
                 Message us anytime on WhatsApp at <a href="https://wa.me/8801792112950" style="color: #CA7AFF; text-decoration: none; font-weight: 600;">+880 1792112950</a> or simply reply to this email.
               </p>
             </div>
-            <div style="border-top: 1px solid rgba(202, 122, 255, 0.18); padding-top: 18px; font-size: 12px; color: #8A7AA8; line-height: 1.65;">
-              <strong style="color: #FFFCFF;">Cynlex Digital</strong> &mdash; Bangladesh&apos;s Premier Digital Growth Agency<br />
-              House 3, Road No. 5, F-Block, Mirpur-1, Dhaka 1216, Bangladesh<br />
-              <a href="https://cynlex.com" style="color: #CA7AFF; text-decoration: none;">cynlex.com</a> &middot; <a href="mailto:${escapeHtml(replyEmail)}" style="color: #CA7AFF; text-decoration: none;">${escapeHtml(replyEmail)}</a>
+            <div style="border-top: 1px solid rgba(202, 122, 255, 0.2); padding-top: 20px;">
+              <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: #FFFCFF; letter-spacing: 0.01em;">
+                Cynlex <span style="color: #CA7AFF;">Digital</span>
+              </p>
+              <p style="margin: 0 0 14px 0; font-size: 11px; color: #9D86C4; letter-spacing: 0.04em;">
+                Bangladesh&apos;s Premier Digital Growth Agency &middot; Web &middot; Meta Ads &middot; Google Ads &middot; SEO
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-right: 6px; padding-bottom: 6px;">
+                    <a href="https://www.instagram.com/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">Instagram</a>
+                  </td>
+                  <td style="padding-right: 6px; padding-bottom: 6px;">
+                    <a href="https://www.linkedin.com/in/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">LinkedIn</a>
+                  </td>
+                  <td style="padding-right: 6px; padding-bottom: 6px;">
+                    <a href="https://www.youtube.com/@cynlexdigital" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">YouTube</a>
+                  </td>
+                  <td style="padding-right: 6px; padding-bottom: 6px;">
+                    <a href="https://x.com/cynlexdigital/" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">X</a>
+                  </td>
+                  <td style="padding-bottom: 6px;">
+                    <a href="https://wa.me/8801792112950" style="display: inline-block; padding: 6px 11px; border-radius: 999px; background-color: #170034; border: 1px solid rgba(202, 122, 255, 0.35); color: #FFE3FF; font-size: 11px; font-weight: 600; text-decoration: none;">WhatsApp</a>
+                  </td>
+                </tr>
+              </table>
             </div>
           </td>
         </tr>
