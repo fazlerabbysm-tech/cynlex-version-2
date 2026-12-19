@@ -4,11 +4,23 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE_NAME = "cynlex_admin_session";
 
 function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "cynlex-admin-2026";
+  const pw = process.env.ADMIN_PASSWORD?.trim();
+  if (pw && pw !== "YOUR_STRONG_ADMIN_PASSWORD" && pw !== "change-this-strong-password") {
+    return pw;
+  }
+  const secret = process.env.ADMIN_SECRET?.trim();
+  if (secret && secret !== "change-this-random-session-secret") {
+    return secret;
+  }
+  return "";
 }
 
 function getSigningSecret(): string {
-  return process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || "cynlex-session-secret-2026";
+  return (
+    process.env.ADMIN_SECRET?.trim() ||
+    process.env.ADMIN_PASSWORD?.trim() ||
+    "cynlex-session-secret-2026"
+  );
 }
 
 export function createAdminToken(): string {
@@ -33,9 +45,11 @@ export function verifyAdminToken(token: string | undefined): boolean {
 
 export function checkAdminPassword(password: string): boolean {
   const expected = getAdminPassword();
+  const clean = password.trim();
+  if (!expected || !clean) return false;
   try {
     return crypto.timingSafeEqual(
-      Buffer.from(password, "utf-8"),
+      Buffer.from(clean, "utf-8"),
       Buffer.from(expected, "utf-8")
     );
   } catch {
