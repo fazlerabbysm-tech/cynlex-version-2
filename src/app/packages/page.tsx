@@ -168,11 +168,16 @@ const packages: PackagePlan[] = [
 
 const comparisonRows = [
   { label: "New Website Build / Redesign", p1: "New Build", p2: "Revamp Included", p3: "Full Revamp + CRO" },
-  { label: "Ongoing Website Maintenance", p1: "30 Days", p2: true, p3: true },
-  { label: "SEO & Google Visibility", p1: "Foundational", p2: "Full Growth SEO", p3: "Advanced SEO + GEO" },
-  { label: "Organic Social Media Management", p1: false, p2: true, p3: true },
+  { label: "Mobile-First & Speed Optimization", p1: true, p2: true, p3: true },
+  { label: "Payment & WhatsApp Lead Integration", p1: true, p2: true, p3: true },
+  { label: "Ongoing Website Maintenance", p1: "30 Days Free", p2: true, p3: true },
+  { label: "On-Page & Technical SEO", p1: "Foundational", p2: "Full Growth SEO", p3: "Advanced SEO" },
+  { label: "AI Search (GEO) & Authority Building", p1: false, p2: "Included", p3: "Full Scale" },
+  { label: "Organic Social Media & Content", p1: false, p2: true, p3: true },
   { label: "Meta Ads (Facebook & Instagram)", p1: false, p2: false, p3: true },
+  { label: "Meta Pixel, CAPI & Auto-Reply Bot", p1: "Basic Pixel", p2: "Pixel + GA4", p3: "Full CAPI + Bot" },
   { label: "Google Ads (Search, YouTube, PMax)", p1: false, p2: false, p3: true },
+  { label: "Performance Reporting & Strategy Calls", p1: "Launch Handover", p2: "Monthly Report", p3: "Weekly Strategy" },
   { label: "Dedicated Project Manager", p1: false, p2: false, p3: true },
 ];
 
@@ -193,7 +198,6 @@ const inquiryOptions = [
 
 export default function PackagesPage() {
   const [selectedPkg, setSelectedPkg] = useState<string>("organic-growth");
-  const [showComparison, setShowComparison] = useState<boolean>(false);
   const [showInquiryForm, setShowInquiryForm] = useState<boolean>(false);
   const [form, setForm] = useState({
     name: "",
@@ -521,26 +525,22 @@ export default function PackagesPage() {
             ))}
           </div>
 
-          {/* Comparison Toggle Button */}
+          {/* Comparison Jump Button */}
           <div className="mt-10 sm:mt-12 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowComparison((prev) => !prev)}
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-[#CA7AFF]/45 bg-[#170034]/85 hover:bg-[#A855F7]/25 hover:border-[#DB84F9] text-sm font-semibold tracking-wider uppercase text-[#FFFCFF] transition-all duration-300 cursor-pointer"
+            <a
+              href="#comparison"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-[#CA7AFF]/45 bg-[#170034]/85 hover:bg-[#A855F7]/25 hover:border-[#DB84F9] text-sm font-semibold tracking-wider uppercase text-[#FFFCFF] transition-all duration-300"
             >
-              <span>{showComparison ? "Hide Full Comparison" : "Compare All Packages"}</span>
+              <span>Compare All Packages</span>
               <ChevronDown
                 size={17}
-                className={`text-[#CA7AFF] transition-transform duration-300 ${
-                  showComparison ? "rotate-180" : ""
-                }`}
+                className="text-[#CA7AFF] transition-transform duration-300 group-hover:translate-y-0.5"
               />
-            </button>
+            </a>
           </div>
 
           {/* ============ AT-A-GLANCE COMPARISON MATRIX ============ */}
-          {showComparison && (
-            <div id="comparison" className="mt-12 md:mt-16 scroll-mt-24">
+          <div id="comparison" className="mt-12 md:mt-16 scroll-mt-24">
             <div className="text-center mb-10">
               <span className="font-mono text-xs tracking-[0.22em] uppercase text-[#CA7AFF]">
                 Quick Comparison
@@ -603,8 +603,7 @@ export default function PackagesPage() {
                 </table>
               </div>
             </div>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
