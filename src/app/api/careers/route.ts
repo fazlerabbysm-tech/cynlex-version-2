@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Job Application — ${cleanRole}\nApplicant: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone}\nCV File: ${cleanCvName} (Preview in Admin Dashboard)\nPortfolio: ${cleanPortfolio || "N/A"}\n\nCover Letter:\n${cleanCover}`;
 
-    await Promise.all([
+    const [teamEmail, clientEmail] = await Promise.all([
       sendCynlexEmail({
         subject: `[Cynlex Careers] ${cleanRole} — ${cleanName}`,
         replyTo: { email: cleanEmail, name: cleanName },
@@ -167,7 +167,15 @@ export async function POST(req: NextRequest) {
       }),
     ]);
 
-    return NextResponse.json({ success: true, id: record.id });
+    if (!teamEmail.sent || !clientEmail.sent) {
+      console.error("[Careers Email Delivery]", { teamEmail, clientEmail });
+    }
+
+    return NextResponse.json({
+      success: true,
+      id: record.id,
+      emailDelivery: { team: teamEmail, client: clientEmail },
+    });
   } catch (err) {
     console.error("Careers API error:", err);
     return NextResponse.json(

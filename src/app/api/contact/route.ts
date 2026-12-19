@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
 
     const textContent = `${badgeLabel} from ${cleanName} (${cleanEmail})\nPhone: ${cleanPhone || "Not provided"}\nService/Package: ${cleanService}\nSource: ${resolvedSource}\n\nDetails:\n${cleanDetails}`;
 
-    await Promise.all([
+    const [teamEmail, clientEmail] = await Promise.all([
       sendCynlexEmail({
         subject: `[Cynlex ${isPackage ? "Package" : "Inquiry"}] ${cleanService} — ${cleanName}`,
         replyTo: { email: cleanEmail, name: cleanName },
@@ -138,7 +138,15 @@ export async function POST(req: NextRequest) {
       }),
     ]);
 
-    return NextResponse.json({ success: true, id: record.id });
+    if (!teamEmail.sent || !clientEmail.sent) {
+      console.error("[Contact Email Delivery]", { teamEmail, clientEmail });
+    }
+
+    return NextResponse.json({
+      success: true,
+      id: record.id,
+      emailDelivery: { team: teamEmail, client: clientEmail },
+    });
   } catch (err) {
     console.error("Contact API error:", err);
     return NextResponse.json(

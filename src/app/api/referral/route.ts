@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Referral Partner Registration\nName: ${cleanName}\nPhone: ${cleanPhone}\nEmail: ${cleanEmail}\nReferral Note: ${cleanNote || "None"}\nID: ${record.id}`;
 
-    await Promise.all([
+    const [teamEmail, clientEmail] = await Promise.all([
       sendCynlexEmail({
         subject: `[Cynlex Referral Partner] ${cleanName} (${cleanPhone})`,
         replyTo: { email: cleanEmail, name: cleanName },
@@ -115,11 +115,16 @@ export async function POST(req: NextRequest) {
       }),
     ]);
 
+    if (!teamEmail.sent || !clientEmail.sent) {
+      console.error("[Referral Email Delivery]", { teamEmail, clientEmail });
+    }
+
     return NextResponse.json({
       success: true,
       id: record.id,
       source: record.source,
       type: record.type,
+      emailDelivery: { team: teamEmail, client: clientEmail },
     });
   } catch (err) {
     console.error("Referral API error:", err);
