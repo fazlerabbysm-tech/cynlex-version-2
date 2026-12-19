@@ -1,7 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
-import { db } from "@/lib/db";
+import { db, ensureDbTables } from "@/lib/db";
 
 export type SubmissionType = "contact" | "packages" | "careers" | "referral";
 export type SubmissionStatus = "new" | "contacted" | "closed";
@@ -101,6 +101,7 @@ export async function createSubmission(input: CreateSubmissionInput): Promise<Su
   const cleanMeta = input.meta ?? {};
 
   try {
+    await ensureDbTables();
     const created = await db.submission.create({
       data: {
         type: input.type,
@@ -140,6 +141,7 @@ export async function createSubmission(input: CreateSubmissionInput): Promise<Su
 
 export async function listSubmissions(): Promise<SubmissionRecord[]> {
   try {
+    await ensureDbTables();
     const rows = await db.submission.findMany({
       orderBy: { createdAt: "desc" },
     });

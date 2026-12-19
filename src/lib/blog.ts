@@ -1,6 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { db } from "@/lib/db";
+import { db, ensureDbTables } from "@/lib/db";
 import { blogPosts as staticPosts, type BlogPost, type BlogSection } from "@/data/blog";
 
 export interface DynamicBlogPost extends BlogPost {
@@ -115,6 +115,7 @@ async function writeFallbackPosts(posts: DynamicBlogPost[]): Promise<void> {
 
 async function readDynamicPosts(): Promise<DynamicBlogPost[]> {
   try {
+    await ensureDbTables();
     const rows = await db.blogPost.findMany({
       orderBy: { createdAt: "desc" },
     });
@@ -190,6 +191,7 @@ export async function upsertBlogPost(
   };
 
   try {
+    await ensureDbTables();
     const saved = await db.blogPost.upsert({
       where: { slug: cleanSlug },
       create: payload,
