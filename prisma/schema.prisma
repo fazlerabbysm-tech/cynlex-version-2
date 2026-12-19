@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -24,7 +24,7 @@ model User {
 model Post {
   id        String   @id @default(cuid())
   title     String
-  content   String?
+  content   String?  @db.LongText
   published Boolean  @default(false)
   authorId  String
   createdAt DateTime @default(now())
@@ -39,8 +39,8 @@ model Submission {
   email     String
   phone     String   @default("")
   subject   String   @default("")
-  details   String   @default("")
-  meta      String   @default("{}")
+  details   String   @db.LongText
+  meta      String   @db.LongText
   status    String   @default("new")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -50,20 +50,20 @@ model BlogPost {
   id               String   @id @default(cuid())
   slug             String   @unique
   title            String
-  excerpt          String
+  excerpt          String   @db.Text
   category         String
-  tags             String   @default("[]")
+  tags             String   @db.Text
   publishedAt      String
   readTime         String   @default("5 min read")
-  coverImage       String   @default("/images/service-web-dev.jpg")
+  coverImage       String   @db.LongText
   authorName       String   @default("Cynlex Digital")
   authorInitials   String   @default("CD")
-  keyTakeaways     String   @default("[]")
-  sections         String   @default("[]")
-  quoteText        String   @default("")
+  keyTakeaways     String   @db.LongText
+  sections         String   @db.LongText
+  quoteText        String   @db.Text
   quoteAttribution String   @default("")
   metaTitle        String   @default("")
-  metaDescription  String   @default("")
+  metaDescription  String   @db.Text
   published        Boolean  @default(true)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
