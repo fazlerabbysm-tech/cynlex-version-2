@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { sendCynlexEmail } from "@/lib/email";
+import { checkDbHealth } from "@/lib/db";
+import { sendClientConfirmationEmail, sendCynlexEmail } from "@/lib/email";
 
 export async function POST() {
   if (!(await isAdminAuthenticated())) {
@@ -10,17 +11,28 @@ export async function POST() {
   const key = process.env.BREVO_API_KEY?.trim() || "";
   const sender = process.env.BREVO_SENDER_EMAIL?.trim() || "info@cynlex.com";
 
-  const result = await sendCynlexEmail({
-    subject: "[Cynlex Test] Brevo Email Delivery Check",
-    htmlContent:
-      "<p>This is a live test email from <strong>Cynlex Digital</strong> on Hostinger. Brevo API delivery is working!</p>",
-    textContent:
-      "This is a live test email from Cynlex Digital on Hostinger. Brevo API delivery is working!",
-  });
+  const [teamResult, clientResult, dbHealth] = await Promise.all([
+    sendCynlexEmail({
+      subject: "[Cynlex Test] Team Notification Check",
+      htmlContent:
+        "<p>This is a live team notification test from <strong>Cynlex Digital</strong> on Hostinger.</p>",
+      textContent:
+        "This is a live team notification test from Cynlex Digital on Hostinger.",
+    }),
+    sendClientConfirmationEmail({
+      toEmail: "cynlexdigital@gmail.com",
+      toName: "Test Submitter",
+      type: "contact",
+      subjectLabel: "Website Development",
+    }),
+    checkDbHealth(),
+  ]);
 
   return NextResponse.json({
-    success: result.sent,
-    result,
+    success: teamResult.sent && clientResult.sent,
+    result: teamResult,
+    clientResult,
+    dbHealth,
     config: {
       hasApiKey: Boolean(key),
       keyPrefix: key ? `${key.slice(0, 8)}...` : "missing",

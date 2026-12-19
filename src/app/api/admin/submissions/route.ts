@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkDbHealth } from "@/lib/db";
 import {
   deleteSubmission,
   listSubmissions,
@@ -14,7 +15,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const raw = await listSubmissions();
+  const [raw, dbHealth] = await Promise.all([listSubmissions(), checkDbHealth()]);
   const submissions = raw.map((item) => {
     if (!item.meta?.cvData) return item;
     const { cvData: _omit, ...restMeta } = item.meta;
@@ -27,7 +28,7 @@ export async function GET() {
       },
     };
   });
-  return NextResponse.json({ submissions });
+  return NextResponse.json({ submissions, dbHealth });
 }
 
 export async function PATCH(req: NextRequest) {

@@ -92,6 +92,11 @@ export default function SecretAdminDashboardPage() {
     ok: boolean;
     message: string;
   } | null>(null);
+  const [dbHealth, setDbHealth] = useState<{
+    ok: boolean;
+    count?: number;
+    error?: string;
+  } | null>(null);
 
   const handleTestEmail = async () => {
     setTestingEmail(true);
@@ -99,17 +104,16 @@ export default function SecretAdminDashboardPage() {
     try {
       const res = await fetch("/api/admin/test-email", { method: "POST" });
       const data = await res.json();
-      if (data.success) {
-        setEmailTestInfo({
-          ok: true,
-          message: `Test email sent! (Sender: ${data.config?.senderEmail}, Key: ${data.config?.keyPrefix})`,
-        });
-      } else {
-        setEmailTestInfo({
-          ok: false,
-          message: `Failed: ${data.result?.reason || data.error || "Unknown error"} (Key: ${data.config?.keyPrefix || "none"}, Sender: ${data.config?.senderEmail || "none"})`,
-        });
-      }
+      if (data.dbHealth) setDbHealth(data.dbHealth);
+      const teamStatus = data.result?.sent ? "OK" : `ERR(${data.result?.reason || "fail"})`;
+      const clientStatus = data.clientResult?.sent ? "OK" : `ERR(${data.clientResult?.reason || "fail"})`;
+      const dbStatus = data.dbHealth?.ok
+        ? `OK(${data.dbHealth.count} rows)`
+        : `ERR(${data.dbHealth?.error || "fail"})`;
+      setEmailTestInfo({
+        ok: Boolean(data.success),
+        message: `Team: ${teamStatus} | Client: ${clientStatus} | MySQL: ${dbStatus} (Sender: ${data.config?.senderEmail || "none"})`,
+      });
     } catch {
       setEmailTestInfo({ ok: false, message: "Network error testing email." });
     } finally {
@@ -128,6 +132,9 @@ export default function SecretAdminDashboardPage() {
       const data = await res.json();
       if (Array.isArray(data.submissions)) {
         setSubmissions(data.submissions);
+      }
+      if (data.dbHealth) {
+        setDbHealth(data.dbHealth);
       }
     } finally {
       setLoading(false);
@@ -536,6 +543,11 @@ export default function SecretAdminDashboardPage() {
         </header>
 
         <main className="flex-1 p-5 sm:p-8 space-y-6">
+          {dbHealth && !dbHealth.ok && (
+            <div className="rounded-2xl px-4 py-3 text-xs font-mono bg-rose-500/15 border border-rose-400/45 text-rose-200 break-all">
+              MySQL Connection Error: {dbHealth.error || "Unable to connect to DATABASE_URL"}
+            </div>
+          )}
           {emailTestInfo && (
             <div
               className={`rounded-2xl px-4 py-3 text-xs font-mono flex items-center justify-between gap-3 border ${

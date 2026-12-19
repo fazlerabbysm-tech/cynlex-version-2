@@ -68,3 +68,18 @@ export async function ensureDbTables(): Promise<void> {
   }
   return globalForPrisma.schemaReadyPromise;
 }
+
+export async function checkDbHealth(): Promise<{
+  ok: boolean;
+  count?: number;
+  error?: string;
+}> {
+  try {
+    await ensureDbTables();
+    const count = await db.submission.count();
+    return { ok: true, count };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { ok: false, error: message };
+  }
+}
