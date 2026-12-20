@@ -28,7 +28,7 @@ const footerLinks = [
   {
     title: "Connect",
     items: [
-      { label: "Free Consultation", href: "/#contact" },
+      { label: "Facebook", href: "https://www.facebook.com/cynlexdigital/", external: true },
       { label: "Instagram", href: "https://www.instagram.com/cynlexdigital/", external: true },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/cynlexdigital/", external: true },
       { label: "YouTube", href: "https://www.youtube.com/@cynlexdigital", external: true },

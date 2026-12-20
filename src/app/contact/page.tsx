@@ -13,38 +13,80 @@ import {
   Check,
   MessageCircle,
   Clock,
-  Sparkles,
-  Video,
   ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
 import PageShell from "@/components/site/page-shell";
 import TurnstileWidget from "@/components/site/turnstile-widget";
 
-const serviceOptions = [
-  "Launch Starter (৳25K)",
-  "Organic Growth (৳45K/mo)",
-  "Full-Scale Dominance (৳85K/mo)",
+const services = [
   "Website Development",
   "Meta Ads",
   "Google Ads",
   "SEO",
-  "Free Growth Audit",
+  "Full Growth Package",
+  "Other",
 ];
 
-const budgetOptions = [
-  "Under ৳30,000",
-  "৳30,000 – ৳60,000",
-  "৳60,000 – ৳1,00,000",
-  "৳1,00,000+",
-  "Flexible / Need Advice",
-];
-
-const contactChannels = [
-  { id: "WhatsApp", label: "WhatsApp", icon: MessageCircle },
-  { id: "Phone Call", label: "Phone Call", icon: Phone },
-  { id: "Google Meet", label: "Google Meet", icon: Video },
-  { id: "Email", label: "Email", icon: Mail },
+const socialProfiles = [
+  {
+    name: "Facebook",
+    handle: "@cynlexdigital",
+    href: "https://www.facebook.com/cynlexdigital/",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M13.5 21v-7.8h2.6l.4-3h-3v-1.9c0-.9.2-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2H7.6v3h2.6V21h3.3z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    handle: "@cynlexdigital",
+    href: "https://www.instagram.com/cynlexdigital/",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.9" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+      </svg>
+    ),
+  },
+  {
+    name: "LinkedIn",
+    handle: "/in/cynlexdigital",
+    href: "https://www.linkedin.com/in/cynlexdigital/",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "YouTube",
+    handle: "@cynlexdigital",
+    href: "https://www.youtube.com/@cynlexdigital",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19C2 8.77 2 12 2 12s0 3.23.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.42-4.81ZM10 15V9l5.2 3-5.2 3Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "X (Twitter)",
+    handle: "@cynlexdigital",
+    href: "https://x.com/cynlexdigital/",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
+  {
+    name: "WhatsApp",
+    handle: "+880 1792-112950",
+    href: "https://wa.me/8801792112950",
+    icon: <MessageCircle size={19} />,
+  },
 ];
 
 const nextSteps = [
@@ -69,14 +111,11 @@ const nextSteps = [
 ];
 
 export default function ContactPage() {
-  const [selectedServices, setSelectedServices] = useState<string[]>(["Free Growth Audit"]);
-  const [selectedBudget, setSelectedBudget] = useState<string>("৳30,000 – ৳60,000");
-  const [preferredChannel, setPreferredChannel] = useState<string>("WhatsApp");
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    website: "",
+    service: "",
     details: "",
   });
 
@@ -122,16 +161,6 @@ export default function ContactPage() {
     return () => clearInterval(timer);
   }, []);
 
-  const toggleService = (svc: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(svc)
-        ? prev.length > 1
-          ? prev.filter((s) => s !== svc)
-          : prev
-        : [...prev, svc]
-    );
-  };
-
   const copyValue = async (key: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -148,40 +177,28 @@ export default function ContactPage() {
     setMathVerified(num === mathQ.a + mathQ.b);
   };
 
-  // Interactive progress score
-  const completionPct = useMemo(() => {
-    let score = 20; // services + budget + channel defaults
-    if (form.name.trim()) score += 20;
-    if (form.phone.trim()) score += 20;
-    if (form.email.trim()) score += 15;
-    if (form.details.trim()) score += 15;
-    if (mathVerified) score += 10;
-    return score;
-  }, [form, mathVerified]);
-
   const canSubmit =
     form.name.trim() &&
     form.email.trim() &&
     form.phone.trim() &&
-    selectedServices.length > 0 &&
+    form.service.trim() &&
     form.details.trim() &&
     mathVerified &&
     Boolean(turnstileToken);
 
-  // Dynamic WhatsApp link prefilled with visitor's interactive selections
   const whatsappUrl = useMemo(() => {
     const text = [
       `Assalamu Alaikum Cynlex Digital!`,
       form.name.trim() ? `Name: ${form.name.trim()}` : null,
-      `Interested in: ${selectedServices.join(", ")}`,
-      `Budget Range: ${selectedBudget}`,
-      form.website.trim() ? `Website/Page: ${form.website.trim()}` : null,
-      form.details.trim() ? `Details: ${form.details.trim()}` : "I'd love to discuss a growth strategy for my business.",
+      form.service.trim() ? `Interested in: ${form.service.trim()}` : null,
+      form.details.trim()
+        ? `Details: ${form.details.trim()}`
+        : "I'd love to discuss a growth strategy for my business.",
     ]
       .filter(Boolean)
       .join("\n");
     return `https://wa.me/8801792112950?text=${encodeURIComponent(text)}`;
-  }, [form, selectedServices, selectedBudget]);
+  }, [form]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,26 +207,14 @@ export default function ContactPage() {
     setStatus("submitting");
     setErrorMsg("");
 
-    const compiledDetails = [
-      `Services Selected: ${selectedServices.join(", ")}`,
-      `Estimated Budget: ${selectedBudget}`,
-      `Preferred Contact Channel: ${preferredChannel}`,
-      form.website.trim() ? `Website / Page: ${form.website.trim()}` : "Website: Not provided",
-      "",
-      "Project Details:",
-      form.details.trim(),
-    ].join("\n");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          service: selectedServices.join(" + "),
-          details: compiledDetails,
+          ...form,
+          type: "contact",
+          source: "contact-page",
           mathAnswer: mathQ.answer,
           mathExpected: mathQ.a + mathQ.b,
           turnstileToken,
@@ -218,7 +223,7 @@ export default function ContactPage() {
       const data = await res.json();
       if (data.success) {
         setStatus("success");
-        setForm({ name: "", email: "", phone: "", website: "", details: "" });
+        setForm({ name: "", email: "", phone: "", service: "", details: "" });
         const a = Math.floor(Math.random() * 9) + 1;
         const b = Math.floor(Math.random() * 9) + 1;
         setMathQ({ a, b, answer: "" });
@@ -454,34 +459,14 @@ export default function ContactPage() {
             >
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE3FF]/65 to-transparent" />
 
-              {/* Header + Live Progress Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.22em] uppercase text-[#CA7AFF]">
-                    <Sparkles size={12} />
-                    Interactive Project Brief
-                  </span>
-                  <h2 className="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
-                    Build your custom inquiry
-                  </h2>
-                </div>
-                <div className="text-right">
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/50 block">
-                    Brief Readiness
-                  </span>
-                  <span className="font-display font-bold text-lg violet-text-gradient">
-                    {completionPct}%
-                  </span>
-                </div>
-              </div>
-
-              {/* Readiness progress track */}
-              <div className="h-1.5 w-full rounded-full bg-[#170034] overflow-hidden mb-8">
-                <motion.div
-                  animate={{ width: `${completionPct}%` }}
-                  transition={{ duration: 0.35 }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#8B3DFF] via-[#CA7AFF] to-[#FFE3FF] shadow-[0_0_12px_rgba(202,122,255,0.8)]"
-                />
+              {/* Form Header */}
+              <div className="mb-6">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
+                  Get in touch
+                </h2>
+                <p className="text-white/55 text-sm mt-1">
+                  We&apos;ll respond within 24 hours
+                </p>
               </div>
 
               {status === "success" ? (
@@ -490,124 +475,31 @@ export default function ContactPage() {
                     <ShieldCheck size={32} className="text-[#FFFCFF]" />
                   </div>
                   <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
-                    Brief Sent Successfully!
+                    Message sent!
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-white/70 max-w-md mx-auto leading-relaxed">
-                    Thank you for reaching out. Our senior team will connect with you via{" "}
-                    <span className="text-[#DB84F9] font-semibold">{preferredChannel}</span> within
-                    hours.
+                    We&apos;ve sent a confirmation to your email. We&apos;ll be in touch within 24 hours.
                   </p>
                   <button
                     type="button"
                     onClick={() => setStatus("idle")}
                     className="mt-7 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase violet-btn-primary cursor-pointer"
                   >
-                    Send Another Brief
+                    Send Another Message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-7">
-                  {/* 1. Multi-select Service Chips */}
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className={labelClass}>
-                      01 · What can we help you with? (Select one or more) *
-                    </label>
-                    <div className="flex flex-wrap gap-2.5 mt-2">
-                      {serviceOptions.map((svc) => {
-                        const active = selectedServices.includes(svc);
-                        return (
-                          <button
-                            key={svc}
-                            type="button"
-                            onClick={() => toggleService(svc)}
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-250 cursor-pointer ${
-                              active
-                                ? "bg-gradient-to-r from-[#8B3DFF] to-[#CA7AFF] text-[#FFFCFF] border border-[#FFE3FF]/50 shadow-[0_0_20px_rgba(168,85,247,0.45)]"
-                                : "bg-[#06010F]/70 text-white/70 border border-[#CA7AFF]/25 hover:border-[#CA7AFF]/60 hover:text-white"
-                            }`}
-                          >
-                            {active && <Check size={12} strokeWidth={2.8} />}
-                            {svc}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 2. Budget Range Selector */}
-                  <div>
-                    <label className={labelClass}>02 · Estimated Monthly / Project Budget</label>
-                    <div className="flex flex-wrap gap-2.5 mt-2">
-                      {budgetOptions.map((b) => {
-                        const active = selectedBudget === b;
-                        return (
-                          <button
-                            key={b}
-                            type="button"
-                            onClick={() => setSelectedBudget(b)}
-                            className={`px-3.5 py-2 rounded-xl text-xs font-mono transition-all duration-250 cursor-pointer ${
-                              active
-                                ? "bg-[#CA7AFF]/25 text-[#FFE3FF] border border-[#DB84F9] shadow-[0_0_18px_rgba(202,122,255,0.28)]"
-                                : "bg-[#06010F]/70 text-white/60 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50 hover:text-white"
-                            }`}
-                          >
-                            {b}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 3. Preferred Channel Toggle */}
-                  <div>
-                    <label className={labelClass}>03 · How should we contact you?</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-2">
-                      {contactChannels.map((ch) => {
-                        const Icon = ch.icon;
-                        const active = preferredChannel === ch.id;
-                        return (
-                          <button
-                            key={ch.id}
-                            type="button"
-                            onClick={() => setPreferredChannel(ch.id)}
-                            className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                              active
-                                ? "bg-[#CA7AFF]/25 text-[#FFFCFF] border border-[#DB84F9]"
-                                : "bg-[#06010F]/70 text-white/65 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/50"
-                            }`}
-                          >
-                            <Icon size={14} className={active ? "text-[#FFE3FF]" : "text-[#CA7AFF]"} />
-                            {ch.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 4. Personal Details */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className={labelClass}>Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className={inputClass}
-                        placeholder="Your full name"
-                      />
-                    </div>
-                    <div>
-                      <label className={labelClass}>Phone / WhatsApp *</label>
-                      <input
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className={inputClass}
-                        placeholder="+880 17XX-XXXXXX"
-                      />
-                    </div>
+                    <label className={labelClass}>Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className={inputClass}
+                      placeholder="John Doe"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -619,45 +511,60 @@ export default function ContactPage() {
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         className={inputClass}
-                        placeholder="you@company.com"
+                        placeholder="john@company.com"
                       />
                     </div>
                     <div>
-                      <label className={labelClass}>
-                        Website / Facebook Page{" "}
-                        <span className="text-white/30 normal-case">(optional)</span>
-                      </label>
+                      <label className={labelClass}>Phone / WhatsApp Number *</label>
                       <input
-                        type="text"
-                        value={form.website}
-                        onChange={(e) => setForm({ ...form, website: e.target.value })}
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className={inputClass}
-                        placeholder="https://yourbusiness.com"
+                        placeholder="+880 1700-000000"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className={labelClass}>Tell us about your business &amp; goals *</label>
+                    <label className={labelClass}>Service *</label>
+                    <select
+                      required
+                      value={form.service}
+                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                      className={inputClass + " appearance-none cursor-pointer"}
+                      style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23CA7AFF' stroke-width='1.5'/%3E%3C/svg%3E")`,
+                        backgroundRepeat: "no-repeat",
+                        backgroundPosition: "right 14px center",
+                      }}
+                    >
+                      <option value="" className="bg-[#0D031E]">Select a service...</option>
+                      {services.map((s) => (
+                        <option key={s} value={s} className="bg-[#0D031E]">
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Project Details *</label>
                     <textarea
                       required
                       rows={4}
                       value={form.details}
                       onChange={(e) => setForm({ ...form, details: e.target.value })}
                       className={inputClass + " resize-none"}
-                      placeholder="What are your main targets for the next 3–6 months? (more sales, new website, fixing low traffic, etc.)"
+                      placeholder="Tell us about your project, timeline, and goals..."
                     />
                   </div>
 
-                  {/* Cloudflare Turnstile */}
-                  <div>
-                    <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
-                  </div>
-
-                  {/* Math verification + Submit */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  {/* Quick Verification + Cloudflare Turnstile */}
+                  <div className="space-y-3 pt-1">
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-4 py-2.5">
+                      <div className="flex items-center gap-2 bg-[#06010F]/80 border border-[#CA7AFF]/25 rounded-xl px-3.5 py-2">
                         <span className="text-white text-xs font-mono">
                           {mathQ.a} + {mathQ.b} =
                         </span>
@@ -665,36 +572,37 @@ export default function ContactPage() {
                           type="number"
                           value={mathQ.answer}
                           onChange={(e) => checkMath(e.target.value)}
-                          className="w-14 bg-transparent border-b border-[#CA7AFF]/35 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
+                          className="w-12 bg-transparent border-b border-[#CA7AFF]/30 text-white text-xs text-center focus:border-[#DB84F9] focus:outline-none"
                           placeholder="?"
                         />
-                        {mathVerified && <ShieldCheck size={15} className="text-[#CA7AFF]" />}
+                        {mathVerified && <ShieldCheck size={14} className="text-[#CA7AFF]" />}
                       </div>
                       <span className="text-[11px] font-mono tracking-[0.12em] uppercase text-white/40">
                         Verify human
                       </span>
                     </div>
-
-                    <button
-                      type="submit"
-                      disabled={!canSubmit || status === "submitting"}
-                      className={`inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 ${
-                        canSubmit && status !== "submitting"
-                          ? "violet-btn-primary cursor-pointer"
-                          : "bg-[#CA7AFF]/15 text-white/30 border border-[#CA7AFF]/15 cursor-not-allowed"
-                      }`}
-                    >
-                      {status === "submitting" ? (
-                        <>
-                          <Loader2 size={16} className="animate-spin" /> Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Project Brief <Send size={14} />
-                        </>
-                      )}
-                    </button>
+                    <TurnstileWidget onVerify={setTurnstileToken} resetSignal={turnstileReset} />
                   </div>
+
+                  <button
+                    type="submit"
+                    disabled={!canSubmit || status === "submitting"}
+                    className={`w-full py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition-all duration-300 ${
+                      canSubmit && status !== "submitting"
+                        ? "violet-btn-primary cursor-pointer"
+                        : "bg-[#CA7AFF]/15 text-white/30 border border-[#CA7AFF]/15 cursor-not-allowed"
+                    }`}
+                  >
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 size={15} className="animate-spin" /> Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message <Send size={14} />
+                      </>
+                    )}
+                  </button>
 
                   {status === "error" && <p className="text-xs text-rose-400">{errorMsg}</p>}
                 </form>
@@ -709,11 +617,10 @@ export default function ContactPage() {
                   Prefer Instant Chat?
                 </span>
                 <h3 className="mt-2 font-display font-bold text-xl sm:text-2xl text-[#FFFCFF]">
-                  Send this brief directly on WhatsApp
+                  Message us directly on WhatsApp
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-[#FFE3FF]/80 leading-relaxed">
-                  We automatically attach your selected services ({selectedServices.length}) and
-                  budget ({selectedBudget}) so you don&apos;t have to type twice.
+                  Want a quick reply from our team? Start a direct WhatsApp conversation right now.
                 </p>
                 <a
                   href={whatsappUrl}
@@ -722,7 +629,7 @@ export default function ContactPage() {
                   className="mt-5 w-full inline-flex items-center justify-center gap-2 bg-[#04010A]/85 hover:bg-[#FFFCFF] text-[#FFFCFF] hover:text-[#04010A] border border-[#FFE3FF]/45 py-3 px-5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all"
                 >
                   <MessageCircle size={15} />
-                  Open Pre-filled WhatsApp
+                  Open WhatsApp Chat
                   <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -769,6 +676,53 @@ export default function ContactPage() {
                   <span>Direct access to senior founders &amp; specialists</span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* ============ CONNECT WITH US (SOCIAL PROFILES) ============ */}
+          <div className="mt-14 sm:mt-16 rounded-3xl p-6 sm:p-8 md:p-10 violet-glass-card">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+              <div>
+                <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#CA7AFF]">
+                  Social Profiles
+                </span>
+                <h2 className="mt-1.5 font-display font-bold text-2xl sm:text-3xl text-[#FFFCFF]">
+                  Connect With Us
+                </h2>
+              </div>
+              <p className="text-sm text-white/60 max-w-md">
+                Follow Cynlex Digital for growth breakdowns, case studies, and direct updates across our official channels.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {socialProfiles.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#06010F]/80 border border-[#CA7AFF]/20 hover:border-[#CA7AFF]/60 hover:bg-[#170034]/65 transition-all duration-200"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="h-11 w-11 rounded-full bg-[#CA7AFF]/15 border border-[#CA7AFF]/35 text-[#FFE3FF] group-hover:bg-[#CA7AFF]/25 group-hover:border-[#DB84F9] flex items-center justify-center shrink-0 transition-colors">
+                      {social.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display font-semibold text-base text-white group-hover:text-[#FFE3FF] truncate">
+                        {social.name}
+                      </p>
+                      <p className="text-xs font-mono text-white/50 truncate">
+                        {social.handle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-white/40 group-hover:text-[#CA7AFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                  />
+                </a>
+              ))}
             </div>
           </div>
         </div>
