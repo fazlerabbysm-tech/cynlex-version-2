@@ -385,7 +385,7 @@ export async function sendClientConfirmationEmail({
                 <tr>
                   <td style="vertical-align: middle; padding-right: 12px;">
                     <a href="https://cynlex.com" style="text-decoration: none;">
-                      <img src="https://cynlex.com/images/email/cynlex-icon.png" alt="Cynlex Digital" width="28" height="28" style="width: 28px; height: 28px; border-radius: 7px; display: block; border: 0;" />
+                      <img src="https://cynlex.com/images/email/cynlex-icon.png?v=2" alt="Cynlex Digital" width="28" height="28" style="width: 28px; height: 28px; border-radius: 7px; display: block; border: 0;" />
                     </a>
                   </td>
                   <td style="vertical-align: middle; padding-right: 12px;">

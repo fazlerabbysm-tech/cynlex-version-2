@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Cynlex Digital" }],
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.png?v=2", type: "image/png" },
     ],
     apple: [
-      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.png?v=2", type: "image/png" },
     ],
   },
   openGraph: {

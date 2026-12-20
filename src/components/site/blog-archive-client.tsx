@@ -212,7 +212,7 @@ export default function BlogArchiveClient({ posts }: { posts: BlogPost[] }) {
                   <div className="pt-4 border-t border-[#CA7AFF]/20 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2.5">
                       <img
-                        src="/favicon.png"
+                        src="/favicon.png?v=2"
                         alt="Cynlex Digital"
                         className="h-7 w-7 rounded-lg object-contain bg-[#120426] p-1 border border-[#CA7AFF]/35"
                       />
@@ -338,7 +338,7 @@ export default function BlogArchiveClient({ posts }: { posts: BlogPost[] }) {
                           <div className="pt-4 border-t border-[#CA7AFF]/18 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5 min-w-0">
                               <img
-                                src="/favicon.png"
+                                src="/favicon.png?v=2"
                                 alt="Cynlex Digital"
                                 className="h-7 w-7 rounded-lg object-contain bg-[#120426] p-1 border border-[#CA7AFF]/35 shrink-0"
                               />

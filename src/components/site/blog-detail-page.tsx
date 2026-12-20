@@ -155,7 +155,7 @@ export default function BlogDetailPage({ post, allPosts }: Props) {
           <div className="mt-8 pt-6 border-t border-[#CA7AFF]/18 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
-                src="/favicon.png"
+                src="/favicon.png?v=2"
                 alt="Cynlex Digital"
                 className="h-9 w-9 rounded-xl object-contain bg-[#120426] p-1.5 border border-[#CA7AFF]/35"
               />
