@@ -87,39 +87,11 @@ export default function SecretAdminDashboardPage() {
   const [selected, setSelected] = useState<SubmissionRecord | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [cvPreviewItem, setCvPreviewItem] = useState<SubmissionRecord | null>(null);
-  const [testingEmail, setTestingEmail] = useState(false);
-  const [emailTestInfo, setEmailTestInfo] = useState<{
-    ok: boolean;
-    message: string;
-  } | null>(null);
   const [dbHealth, setDbHealth] = useState<{
     ok: boolean;
     count?: number;
     error?: string;
   } | null>(null);
-
-  const handleTestEmail = async () => {
-    setTestingEmail(true);
-    setEmailTestInfo(null);
-    try {
-      const res = await fetch("/api/admin/test-email", { method: "POST" });
-      const data = await res.json();
-      if (data.dbHealth) setDbHealth(data.dbHealth);
-      const teamStatus = data.result?.sent ? "OK" : `ERR(${data.result?.reason || "fail"})`;
-      const clientStatus = data.clientResult?.sent ? "OK" : `ERR(${data.clientResult?.reason || "fail"})`;
-      const dbStatus = data.dbHealth?.ok
-        ? `OK(${data.dbHealth.count} rows)`
-        : `ERR(${data.dbHealth?.error || "fail"})`;
-      setEmailTestInfo({
-        ok: Boolean(data.success),
-        message: `Team: ${teamStatus} | Client: ${clientStatus} | MySQL: ${dbStatus} (Sender: ${data.config?.senderEmail || "none"})`,
-      });
-    } catch {
-      setEmailTestInfo({ ok: false, message: "Network error testing email." });
-    } finally {
-      setTestingEmail(false);
-    }
-  };
 
   const fetchSubmissions = useCallback(async () => {
     setLoading(true);
@@ -523,15 +495,6 @@ export default function SecretAdminDashboardPage() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleTestEmail}
-                disabled={testingEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-emerald-400/35 text-emerald-200 hover:bg-emerald-500/15 transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {testingEmail ? <Loader2 size={13} className="animate-spin" /> : <Mail size={13} />}
-                Test Email
-              </button>
-              <button
-                type="button"
                 onClick={fetchSubmissions}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider border border-[#CA7AFF]/30 text-white/80 hover:text-white hover:border-[#CA7AFF] transition-colors cursor-pointer"
               >
@@ -546,24 +509,6 @@ export default function SecretAdminDashboardPage() {
           {dbHealth && !dbHealth.ok && (
             <div className="rounded-2xl px-4 py-3 text-xs font-mono bg-rose-500/15 border border-rose-400/45 text-rose-200 break-all">
               MySQL Connection Error: {dbHealth.error || "Unable to connect to DATABASE_URL"}
-            </div>
-          )}
-          {emailTestInfo && (
-            <div
-              className={`rounded-2xl px-4 py-3 text-xs font-mono flex items-center justify-between gap-3 border ${
-                emailTestInfo.ok
-                  ? "bg-emerald-500/12 border-emerald-400/40 text-emerald-200"
-                  : "bg-rose-500/12 border-rose-400/40 text-rose-200"
-              }`}
-            >
-              <span className="break-all">{emailTestInfo.message}</span>
-              <button
-                type="button"
-                onClick={() => setEmailTestInfo(null)}
-                className="text-white/60 hover:text-white shrink-0 cursor-pointer"
-              >
-                <X size={14} />
-              </button>
             </div>
           )}
           {activeTab === "blog" ? (
